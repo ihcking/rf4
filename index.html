@@ -1,1264 +1,3080 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>俄罗斯钓鱼4·X - 钓鱼爱好者的天堂！</title>
-    <!-- 网站描述 -->
-    <meta name="description" content="俄罗斯钓鱼4，最真实的钓鱼模拟游戏，探索世界各地的钓鱼胜地，体验钓鱼的乐趣和挑战。">
-    <!-- 网站关键词 -->
-    <meta name="keywords" content="俄罗斯钓鱼4, 钓鱼模拟, 休闲游戏, 钓鱼攻略, 钓鱼社区, 钓鱼技巧">
-	
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        /* 全局样式 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
-        }
-
-        :root {
-            --primary-color: #8e2de2; /* 紫色 */
-            --secondary-color: #4a00e0; /* 深紫色 */
-            --accent-color: #e94057; /* 红色 */
-            --dark-color: #1a1a2e;
-            --light-color: #f8f9fa;
-            --gradient-bg: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-        }
-
-        body {
-            background-color: var(--light-color);
-            color: var(--dark-color);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            background: var(--gradient-bg);
-            color: white;
-            border: none;
-            border-radius: 30px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(142, 45, 226, 0.4);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(142, 45, 226, 0.6);
-        }
-
-        /* 导航栏 */
-        header {
-            background-color: rgba(26, 26, 46, 0.9);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 40px;
-            margin-right: 10px;
-        }
-
-        .logo h1 {
-            color: white;
-            font-size: 24px;
-            font-weight: bold;
-            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-        }
-
-        .nav-links li {
-            margin-left: 30px;
-        }
-
-        .nav-links a {
-            color: white;
-            font-weight: 500;
-            position: relative;
-            padding: 5px 0;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-bg);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* 英雄区域 */
-        .hero {
-            height: 100vh;
-            background: var(--gradient-bg);
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('http://rf4game.com/wp-content/uploads/2019/04/belaya_01.jpg') center/cover;
-            opacity: 0.9;
-            z-index: 0;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            color: white;
-            max-width: 800px;
-        }
-
-        .hero h2 {
-            font-size: 48px;
-            margin-bottom: 20px;
-            font-weight: 800;
-        }
-
-        .hero p {
-            font-size: 20px;
-            margin-bottom: 30px;
-            max-width: 600px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        /* 游戏介绍 */
-        .about {
-            padding: 100px 0;
-            background-color: white;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title h2 {
-            font-size: 36px;
-            color: var(--dark-color);
-            position: relative;
-            display: inline-block;
-            padding-bottom: 15px;
-        }
-
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background: var(--gradient-bg);
-        }
-
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-
-        .about-image {
-            flex: 1;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .about-image img {
-            width: 100%;
-            height: auto;
-            transition: transform 0.5s ease;
-        }
-
-        .about-image:hover img {
-            transform: scale(1.05);
-        }
-
-        .about-text {
-            flex: 1;
-        }
-
-        .about-text h3 {
-            font-size: 28px;
-            margin-bottom: 20px;
-            color: var(--primary-color);
-        }
-
-        .about-text p {
-            margin-bottom: 15px;
-            color: #555;
-        }
-
-        /* 萌新指南 */
-        #newbie-guides {
-            padding: 100px 0;
-            background-color: white;
-        }
-        
-        #newbie-guides .about-content {
-            margin-bottom: 50px;
-        }
-
-        /* 最新动态 */
-        .news {
-            padding: 100px 0;
-            background-color: #f9f9f9;
-        }
-
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .news-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .news-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .news-image {
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .news-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .news-card:hover .news-image img {
-            transform: scale(1.1);
-        }
-
-        .news-info {
-            padding: 20px;
-        }
-
-        .news-info h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: var(--primary-color);
-        }
-
-        .news-info .news-date {
-            color: #888;
-            font-size: 14px;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .news-info p {
-            color: #666;
-            margin-bottom: 15px;
-        }
-
-        /* 游戏风采 */
-        .gallery {
-            padding: 100px 0;
-            background-color: white;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-item .overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .gallery-item:hover .overlay {
-            opacity: 1;
-        }
-
-        .gallery-item .overlay p {
-            color: white;
-            text-align: center;
-            padding: 0 15px;
-            font-size: 18px;
-            font-weight: 500;
-            transform: translateY(20px);
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-item:hover .overlay p {
-            transform: translateY(0);
-        }
-
-        /* 攻略区 */
-        .guides {
-            padding: 100px 0;
-            background-color: #f9f9f9;
-        }
-
-        .guides-tabs {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 40px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .guides-tab {
-            padding: 10px 20px;
-            margin: 0 10px;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
-
-        .guides-tab.active, .guides-tab:hover {
-            color: var(--primary-color);
-            border-bottom-color: var(--primary-color);
-        }
-
-        .guides-content {
-            display: none;
-        }
-
-        .guides-content.active {
-            display: block;
-        }
-
-        .guides-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .guide-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .guide-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .guide-image {
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .guide-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .guide-info {
-            padding: 20px;
-        }
-
-        .guide-info h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: var(--primary-color);
-        }
-
-        .guide-info .guide-category {
-            color: #888;
-            font-size: 14px;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .guide-info p {
-            color: #666;
-            margin-bottom: 15px;
-        }
-
-        /* 未来计划 */
-        .roadmap {
-            padding: 100px 0;
-            background-color: #f9f9f9;
-        }
-
-        .roadmap-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .roadmap-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .roadmap-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .roadmap-header {
-            background: var(--gradient-bg);
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .roadmap-header h3 {
-            font-size: 22px;
-        }
-
-        .roadmap-content {
-            padding: 20px;
-        }
-
-        .roadmap-content p {
-            margin-bottom: 15px;
-            color: #555;
-        }
-
-        .roadmap-content ul {
-            list-style-position: inside;
-            color: #666;
-        }
-
-        .roadmap-content li {
-            margin-bottom: 8px;
-        }
-
-        /* 页脚 */
-        footer {
-            background-color: var(--dark-color);
-            color: white;
-            padding: 50px 0 20px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        .footer-column h3 {
-            font-size: 18px;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background: var(--gradient-bg);
-        }
-
-        .footer-column ul li {
-            margin-bottom: 10px;
-        }
-
-        .footer-column ul li a {
-            color: #aaa;
-            transition: color 0.3s ease;
-        }
-
-        .footer-column ul li a:hover {
-            color: var(--gradient-bg);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #aaa;
-            font-size: 14px;
-        }
-
-        /* 微信公众号二维码 */
-        .wechat-qrcode {
-            display: flex;
-            gap: 20px;
-        }
-
-        .wechat-qrcode-item {
-            text-align: center;
-            width: 120px; /* 设置容器为正方形 */
-        }
-
-        .wechat-qrcode-item img {
-            width: 120px; /* 设置二维码为正方形 */
-            height: 120px; /* 设置二维码为正方形 */
-            background: white;
-            padding: 5px;
-            border-radius: 5px;
-        }
-
-        /* 媒体平台图标 */
-        .social-platforms {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .social-platforms a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-
-        .social-platforms a:hover {
-            background: var(--gradient-bg);
-            transform: translateY(-3px);
-        }
-
-        /* 响应式设计 */
-        @media (max-width: 992px) {
-            .about-content {
-                flex-direction: column;
-            }
-            
-            .hero h2 {
-                font-size: 36px;
-            }
-            
-            .hero p {
-                font-size: 18px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .guides-tabs {
-                flex-wrap: wrap;
-            }
-        }
-
-        /* 动画效果 */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            animation: fadeIn 1s ease forwards;
-            opacity: 0;
-        }
-
-        .delay-1 {
-            animation-delay: 0.2s;
-        }
-
-        .delay-2 {
-            animation-delay: 0.4s;
-        }
-
-        .delay-3 {
-            animation-delay: 0.6s;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RF4 · 俄罗斯钓鱼4 - 综合资源</title>
+<meta name="description" content="俄罗斯钓鱼4（RF4）中文资源门户：官方 Steam 与俄钓4国服版本详情、国服各私服与单机俄钓入口、1→34 级发育路线、钓点与鱼类速查、装备钓组、饵料窝子、充值与比赛说明，附咖啡厅订单监控与钓鱼宝典查询。">
+<meta name="theme-color" content="#1a4d47">
+<meta name="application-name" content="RF4 玩家中心">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="apple-touch-icon" href="assets/img/logo.png">
+<style>
+  :root{
+    --bg:#fbfbfa;
+    --surface:#ffffff;
+    --ink:#17191b;
+    --ink-2:#3c4248;
+    --muted:#6d757d;
+    --line:#e7e5e0;
+    --line-2:#d6d2cb;
+    --brand:#1a4d47;
+    --brand-2:#236a62;
+    --brand-soft:#eef4f2;
+    --copper:#a9743c;
+    --copper-soft:#f8f2e8;
+    --green:#2f6b4f;
+    --green-soft:#edf4ef;
+    --rose:#9a4a4a;
+    --rose-soft:#f9efef;
+    --sidebar-w:272px;
+    --topbar-h:58px;
+    --r:14px;
+    --r-sm:9px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  /* 预留滚动条位置：切换页面时内容宽度不再跳动 */
+  html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--topbar-h) + 20px);}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:var(--brand-2);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  ::selection{background:var(--brand-soft);color:var(--brand);}
+  img{max-width:100%;display:block;}
+
+  /* ================= 通用按钮 ================= */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-family:inherit;font-size:13px;font-weight:600;line-height:1;
+    padding:11px 20px;border-radius:9px;border:1px solid transparent;
+    cursor:pointer;transition:all .18s;white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;border-color:var(--brand);}
+  .btn-primary:hover{background:var(--brand-2);border-color:var(--brand-2);color:#fff;text-decoration:none;box-shadow:0 12px 24px -16px rgba(26,77,71,.9);}
+  .btn-ghost{background:transparent;color:var(--ink-2);border-color:var(--line-2);}
+  .btn-ghost:hover{border-color:var(--ink-2);color:var(--ink);background:rgba(20,30,35,.03);text-decoration:none;}
+
+  /* ================= 顶部导航（固定，不随页面切换） ================= */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:200;height:var(--topbar-h);
+    background:rgba(251,251,250,.9);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{height:100%;padding:0 22px;display:flex;align-items:center;gap:16px;}
+  .tb-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap;}
+  .brand:hover{text-decoration:none;}
+  /* 站标：俄罗斯钓鱼4 官方标志（熊头 + 鱼），放在深色方块上保证白色部分看得清 */
+  .brand-mark{
+    width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;
+    padding:3px;border-radius:10px;
+    background:linear-gradient(150deg,#203c48,#0e2430);
+    box-shadow:0 6px 14px -12px rgba(14,36,48,.95), inset 0 0 0 1px rgba(255,255,255,.07);
+    transition:transform .2s;
+  }
+  .brand:hover .brand-mark{transform:translateY(-1px) scale(1.04);}
+  .brand-mark img{width:100%;height:100%;object-fit:contain;display:block;}
+  .brand-sub{color:var(--muted);font-weight:400;}
+  .nav{display:flex;gap:2px;flex:1;justify-content:flex-end;align-items:center;min-width:0;}
+  .nav a{color:var(--muted);font-size:13px;font-weight:500;padding:6px 11px;border-radius:6px;transition:color .16s,background .16s;white-space:nowrap;}
+  .nav a:hover{color:var(--ink);background:rgba(0,0,0,.035);text-decoration:none;}
+
+  /* 顶栏：私服版本直铺 */
+  .nav-sep{width:1px;height:16px;background:var(--line);flex-shrink:0;margin:0 3px;}
+  .nav-vers{display:flex;align-items:center;gap:1px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;}
+  .nav-vers::-webkit-scrollbar{height:0;display:none;}
+  .nav-ver{flex:0 0 auto;}
+  .nav-ver{
+    display:inline-flex;align-items:center;gap:6px;
+    color:var(--muted);font-size:12.5px;font-weight:500;
+    padding:6px 9px;border-radius:6px;white-space:nowrap;
+    transition:color .16s,background .16s;text-decoration:none;
+  }
+  .nav-ver:hover{color:var(--ink);background:rgba(0,0,0,.035);text-decoration:none;}
+  .nav-ver.active{color:var(--brand);background:var(--brand-soft);font-weight:600;}
+  .nav-ver i{width:5px;height:5px;border-radius:50%;background:#3f9d6d;flex-shrink:0;box-shadow:0 0 0 2px rgba(63,157,109,.12);}
+  .nav-ver i.off{background:#c3c9cf;box-shadow:none;}
+
+  .topbar-cta{
+    flex-shrink:0;
+    display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;
+    color:var(--ink);padding:7px 14px;border-radius:7px;border:1px solid var(--line-2);
+    transition:all .18s;white-space:nowrap;
+  }
+  .topbar-cta:hover{background:var(--ink);border-color:var(--ink);color:#fff;text-decoration:none;}
+  .menu-toggle{
+    display:none;background:transparent;border:1px solid var(--line-2);
+    color:var(--ink-2);width:32px;height:32px;border-radius:7px;cursor:pointer;font-size:15px;line-height:1;flex-shrink:0;
+  }
+
+  /* ===== 顶栏：资源 下拉 ===== */
+  .nav-drop{position:relative;flex-shrink:0;}
+  .nav-drop-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    background:none;border:1px solid transparent;border-radius:6px;
+    font-family:inherit;font-size:13px;font-weight:500;color:var(--muted);
+    padding:6px 11px;cursor:pointer;white-space:nowrap;
+    transition:color .16s,background .16s;
+  }
+  .nav-drop-btn:hover{color:var(--ink);background:rgba(0,0,0,.035);}
+  .nav-drop.open .nav-drop-btn{color:var(--brand);background:var(--brand-soft);}
+  .nav-drop-btn svg{width:12px;height:12px;flex-shrink:0;transition:transform .2s;}
+  .nav-drop.open .nav-drop-btn svg{transform:rotate(180deg);}
+  .nav-drop-panel{
+    position:absolute;top:calc(100% + 9px);right:0;z-index:210;
+    width:344px;max-width:calc(100vw - 24px);
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 1px 2px rgba(17,25,27,.04),0 24px 48px -28px rgba(17,25,27,.4);
+    padding:8px;display:none;
+  }
+  .nav-drop.open .nav-drop-panel{display:block;animation:dropIn .16s ease;}
+  @keyframes dropIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+  .nd-group{padding:2px 0;}
+  .nd-group + .nd-group{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;}
+  .nd-label{font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9aa1a8;padding:4px 10px 6px;}
+  .nd-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;}
+  .nd-link{
+    display:flex;align-items:center;gap:6px;text-align:left;
+    background:none;border:none;font-family:inherit;cursor:pointer;
+    padding:8px 10px;border-radius:7px;
+    font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;
+    transition:background .14s,color .14s;text-decoration:none;
+  }
+  .nd-link:hover{background:rgba(20,30,35,.05);color:var(--ink);text-decoration:none;}
+  .nd-ext{margin-left:auto;font-size:10px;color:#aab2b9;}
+
+  /* ================= 骨架 ================= */
+  .shell{display:flex;padding-top:var(--topbar-h);min-height:100vh;}
+
+  /* ================= 左侧导航 ================= */
+  .sidebar{
+    width:var(--sidebar-w);flex:0 0 auto;
+    position:sticky;top:var(--topbar-h);
+    height:calc(100vh - var(--topbar-h));
+    overflow-y:auto;
+    background:linear-gradient(180deg,#ffffff 0%,#fcfcfa 100%);
+    border-right:1px solid var(--line);
+    padding:20px 14px 28px;
+    scrollbar-width:thin;
+    display:flex;flex-direction:column;
+  }
+  .sidebar::-webkit-scrollbar{width:4px;}
+  .sidebar::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px;}
+
+  .side-search{position:relative;margin:0 4px 20px;}
+  .side-search input{
+    width:100%;background:rgba(20,30,35,.035);
+    border:1px solid transparent;border-radius:8px;
+    padding:8px 10px 8px 32px;color:var(--ink);
+    font-size:12.5px;font-family:inherit;outline:none;
+    transition:background .16s,border-color .16s;
+  }
+  .side-search input::placeholder{color:#9aa1a8;}
+  .side-search input:focus{background:#fff;border-color:var(--line-2);}
+  .side-search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:#9aa1a8;pointer-events:none;}
+
+  .side-scroll{flex:1;overflow-y:auto;overflow-x:hidden;margin:0 -4px;padding:0 4px;}
+  .side-scroll::-webkit-scrollbar{width:4px;}
+  .side-scroll::-webkit-scrollbar-thumb{background:transparent;border-radius:4px;}
+  .side-scroll:hover::-webkit-scrollbar-thumb{background:var(--line-2);}
+
+  .side-group{margin-bottom:22px;}
+  .side-group.hidden{display:none;}
+  .side-label{
+    font-size:9.5px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:#9aa1a8;
+    padding:0 10px 8px;
+  }
+  .side-link{
+    position:relative;display:flex;align-items:center;gap:10px;
+    padding:8px 10px;border-radius:8px;
+    font-size:13px;font-weight:400;color:var(--ink-2);
+    cursor:pointer;transition:background .16s,color .16s;
+    margin-bottom:1px;text-decoration:none;
+    border:1px solid transparent;
+  }
+  .side-link:hover{background:rgba(20,30,35,.045);color:var(--ink);text-decoration:none;}
+  .side-link.active{
+    background:var(--brand-soft);color:var(--brand);font-weight:600;
+    border-color:rgba(26,77,71,.09);
+    box-shadow:0 1px 2px rgba(26,77,71,.04);
+  }
+  .side-link.active::before{
+    content:"";position:absolute;left:-1px;top:7px;bottom:7px;
+    width:2.5px;border-radius:2px;background:var(--brand);
+  }
+  .side-link .ic{
+    width:18px;height:18px;flex-shrink:0;
+    display:grid;place-items:center;color:#98a2aa;
+    transition:color .16s;
+  }
+  .side-link .ic svg{width:16px;height:16px;display:block;}
+  .side-link:hover .ic{color:var(--ink-2);}
+  .side-link.active .ic{color:var(--brand);}
+  .side-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .side-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:#c3c9cf;}
+  .side-dot.on{background:#3f9d6d;box-shadow:0 0 0 3px rgba(63,157,109,.12);}
+  .side-badge{
+    font-size:9px;font-weight:600;font-family:ui-monospace,Consolas,monospace;
+    color:var(--muted);background:rgba(20,30,35,.05);
+    border-radius:4px;padding:0 5px;line-height:1.6;flex-shrink:0;
+  }
+  .side-link.active .side-badge{background:#fff;color:var(--brand);}
+  .side-ext::after{content:"↗";font-size:10px;color:#aab2b9;flex-shrink:0;margin-left:2px;}
+
+  /* 版本页左侧：当前版本头部 */
+  .sv-head{display:flex;align-items:center;gap:8px;padding:0 10px 12px;}
+  .sv-name{font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  /* 左侧底部：实时时钟 + 数据状态 */
+  .side-clock{padding:0 10px 13px;margin-top:12px;display:flex;flex-direction:column;gap:3px;}
+  .clock-top{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+  .clock-dot{
+    width:5px;height:5px;border-radius:50%;background:#3f9d6d;
+    box-shadow:0 0 0 3px rgba(63,157,109,.12);
+    animation:clockPulse 2s ease-in-out infinite;
+  }
+  @keyframes clockPulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .clock-label{font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#9aa1a8;}
+  .clock-time{
+    font-family:ui-monospace,Consolas,monospace;
+    font-size:20px;font-weight:600;letter-spacing:.01em;line-height:1.15;
+    color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+  .clock-date{font-size:11.5px;color:var(--muted);line-height:1.4;}
+
+  /* 数据状态：左侧状态点 + 右侧版本号 */
+  .side-foot{padding:14px 10px 0;border-top:1px solid var(--line);}
+  .side-foot .sf-label{
+    display:flex;align-items:center;gap:6px;
+    font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:#9aa1a8;margin-bottom:6px;
+  }
+  .side-foot .sf-dot{
+    width:5px;height:5px;border-radius:50%;flex-shrink:0;
+    background:#3f9d6d;box-shadow:0 0 0 3px rgba(63,157,109,.12);
+  }
+  .side-foot .sf-ver{
+    margin-left:auto;flex-shrink:0;
+    font-family:ui-monospace,Consolas,monospace;
+    font-size:9px;font-weight:600;letter-spacing:0;text-transform:none;
+    color:var(--muted);background:rgba(20,30,35,.05);
+    border-radius:4px;padding:0 5px;line-height:1.7;white-space:nowrap;
+  }
+  .side-foot .sf-text{font-size:11.5px;color:var(--muted);line-height:1.6;}
+
+  /* 只在窄屏出现的“切换版本”链接 */
+  .only-mobile{display:none;}
+
+  /* ================= 返回顶部 ================= */
+  .to-top{
+    position:fixed;right:28px;bottom:28px;z-index:130;
+    width:44px;height:44px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2);
+    box-shadow:0 1px 2px rgba(17,25,27,.05),0 16px 30px -18px rgba(17,25,27,.45);
+    opacity:0;visibility:hidden;transform:translateY(10px);
+    transition:opacity .22s ease,transform .22s ease,visibility .22s,
+               border-color .18s,color .18s,background .18s,box-shadow .18s;
+  }
+  .to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+  .to-top:hover{
+    border-color:var(--brand);color:var(--brand);background:var(--brand-soft);
+    box-shadow:0 1px 2px rgba(17,25,27,.05),0 18px 32px -16px rgba(26,77,71,.45);
+  }
+  .to-top:active{transform:translateY(1px);}
+  .to-top svg{width:17px;height:17px;display:block;}
+
+  /* ================= 主内容 ================= */
+  .main{flex:1;min-width:0;padding:34px 48px 96px;display:flex;flex-direction:column;}
+  .page{max-width:1120px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;}
+  .content-block{display:none;}
+  /* 内容不足一屏时撑满高度，避免切到短页面时页脚跳上来 */
+  .content-block.active{display:block;flex:1 1 auto;animation:fade .24s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ============================================================
+     Hero —— 纯图 + 下方横排文字
+     ============================================================ */
+  .hero{
+    position:relative;
+    border-radius:22px;
+    overflow:hidden;
+    background:var(--surface);
+    border:1px solid var(--line);
+    box-shadow:0 1px 2px rgba(17,25,27,.03),0 44px 80px -62px rgba(17,25,27,.6);
+    isolation:isolate;
+  }
+
+  /* ---------- 图片区：无任何浮层文字，只保留右下角指示器 ---------- */
+  .hero-media{
+    position:relative;
+    height:clamp(280px,40vw,500px);
+    background:#081d1b;
+    overflow:hidden;
+  }
+  .hero-slides{position:absolute;inset:0;z-index:1;}
+  .vslide{
+    position:absolute;inset:0;
+    opacity:0;
+    transform:scale(1.07);
+    transition:opacity .9s ease,transform 7s linear;
+    will-change:opacity,transform;
+  }
+  .vslide.on{opacity:1;transform:scale(1);}
+  /* 插画版 banner 作为备用层：想切回插画时，把这一行的 display:none 去掉即可 */
+  .vslide-art{position:absolute;inset:0;width:100%;height:100%;display:none;}
+  .vslide::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(900px 460px at 78% 14%,rgba(255,255,255,.10),transparent 62%),
+      radial-gradient(620px 380px at 8% 98%,rgba(0,0,0,.36),transparent 66%);
+  }
+  /* 图片优先，加载失败时回落到后面的渐变 */
+  .v1{background-image:url("assets/img/banner-1.jpg"),radial-gradient(125% 125% at 82% 8%,#2f7a6f 0%,#17423d 52%,#081d1b 100%);}
+  .v2{background-image:url("assets/img/banner-2.jpg"),radial-gradient(125% 125% at 82% 8%,#8a5e2b 0%,#4a3215 52%,#1a1207 100%);}
+  .v3{background-image:url("assets/img/banner-3.jpg"),radial-gradient(125% 125% at 82% 8%,#2f6486 0%,#1a384c 52%,#0a1822 100%);}
+  .v1,.v2,.v3{
+    background-size:cover,cover;
+    background-position:center,center;
+    background-repeat:no-repeat,no-repeat;
+    background-color:#081d1b;
+  }
+
+  /* 轻微底部压暗，保证右下角指示器可读 */
+  .hero-media::after{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg,
+      rgba(5,14,16,.16) 0%,
+      rgba(5,14,16,0) 34%,
+      rgba(5,14,16,.04) 62%,
+      rgba(5,14,16,.52) 100%);
+  }
+
+  .hero-media-inner{
+    position:absolute;inset:0;z-index:3;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:24px 28px;
+  }
+
+  .hero-media-foot{
+    display:flex;align-items:center;justify-content:flex-end;gap:16px;
+  }
+  .hero-counter{
+    display:inline-flex;align-items:baseline;gap:5px;
+    font-family:ui-monospace,Consolas,monospace;
+    font-size:10.5px;letter-spacing:.1em;color:rgba(255,255,255,.55);
+  }
+  .hero-counter b{font-size:15px;font-weight:600;color:#fff;letter-spacing:.02em;}
+  .hero-dots{display:flex;gap:6px;}
+  .hero-dot{
+    width:24px;height:2px;padding:0;border:0;cursor:pointer;
+    background:rgba(255,255,255,.28);
+    transition:background .2s,width .2s;
+  }
+  .hero-dot:hover{background:rgba(255,255,255,.62);}
+  .hero-dot.on{width:36px;background:#fff;}
+
+  /* ---------- 文字区：标题 / 说明 / 按钮 + 数据脚注 ---------- */
+  .hero-body{
+    display:flex;flex-direction:column;
+    padding:36px 42px 34px;
+  }
+  .hero-kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--copper);margin-bottom:15px;
+  }
+  .hero-kicker i{width:6px;height:6px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 4px rgba(169,116,60,.14);flex-shrink:0;}
+  .hero-copy{min-width:0;}
+  .hero-copy h1{
+    font-size:clamp(27px,3.3vw,42px);
+    font-weight:700;letter-spacing:-.035em;line-height:1.14;
+    color:var(--ink);text-wrap:balance;
+    margin-bottom:15px;
+  }
+  .hero-lead{
+    font-size:14px;color:var(--muted);line-height:1.8;
+    max-width:680px;
+  }
+  .hero-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    margin-top:28px;padding-top:24px;border-top:1px solid var(--line);
+  }
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .hero-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);}
+  .hero-meta b{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;}
+  .hm-dot{width:3px;height:3px;border-radius:50%;background:var(--line-2);display:inline-block;flex-shrink:0;}
+
+  /* ================= 快捷栏 ================= */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);margin-top:38px;}
+  .quick a{padding:20px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;transition:background .18s;}
+  .quick a:last-child{border-right:none;}
+  .quick a:hover{background:rgba(0,0,0,.02);text-decoration:none;}
+  .q-idx{font-family:ui-monospace,Consolas,monospace;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--line-2);margin-bottom:6px;}
+  .quick strong{font-size:13.5px;font-weight:600;color:var(--ink);}
+  .quick span{font-size:11.5px;color:var(--muted);line-height:1.5;}
+
+  /* 首页：资料速览 */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;}
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:3px;}
+  .fact b{font-family:ui-monospace,Consolas,monospace;font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--brand);line-height:1.15;}
+  .fact span{font-size:11.5px;color:var(--muted);line-height:1.5;}
+
+  /* ================= 区块标题 ================= */
+  .block-head{margin-bottom:22px;}
+  .kicker{display:block;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);}
+  .block-head h2{font-size:clamp(21px,2.3vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-top:7px;}
+  .block-head p{font-size:13px;color:var(--muted);margin-top:7px;max-width:620px;line-height:1.7;}
+  .section-gap{margin-top:56px;}
+
+  /* ================= 首页私服卡片 ================= */
+  .server-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .server-card{
+    display:flex;flex-direction:column;gap:12px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+    padding:22px;cursor:pointer;text-decoration:none;color:inherit;
+    transition:border-color .2s,box-shadow .2s,transform .2s;
+  }
+  .server-card:hover{border-color:var(--line-2);transform:translateY(-2px);text-decoration:none;box-shadow:0 1px 2px rgba(17,25,27,.03),0 18px 34px -28px rgba(17,25,27,.35);}
+  .sc-top{display:flex;align-items:center;gap:10px;}
+  .sc-tag{font-size:10px;font-weight:600;letter-spacing:.06em;padding:2px 8px;border-radius:4px;flex-shrink:0;}
+  .sc-status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);}
+  .sc-status i{width:6px;height:6px;border-radius:50%;background:#3f9d6d;box-shadow:0 0 0 3px rgba(63,157,109,.1);}
+  .sc-status i.off{background:#c3c9cf;box-shadow:none;}
+  .server-card h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35;}
+  .server-card p{font-size:12.5px;color:var(--muted);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .sc-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--muted);}
+  .sc-meta strong{color:var(--ink-2);font-weight:500;}
+  .sc-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:auto;font-size:12px;color:var(--brand-2);font-weight:600;}
+  .sc-foot span{transition:transform .2s;}
+  .server-card:hover .sc-foot span{transform:translateX(3px);}
+
+  /* ================= 非对称分栏 ================= */
+  .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:52px;align-items:start;padding:52px 0;border-bottom:1px solid var(--line);}
+  .split:last-of-type{border-bottom:none;}
+  .split-copy h2{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin:8px 0 10px;}
+  .split-copy p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:20px;}
+
+  .stage-list{border-top:1px solid var(--line);}
+  .stage-row{display:flex;align-items:baseline;gap:18px;padding:15px 4px;border-bottom:1px solid var(--line);transition:background .16s;}
+  .stage-row:hover{background:rgba(0,0,0,.018);text-decoration:none;}
+  .stage-num{flex-shrink:0;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--copper);width:24px;}
+  .stage-body{flex:1;min-width:0;}
+  .stage-body strong{display:block;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.5;}
+  .stage-body span{font-size:12px;color:var(--muted);line-height:1.6;}
+  .stage-go{font-size:11px;color:var(--copper);font-weight:600;white-space:nowrap;}
+
+  /* ================= 卡片 ================= */
+  .grid{display:grid;gap:14px;}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:9px;transition:border-color .2s,box-shadow .2s;}
+  .card:hover{border-color:var(--line-2);box-shadow:0 1px 2px rgba(17,25,27,.03),0 16px 32px -26px rgba(17,25,27,.3);}
+  .card .idx{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--line-2);}
+  .card h3{font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--ink);}
+  .card p{font-size:12.5px;color:var(--muted);line-height:1.7;}
+  .card .card-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:10px;}
+  .card .card-links a{font-size:12px;font-weight:600;color:var(--brand-2);border-bottom:1px solid transparent;transition:border-color .18s;}
+  .card .card-links a:hover{border-color:var(--brand-2);text-decoration:none;}
+
+  .pill{display:inline-flex;align-items:center;font-size:10px;font-weight:600;letter-spacing:.06em;padding:2px 8px;border-radius:4px;width:fit-content;}
+  .pill-blue{background:var(--brand-soft);color:var(--brand);}
+  .pill-gold{background:var(--copper-soft);color:var(--copper);}
+  .pill-green{background:var(--green-soft);color:var(--green);}
+  .pill-rose{background:var(--rose-soft);color:var(--rose);}
+
+  /* ================= 列表链接 ================= */
+  .link-list{border-top:1px solid var(--line);}
+  .link-row{display:flex;align-items:baseline;gap:16px;padding:15px 4px;border-bottom:1px solid var(--line);transition:background .16s;}
+  .link-row:hover{background:rgba(0,0,0,.018);text-decoration:none;}
+  .link-row .lr-name{font-size:13.5px;font-weight:600;color:var(--ink);min-width:150px;}
+  .link-row .lr-desc{font-size:12.5px;color:var(--muted);flex:1;line-height:1.6;}
+  .link-row .lr-go{font-size:11px;color:var(--copper);font-weight:600;white-space:nowrap;}
+
+  /* ================= 折叠攻略 ================= */
+  .guide-list{border-top:1px solid var(--line);}
+  .guide-item{border-bottom:1px solid var(--line);}
+  .guide-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:17px 4px;font-size:14px;font-weight:600;color:var(--ink);transition:color .16s;}
+  .guide-item summary::-webkit-details-marker{display:none;}
+  .guide-item summary:hover{color:var(--brand);}
+  .guide-item summary::after{content:"+";margin-left:auto;flex-shrink:0;font-size:17px;font-weight:300;color:var(--muted);width:20px;text-align:center;}
+  .guide-item[open] summary::after{content:"−";color:var(--brand);}
+  .guide-step{flex-shrink:0;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--copper);}
+  .guide-body{padding:0 4px 20px 36px;}
+  .guide-body ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .guide-body li{position:relative;padding-left:16px;font-size:13px;color:var(--ink-2);line-height:1.75;}
+  .guide-body li::before{content:"";position:absolute;left:2px;top:10px;width:4px;height:4px;border-radius:50%;background:var(--line-2);}
+  .guide-body li strong{color:var(--ink);font-weight:600;}
+
+  /* ================= 表格 ================= */
+  .table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th{text-align:left;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 18px;border-bottom:1px solid var(--line);background:var(--bg);}
+  td{padding:13px 18px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;line-height:1.65;}
+  tr:last-child td{border-bottom:none;}
+  td:first-child{font-weight:600;color:var(--ink);white-space:nowrap;}
+
+  /* ================= 提示 ================= */
+  .tip{display:flex;align-items:flex-start;gap:12px;border-left:2px solid var(--copper);padding:2px 0 2px 14px;margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.7;}
+  .tip strong{color:var(--copper);font-weight:600;}
+
+  /* ================= 视频 ================= */
+  .video-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start;}
+  .video-frame{background:#0a1416;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);}
+  .video-frame iframe{width:100%;height:100%;border:0;display:block;}
+  .video-list{border-top:1px solid var(--line);}
+  .video-item{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);padding:13px 4px;cursor:pointer;font-family:inherit;color:inherit;transition:background .16s;}
+  .video-item:hover{background:rgba(0,0,0,.02);}
+  .vi-play{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:all .18s;}
+  .vi-play svg{width:9px;height:9px;fill:var(--muted);transition:fill .18s;}
+  .video-item.on .vi-play{background:var(--brand);border-color:var(--brand);}
+  .video-item.on .vi-play svg{fill:#fff;}
+  .vi-meta{min-width:0;}
+  .vi-meta strong{display:block;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .video-item.on .vi-meta strong{color:var(--brand);}
+  .vi-meta span{font-size:11px;color:var(--muted);}
+
+  /* ================= 直播 ================= */
+  .live-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .live-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s,box-shadow .2s;}
+  .live-card:hover{border-color:var(--line-2);box-shadow:0 1px 2px rgba(17,25,27,.03),0 16px 32px -26px rgba(17,25,27,.3);}
+  .live-avatar{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:14px;font-weight:600;}
+  .live-body{flex:1;min-width:0;}
+  .live-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+  .live-top strong{font-size:13.5px;font-weight:600;color:var(--ink);}
+  .live-status{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:3px;}
+  .live-on{background:var(--green-soft);color:var(--green);}
+  .live-off{background:rgba(0,0,0,.045);color:var(--muted);}
+  .live-desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:9px;}
+  .live-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);}
+  .live-foot .room{font-family:ui-monospace,Consolas,monospace;color:var(--ink-2);font-weight:500;}
+  .live-foot a{font-size:11.5px;font-weight:600;color:var(--brand-2);}
+
+  /* ================= 私服详情页 ================= */
+  .sp-head{padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:30px;}
+  .sp-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.08em;padding:2px 9px;border-radius:4px;margin-bottom:12px;}
+  .sp-head h1{font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.2;margin-bottom:10px;}
+  .sp-sub{font-size:14px;color:var(--muted);max-width:680px;line-height:1.75;}
+  .sp-layout{display:grid;grid-template-columns:1.6fr .9fr;gap:44px;align-items:start;}
+  .sp-aside{position:sticky;top:calc(var(--topbar-h) + 24px);display:flex;flex-direction:column;gap:14px;}
+  .sp-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;}
+  .sp-panel h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600;}
+  .sp-row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:8px 0;border-bottom:1px dashed var(--line);}
+  .sp-row:last-child{border-bottom:none;padding-bottom:0;}
+  .sp-row span{color:var(--muted);flex-shrink:0;}
+  .sp-row strong{font-weight:500;text-align:right;color:var(--ink-2);word-break:break-word;}
+  .sp-code{display:flex;align-items:center;gap:8px;background:rgba(20,30,35,.035);border:1px solid var(--line);border-radius:8px;padding:8px 10px;}
+  .sp-code code{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--copper);word-break:break-all;}
+  .sp-copy{flex-shrink:0;background:#fff;border:1px solid var(--line-2);color:var(--ink-2);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .16s;}
+  .sp-copy:hover{border-color:var(--brand);color:var(--brand);}
+  .sp-copy.copied{background:var(--green-soft);border-color:rgba(47,107,79,.3);color:var(--green);}
+  .sp-links{display:flex;flex-direction:column;gap:8px;}
+  .sp-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-2);padding:9px 12px;border:1px solid var(--line);border-radius:8px;transition:all .16s;}
+  .sp-links a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none;}
+  .sp-links a::after{content:"↗";font-size:10px;color:var(--muted);}
+
+  .sp-main{min-width:0;}
+  .sp-panel-view{animation:fade .2s ease;}
+
+  .sp-features{display:flex;flex-direction:column;gap:10px;}
+  .sp-feature{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink-2);line-height:1.65;}
+  .sp-feature::before{content:"";flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--brand);margin-top:8px;opacity:.6;}
+
+  .sp-block-title{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);margin:26px 0 14px;}
+  .sp-block-title:first-child{margin-top:0;}
+
+  .sp-access{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;font-size:13px;color:var(--ink-2);line-height:1.75;}
+  .sp-access .box-label{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);background:var(--copper-soft);border-radius:4px;padding:2px 8px;margin-bottom:10px;}
+
+  .sp-warn{background:var(--rose-soft);border:1px solid rgba(154,74,74,.18);border-radius:var(--r);padding:20px 22px;font-size:13px;color:#7c4242;line-height:1.8;}
+  .sp-warn h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:10px;font-weight:700;}
+
+  /* ================= 版本页：详细内容块 ================= */
+  .sp-p{font-size:13px;color:var(--ink-2);line-height:1.85;margin-bottom:16px;}
+  .sp-p:last-child{margin-bottom:0;}
+  .sp-h3{font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:26px 0 12px;padding-left:10px;border-left:3px solid var(--brand);line-height:1.4;}
+  .sp-h3:first-child{margin-top:0;}
+  .sp-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:18px;}
+  .sp-list:last-child{margin-bottom:0;}
+  .sp-list li{position:relative;padding-left:17px;font-size:13px;color:var(--ink-2);line-height:1.8;}
+  .sp-list li::before{content:"";position:absolute;left:2px;top:9px;width:4px;height:4px;border-radius:50%;background:var(--line-2);}
+  .sp-list li strong,.sp-p strong,.sp-kv strong,.sp-step-txt strong{color:var(--ink);font-weight:600;}
+  .sp-p code,.sp-list li code,.td-note code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:rgba(20,30,35,.05);border-radius:4px;padding:1px 5px;color:var(--copper);}
+
+  .sp-steps{list-style:none;counter-reset:spstep;display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+  .sp-steps:last-child{margin-bottom:0;}
+  .sp-steps li{counter-increment:spstep;position:relative;padding:12px 14px 12px 44px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink-2);line-height:1.75;}
+  .sp-steps li::before{
+    content:counter(spstep,decimal-leading-zero);position:absolute;left:13px;top:12px;
+    font-family:ui-monospace,Consolas,monospace;font-size:10.5px;font-weight:700;letter-spacing:.04em;
+    color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:2px 6px;
+  }
+
+  .sp-kv{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;margin-bottom:18px;}
+  .sp-kv-row{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:12.5px;}
+  .sp-kv-row:last-child{border-bottom:none;}
+  .sp-kv-row > span{color:var(--muted);}
+  .sp-kv-row > strong{font-weight:500;color:var(--ink-2);line-height:1.7;}
+
+  .sp-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px;}
+  .sp-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s;}
+  .sp-card:hover{border-color:var(--line-2);}
+  .sp-card > strong{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;}
+  .sp-card > span:last-child{font-size:12.5px;color:var(--muted);line-height:1.75;}
+  .sp-card .pill{margin-bottom:2px;}
+
+  .sp-table{margin-bottom:18px;}
+  .sp-table table{font-size:12.5px;}
+  .sp-table th{white-space:nowrap;}
+  .sp-table td:first-child{white-space:normal;min-width:104px;}
+  .sp-table td{padding:11px 14px;}
+  .sp-table th{padding:11px 14px;}
+  .sp-table td ul{list-style:none;display:flex;flex-direction:column;gap:3px;}
+  .sp-table td ul li{position:relative;padding-left:11px;}
+  .sp-table td ul li::before{content:"·";position:absolute;left:2px;color:var(--line-2);}
+  .td-link{font-weight:600;color:var(--brand-2);white-space:nowrap;}
+  .td-link:hover{color:var(--brand);text-decoration:none;border-bottom:1px solid currentColor;}
+  .td-ext{margin-left:4px;font-size:10px;color:var(--muted);}
+
+  .sp-note{border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 10px 10px 0;padding:14px 16px;font-size:12.5px;color:var(--ink-2);line-height:1.8;margin-bottom:18px;}
+  .sp-note strong{color:var(--brand);}
+
+  /* 邀请码 / 兑换码列表 */
+  .sp-codes{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+  .sp-code-row{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;}
+  .sp-code-row code{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--copper);word-break:break-all;}
+  .sp-code-tag{flex-shrink:0;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:3px 8px;}
+
+  /* ================= 页脚 ================= */
+  .footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 6px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);}
+  .footer a{color:var(--muted);}
+  .footer a:hover{color:var(--brand);text-decoration:none;}
+
+  /* ================= 移动端遮罩 ================= */
+  .scrim{display:none;position:fixed;inset:var(--topbar-h) 0 0 0;background:rgba(17,25,27,.32);z-index:140;backdrop-filter:blur(2px);}
+  .scrim.on{display:block;}
+
+  /* ================= 响应式 ================= */
+  @media (max-width:1180px){
+    .brand-sub{display:none;}
+    .nav a{font-size:12.5px;padding:6px 8px;}
+    .nav-ver{font-size:12px;padding:6px 7px;}
+    .nav-sep{margin:0 1px;}
+    .topbar-inner{gap:12px;}
+  }
+  @media (max-width:1080px){
+    /* 版本条目变多后，收窄顶栏版本条的占位 */
+    .nav-ver{padding:6px 6px;}
+    .nav-ver i{display:none;}
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .video-layout{grid-template-columns:1fr;}
+    .sp-layout{grid-template-columns:1fr;gap:28px;}
+    .sp-aside{position:static;}
+    .main{padding:28px 30px 76px;}
+
+    /* Hero 适配 */
+    .hero-media{height:clamp(250px,42vw,420px);}
+    .hero-body{padding:30px 34px 30px;}
+    .hero-lead{max-width:560px;}
+  }
+  @media (max-width:980px){
+    .nav-ver{padding:6px 5px;font-size:11.5px;gap:4px;}
+    /* 极窄屏只保留前 5 个（官方 + 国服系），本地模拟器 / 俄服工具 走左侧「切换版本」与首页卡片 */
+    .nav-ver:nth-child(n+6){display:none;}
+
+    .hero-foot{flex-direction:column;align-items:flex-start;gap:16px;margin-top:24px;padding-top:20px;}
+    .hero-actions{width:100%;}
+  }
+  @media (max-width:860px){
+    .nav{display:none;}
+    .menu-toggle{display:block;}
+    .nav-drop{display:none;}
+    .topbar-cta{margin-left:auto;}
+    .only-mobile{display:flex;}
+    .sidebar{
+      position:fixed;top:var(--topbar-h);left:0;bottom:0;z-index:150;
+      transform:translateX(-100%);transition:transform .26s cubic-bezier(.4,0,.2,1);
+      box-shadow:12px 0 40px rgba(17,25,27,.08);
+    }
+    .sidebar.open{transform:translateX(0);}
+    .main{padding:20px 18px 56px;}
+
+    .grid-3,.grid-2{grid-template-columns:1fr;}
+    .server-grid{grid-template-columns:1fr;}
+    .quick{grid-template-columns:repeat(2,1fr);}
+    .quick a:nth-child(2){border-right:none;}
+    .quick a:nth-child(1),.quick a:nth-child(2){border-bottom:1px solid var(--line);}
+    .split{grid-template-columns:1fr;gap:24px;padding:40px 0;}
+    .live-grid{grid-template-columns:1fr;}
+    .sp-cards{grid-template-columns:1fr;}
+    .sp-kv-row{grid-template-columns:1fr;gap:2px;}
+    .sp-steps li{padding-right:12px;}
+    .facts{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .hero{border-radius:16px;}
+    .hero-media{height:215px;}
+    .hero-media-inner{padding:16px 18px;}
+    .hero-counter b{font-size:14px;}
+    .hero-dot{width:18px;}
+    .hero-dot.on{width:28px;}
+
+    .hero-body{padding:22px 20px 24px;}
+    .hero-kicker{font-size:9.5px;letter-spacing:.12em;margin-bottom:12px;}
+    .hero-copy h1{font-size:25px;margin-bottom:10px;}
+    .hero-lead{font-size:12.5px;}
+    .hero-actions{gap:8px;}
+    .hero-actions .btn{flex:1;justify-content:center;padding:11px 14px;}
+    .hero-meta{font-size:11px;gap:8px;}
+
+    .grid-4{grid-template-columns:1fr;}
+    .quick{grid-template-columns:1fr;}
+    .quick a{border-right:none;border-bottom:1px solid var(--line);}
+    .quick a:last-child{border-bottom:none;}
+    .table-wrap{overflow-x:auto;}
+    table{min-width:560px;}
+    .guide-body{padding-left:4px;}
+    .link-row{flex-wrap:wrap;gap:4px 16px;}
+    .link-row .lr-desc{flex-basis:100%;}
+    .footer{flex-direction:column;gap:8px;}
+    .topbar-inner{padding:0 14px;gap:10px;}
+    .to-top{right:16px;bottom:16px;width:40px;height:40px;}
+  }
+</style>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <header>
-        <div class="container">
-            <nav>
-                <div class="logo">
-                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0wIDE4Yy00LjQxIDAtOC0zLjU5LTgtOHMzLjU5LTggOC04IDggMy41OSA4IDgtMy41OSA4LTggMy41OSA4LTggOHptMy41LTljLjgzIDAgMS41LS42NyAxLjUtMS41UzE2LjMzIDggMTUuNSA4IDE0IDguNjcgMTQgOC41IDE0LjUgOSAxNS41IDkgNVMyLjUgMS41IDEuNSAxLjV6Ii8+PC9zdmc+" alt="Logo">
-                    <h1>俄罗斯钓鱼4·X</h1>
-                </div>
-                <ul class="nav-links">					
-					<li><a href="#home">首页</a></li>
-                    <li><a href="#about">游戏介绍</a></li>
-                    <li><a href="#roadmap">更新日志</a></li>
-                    <li><a href="#newbie-guides">萌新指南</a></li>
-                    <li><a href="#news">钓鱼资讯</a></li>
-                    <li><a href="#gallery">游戏风采</a></li>
-                    <li><a href="#guides">钓鱼技巧</a></li>
-                    <li><a href="#contact">联系我们</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <!-- 英雄区域 -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h2 class="fade-in">俄罗斯钓鱼4 - 钓鱼爱好者的天堂！</h2>
-                <p class="fade-in delay-1">体验最真实的钓鱼模拟游戏，探索世界各地的钓鱼胜地，与全球钓鱼爱好者分享钓鱼乐趣。</p>
-                <div class="hero-buttons fade-in delay-2">
-                    <a href="https://rf4game.com/" target="_blank" class="btn">立即下载</a>
-                    <a href="#about" class="btn btn-secondary">了解更多</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 游戏介绍 -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-title">
-                <h2>游戏介绍</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="http://rf4game.com/wp-content/uploads/2022/10/gameplay05.jpg" alt="游戏介绍">
-                </div>
-                <div class="about-text">
-                    <h3>俄罗斯钓鱼4</h3>
-                    <p>俄罗斯钓鱼4是一款由俄罗斯游戏公司开发的休闲钓鱼模拟游戏，自2018年发布以来，凭借其真实的钓鱼体验、丰富的鱼类品种、精美的游戏画面和逼真的物理引擎，吸引了全球数百万钓鱼爱好者的关注。</p>
-                    <p>游戏中，玩家可以探索世界各地的钓鱼胜地，从宁静的湖泊到湍急的河流，从神秘的沼泽地到广阔的海洋，每一个场景都经过精心设计，带来身临其境的钓鱼体验。同时，游戏中还提供了丰富的装备选购，从入门级的鱼竿到专业的渔具，满足不同玩家的需求。</p>
-                    <p>无论您是钓鱼新手还是资深渔夫，俄罗斯钓鱼4都能为您提供无穷的乐趣和挑战。</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 未来计划 -->
-    <section id="roadmap" class="roadmap">
-        <div class="container">
-            <div class="section-title">
-                <h2>更新日志</h2>
-            </div>
-            <div class="roadmap-grid">
-                <div class="roadmap-card">
-                    <div class="roadmap-header">
-                        <h3>1.3.0版本</h3>
-                    </div>
-                    <div class="roadmap-content">
-                        <p>2023年10月15日发布</p>
-                        <ul>
-                            <li>新增亚洲钓鱼地图，包括中国、日本和韩国的经典钓点</li>
-                            <li>增加30种新鱼类，包括多种亚洲特有鱼类</li>
-                            <li>新增钓鱼教程系统，帮助新手快速上手</li>
-                            <li>优化游戏性能，修复部分已知bug</li>
-                            <li>新增鱼类百科功能，记录已捕获鱼类信息</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="roadmap-card">
-                    <div class="roadmap-header">
-                        <h3>1.2.0版本</h3>
-                    </div>
-                    <div class="roadmap-content">
-                        <p>2023年6月20日发布</p>
-                        <ul>
-                            <li>新增欧洲钓鱼地图，包括多瑙河、莱茵河等著名水域</li>
-                            <li>增加15种新型鱼类，包括欧洲鳟鱼、鲤鱼等</li>
-                            <li>新增季节变化系统，不同季节鱼类行为和分布不同</li>
-                            <li>新增成就系统，完成特定任务获得成就和奖励</li>
-                            <li>优化天气系统，增加雨天、雪天等特殊天气效果</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="roadmap-card">
-                    <div class="roadmap-header">
-                        <h3>1.1.0版本</h3>
-                    </div>
-                    <div class="roadmap-content">
-                        <p>2023年3月5日发布</p>
-                        <ul>
-                            <li>新增北美钓鱼地图，包括密歇根湖、五大湖等著名水域</li>
-                            <li>增加10种新型鱼类，包括鲈鱼、鲑鱼等</li>
-                            <li>新增鱼类习性系统，不同鱼类对饵料和环境的偏好不同</li>
-                            <li>优化物理引擎，钓鱼动作更加真实自然</li>
-                            <li>新增鱼类图鉴功能，记录已捕获鱼类信息</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 萌新指南 -->
-<section id="newbie-guides" class="about">
-    <div class="container">
-        <div class="section-title">
-            <h2>萌新指南</h2>
-        </div>
-        <div class="about-content">
-            <div class="about-image">
-                <img src="http://rf4game.com/wp-content/uploads/2022/10/gameplay07.jpg" alt="新人指南">
-            </div>
-            <div class="about-text">
-                <h3>新人指南</h3>
-                <p>欢迎来到俄罗斯钓鱼4！这里是为新手钓手准备的入门指南。</p>
-                <p>1. <strong>新手教程</strong>：完成新手教程可获得丰厚奖励，帮助你快速了解游戏基础操作。</p>
-                <p>2. <strong>渔具选择</strong>：根据个人喜好选择适合的渔具，包括鱼竿、鱼线、鱼钩等，每个渔具都有独特的优势和玩法。</p>
-                <p>3. <strong>任务系统</strong>：完成游戏任务可获得经验、金币和装备等奖励，助力快速成长。</p>
-                <p>4. <strong>探索水域</strong>：每一个水域都需要仔细探索和发现，不仅能获得丰厚奖励，还可以提升属性。</p>
-            </div>
-        </div>
-        <div class="about-content">
-            <div class="about-image">
-                <img src="http://rf4game.com/wp-content/uploads/2022/10/gameplay08.jpg" alt="进阶指南">
-            </div>
-            <div class="about-text">
-                <h3>进阶指南</h3>
-                <p>掌握基础后，进阶指南将帮助你更深入地了解游戏。</p>
-                <p>1. <strong>装备升级</strong>：通过装备升级提升装备属性，增强角色战斗力。</p>
-                <p>2. <strong>饵料搭配</strong>：根据不同鱼种和环境选择合适的饵料组合，发挥最大钓鱼效能。</p>
-                <p>3. <strong>技能提升</strong>：学习高级钓鱼技巧，提升技能等级，提高钓鱼成功率。</p>
-                <p>4. <strong>成就系统</strong>：通过钓鱼和探索提高成就值，增加特殊奖励。</p>
-            </div>
-        </div>
-        <div class="about-content">
-            <div class="about-image">
-                <img src="http://rf4game.com/wp-content/uploads/2022/10/komarinoe03.jpg" alt="多人指南">
-            </div>
-            <div class="about-text">
-                <h3>多人指南</h3>
-                <p>欢迎来到多人模式！这里是为新手钓手准备的多人模式指南。</p>
-                <p>1. <strong>社交系统</strong>：根据兴趣加入不同的钓鱼社区，帮助你快速融入多人游戏环境。</p>
-                <p>2. <strong>团队钓鱼</strong>：通过组队钓鱼获取更多奖励，提升辅助属性和团队Buff。</p>
-                <p>3. <strong>休闲模式</strong>：可以与大家一起参与休闲钓鱼活动，结交志同道合的朋友。</p>
-                <p>4. <strong>竞技模式</strong>：与对手进行钓鱼竞技比赛，获得丰厚奖励，快速提升排名。</p>
-            </div>
-        </div>
+<!-- ================= 顶部导航（固定，全局导航 + 版本直铺 + 资源下拉） ================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-left">
+      <button class="menu-toggle" id="menuToggle" aria-label="打开目录">☰</button>
+      <a class="brand" href="#home" onclick="switchBlock('home')" title="RF4 · 俄罗斯钓鱼4 · 综合资源">
+        <span class="brand-mark">
+          <img src="assets/img/logo.png" alt="俄罗斯钓鱼4 RF4 站标" width="34" height="34">
+        </span>
+        <span>俄罗斯钓鱼4 <span class="brand-sub"> /  RF4 · 综合资源</span></span>
+      </a>
     </div>
-</section>
-	
-    <!-- 最新动态 -->
-    <section id="news" class="news">
-        <div class="container">
-            <div class="section-title">
-                <h2>钓鱼资讯</h2>
-            </div>
-            <div class="news-grid">
-                <div class="news-card">
-                    <div class="news-image">
-                        <img src="http://rf4game.com/wp-content/uploads/2019/04/ahtuba_06.jpg" alt="资讯1">
-                    </div>
-                    <div class="news-info">
-                        <span class="news-date">2023年10月15日</span>
-                        <h3>俄罗斯钓鱼4 v1.3.0版本更新内容</h3>
-                        <p>新增亚洲钓鱼地图，增加30种新鱼类，优化游戏性能。</p>
-                    </div>
-                </div>
-                <div class="news-card">
-                    <div class="news-image">
-                        <img src="http://rf4game.com/wp-content/uploads/2019/04/belaya_02.jpg" alt="资讯2">
-                    </div>
-                    <div class="news-info">
-                        <span class="news-date">2023年9月20日</span>
-                        <h3>全球钓鱼比赛即将开启</h3>
-                        <p>第四届全球钓鱼比赛将于10月1日正式开始，丰厚奖金等你来拿。</p>
-                    </div>
-                </div>
-                <div class="news-card">
-                    <div class="news-image">
-                        <img src="http://rf4game.com/wp-content/uploads/2019/04/belaya_03.jpg" alt="资讯3">
-                    </div>
-                    <div class="news-info">
-                        <span class="news-date">2023年8月5日</span>
-                        <h3>新增游戏内购买系统</h3>
-                        <p>游戏内新增购买系统，玩家可以购买高级装备和特殊鱼饵。</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- 游戏风采 -->
-    <section id="gallery" class="gallery">
-        <div class="container">
-            <div class="section-title">
-                <h2>游戏风采</h2>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="http://rf4game.com/wp-content/uploads/2022/10/kuori02.jpg" alt="游戏截图1">
-                    <div class="overlay">
-                        <p>水塘</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska03.jpg" alt="游戏截图2">
-                    <div class="overlay">
-                        <p>水塘</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="http://rf4game.com/wp-content/uploads/2019/04/ahtuba_02.jpg" alt="游戏截图3">
-                    <div class="overlay">
-                        <p>水塘</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="http://rf4game.com/wp-content/uploads/2019/04/ahtuba_04.jpg" alt="游戏截图4">
-                    <div class="overlay">
-                        <p>水塘</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="http://rf4game.com/wp-content/uploads/2019/04/ahtuba_05.jpg" alt="游戏截图5">
-                    <div class="overlay">
-                        <p>水塘</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="http://rf4game.com/wp-content/uploads/2022/10/kuori04.jpg" alt="游戏截图6">
-                    <div class="overlay">
-                        <p>水塘</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="http://rf4game.com/wp-content/uploads/2019/04/ahtuba_01.jpg" alt="游戏截图7">
-                    <div class="overlay">
-                        <p>水塘</p>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="http://rf4game.com/wp-content/uploads/2019/04/ahtuba_03.jpg" alt="游戏截图8">
-                    <div class="overlay">
-                        <p>水塘</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <nav class="nav" id="globalNav">
+      <a href="#home" onclick="switchBlock('home')">首页</a>
+      <span class="nav-sep"></span>
+      <span class="nav-vers" id="navVers"></span>
+    </nav>
 
-    <!-- 攻略区 -->
-    <section id="guides" class="guides">
-        <div class="container">
-            <div class="section-title">
-                <h2>钓鱼技巧</h2>
-            </div>
-            <div class="guides-tabs">
-                <div class="guides-tab active" data-tab="fish">鱼类攻略</div>
-                <div class="guides-tab" data-tab="equipment">装备攻略</div>				
-                <div class="guides-tab" data-tab="locations">钓点攻略</div>
-            </div>
-            
-            <div id="fish" class="guides-content active">
-                <div class="guides-grid">
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="鱼类1">
-                        </div>
-                        <div class="guide-info">
-                            <h3>鲶鱼</h3>
-                            <p>鲶鱼是一种常见的淡水鱼类，体型较大，喜欢在水底活动，常出现在河流、湖泊的深水区。</p>
-							<h3>最佳钓点</h3>
-							<p>河流入湖口、桥墩附近、水草丛生的缓流区</p>
-							<h3>最佳饵料</h3>
-							<p>蚯蚓、红虫、鱼肠、蚌肉</p>
-							<h3>钓鱼技巧</h3>
-							<p>使用较重的铅坠，将鱼饵放置在水底，耐心等待鲶鱼上钩。鲶鱼吃饵动作较轻，需要仔细观察浮漂动静。</p>
-                        </div>
-                    </div>
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="鱼类2">
-                        </div>
-                        <div class="guide-info">
-                            <h3>鲈鱼</h3>
-                            <p>鲈鱼是一种肉质鲜美的鱼类，喜欢在水流较快的区域活动，对水质要求较高。</p>
-							<h3>最佳钓点</h3>
-							<p>河流急弯处、瀑布下游、桥墩迎水面</p>
-							<h3>最佳饵料</h3>
-							<p>小型活鱼、虾仁、仿真鱼饵</p>
-							<h3>钓鱼技巧</h3>
-							<p>使用较轻的装备，抛投到水流中，让饵料随水流自然漂动。鲈鱼喜欢追逐活动的饵料，需要适当提拉鱼竿引诱。</p>
-                        </div>
-                    </div>
-					<div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="鱼类3">
-                        </div>
-                        <div class="guide-info">
-                            <h3>鲑鱼</h3>
-                            <p>鲑鱼是一种洄游性鱼类，通常生活在海洋中，但在繁殖季节会回到淡水河流。</p>
-							<h3>最佳钓点</h3>
-							<p>河流入海口、瀑布上游、水流湍急的河道</p>
-							<h3>最佳饵料</h3>
-							<p>小鱼、虾类、鲑鱼专用鱼饵</p>
-							<h3>钓鱼技巧</h3>
-							<p>使用中等重量的装备，抛投到水流中，让饵料随水流自然漂动。鲑鱼喜欢在水流中层活动，需要适当调整浮漂深度。</p>
-                        </div>
-                    </div>
-					<div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="鱼类4">
-                        </div>
-                        <div class="guide-info">
-                            <h3>鳟鱼</h3>
-                            <p>鳟鱼是一种色彩斑斓的冷水性鱼类，对水质要求极高，通常生活在清澈的山间溪流中。</p>
-							<h3>最佳钓点</h3>
-							<p>山间溪流、瀑布附近、冷泉区域</p>
-							<h3>最佳饵料</h3>
-							<p>蚯蚓、红虫、蝇虫、仿真鱼饵</p>
-							<h3>钓鱼技巧</h3>
-							<p>使用轻型装备，采用飞蝇钓法或浮游钓法。鳟鱼对环境变化敏感，钓鱼时需保持安静，避免惊扰。</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div id="equipment" class="guides-content">
-                <div class="guides-grid">
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="装备1">
-                        </div>
-                        <div class="guide-info">
-                            <h3>新手套装</h3>
-                            <p>适合初学者的入门级装备，操作简单，性价比高。包含基础鱼竿、鱼轮、鱼线和简易鱼饵。</p>
-							<a href="#" target="_blank" class="btn">查看详情</a>
-                        </div>
-                    </div>
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="https://wallpaperaccess.com/full/478650.jpg" alt="装备2">
-                        </div>
-                        <div class="guide-info">
-                            <h3>进阶套装</h3>
-                            <p>适合有一定经验的玩家，装备性能全面提升，适合多种钓鱼场景。包含中等级别的鱼竿、鱼轮和专业鱼线。</p>
-							<a href="#" target="_blank" class="btn">查看详情</a>
-                        </div>
-                    </div>
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="装备3">
-                        </div>
-                        <div class="guide-info">
-                            <h3>专业套装</h3>
-                            <p>为钓鱼高手设计的专业级装备，采用高品质材料制作，性能卓越。适合挑战高级钓点和巨型鱼类。</p>
-							<a href="#" target="_blank" class="btn">查看详情</a>
-                        </div>
-                    </div>
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="装备4">
-                        </div>
-                        <div class="guide-info">
-                            <h3>传奇套装</h3>
-                            <p>游戏中最顶级的装备，全球限量发售，拥有独特的外观和超强的性能。是每一位钓鱼爱好者的终极梦想。</p>
-							<a href="#" target="_blank" class="btn">查看详情</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-			
-            <div id="locations" class="guides-content">
-                <div class="guides-grid">
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="钓点1">
-                        </div>
-                        <div class="guide-info">
-                            <h3>俄罗斯贝加尔湖</h3>
-                            <p>贝加尔湖是世界上最深的湖泊，拥有丰富的冷水鱼类资源。适合全年钓鱼，冬季还可体验独特的冰钓乐趣。</p>
-							<p><strong>推荐鱼类：</strong> 鲑鱼、鳟鱼、白鲑</p>
-							<p><strong>最佳季节：</strong> 全年</p>
-                        </div>
-                    </div>
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="钓点2">
-                        </div>
-                        <div class="guide-info">
-                            <h3>北美密歇根湖</h3>
-                            <p>密歇根湖是美国五大湖之一，水质清澈，鱼类资源丰富。周边设施完善，适合全家出游钓鱼。</p>
-							<p><strong>推荐鱼类：</strong> 鲈鱼、鲑鱼、梭鱼</p>
-							<p><strong>最佳季节：</strong> 春季和秋季</p>
-                        </div>
-                    </div>
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="钓点3">
-                        </div>
-                        <div class="guide-info">
-                            <h3>欧洲多瑙河</h3>
-                            <p>多瑙河是欧洲第二长河，流经多个国家，沿途风景秀丽。适合挑战大型淡水鱼类。</p>
-							<p><strong>推荐鱼类：</strong> 鲶鱼、鲤鱼、草鱼</p>
-							<p><strong>最佳季节：</strong> 春季和夏季</p>
-                        </div>
-                    </div>
-                    <div class="guide-card">
-                        <div class="guide-image">
-                            <img src="http://rf4game.com/wp-content/uploads/2022/10/tunguska02.jpg" alt="钓点4">
-                        </div>
-                        <div class="guide-info">
-                            <h3>亚洲湄公河</h3>
-                            <p>湄公河是亚洲最重要的跨国水系，拥有众多巨型淡水鱼类。是钓鱼爱好者的天堂。</p>
-							<p><strong>推荐鱼类：</strong> 巨暹罗鲤、巨型鲶鱼、湄公河巨鲈</p>
-							<p><strong>最佳季节：</strong> 旱季（11月-次年4月）</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-			
-        </div>
-    </section>
+    <div class="nav-drop" id="resDrop">
+      <button class="nav-drop-btn" id="resDropBtn" aria-haspopup="true" aria-expanded="false">
+        资源
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="nav-drop-panel" id="resDropPanel" role="menu"></div>
+    </div>
 
-    <!-- 页脚 -->
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>俄罗斯钓鱼4·X</h3>
-                    <ul>
-					<li><a href="#home">首页</a></li>
-                    <li><a href="#about">游戏介绍</a></li>
-                    <li><a href="#roadmap">更新日志</a></li>
-                    <li><a href="#newbie-guides">萌新指南</a></li>
-                    <li><a href="#news">钓鱼资讯</a></li>
-                    <li><a href="#gallery">游戏风采</a></li>
-                    <li><a href="#guides">钓鱼技巧</a></li>
-                    <li><a href="#contact">联系我们</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>皇宸</h3>
-                <ul>
-                    <li><a href="https://hc.ihcking.com">皇宸总部</a></li>
-                    <li><a href="https://hcbl.ihcking.com">皇宸部落</a></li>
-                    <li><a href="https://qlgh.ihcking.com">乾龙公会</a></li>
-                    <li><a href="https://qcjz.ihcking.com">卿城家族</a></li>
-                    <li><a href="https://fgsm.ihcking.com">枫谷师门</a></li>
-                    <li><a href="https://xf.ihcking.com">潇府</a></li>
-                    <li><a href="https://yg.ihcking.com">逸阁</a></li>
-                    <li><a href="https://qg.ihcking.com">卿阁</a></li>
-                    <li><a href="https://fg.ihcking.com">枫阁</a></li>
-                </ul>
-                </div>
-				<div class="footer-column">
-                    <h3>俄罗斯钓鱼4</h3>
-                    <ul>
-                        <li><a href="http://rf4game.com" target="_blank">游戏官网</a></li>
-                        <li><a href="http://rf4game.com/cn/news/" target="_blank">新闻资讯</a></li>
-                        <li><a href="http://rf4game.com/cn/records/" target="_blank">排行榜</a></li>
-                        <li><a href="https://rf4game.com/forumcn/" target="_blank">社区论坛</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>联系我们</h3>
-                    <ul>
-                        <li><a href="#"><i class="fab fa-qq"></i> 3010662388</a></li>
-						<li><a href="#"><i class="fab fa-weixin"></i> 3010662388</a></li>
-                        <li><a href="#">📧 hc@ihcking.com</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                <h3>关注我们</h3>
-                <div class="wechat-qrcode">
-                    <div class="wechat-qrcode-item">
-                        <img src="../.././assets/img/xfdyh.jpg" alt="微信公众号1">
-                        <p>皇宸订阅号</p>
-                    </div>
-                    <div class="wechat-qrcode-item">
-                        <img src="../.././assets/img/hcwfh.jpg" alt="微信公众号2">
-                        <p>皇宸服务号</p>
-                    </div>
-                </div>
-                <div class="social-platforms">
-                    <a href="#" title="哔哩哔哩"><i class="fab fa-bilibili"></i>
-                    </a>
-                    <a href="#" title="微博"><i class="fab fa-weibo"></i>
-                    </a>
-                    <a href="#" title="抖音"><i class="fab fa-tiktok"></i>
-                    </a>
-                    <a href="#" title="QQ群"><i class="fab fa-qq"></i>
-                    </a>
-                </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 俄罗斯钓鱼4·X. 保留所有权利.</p>
-            </div>
-        </div>
-    </footer>
+    <a class="topbar-cta" href="https://qm.qq.com/q/EjxwMMxqqk" target="_blank" rel="noopener noreferrer" title="加入 RF4 玩家群">社群交流</a>
+  </div>
+</header>
 
-    <script>
-        // 滚动动画
-        document.addEventListener('DOMContentLoaded', function() {
-            const fadeElements = document.querySelectorAll('.fade-in');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = 1;
-                    }
-                });
-            }, {
-                threshold: 0.1
-            });
-            
-            fadeElements.forEach(element => {
-                observer.observe(element);
-            });
-            
-            // 平滑滚动
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
-            
-            // 导航栏滚动效果
-            window.addEventListener('scroll', function() {
-                const header = document.querySelector('header');
-                if (window.scrollY > 50) {
-                    header.style.backgroundColor = 'rgba(26, 26, 46, 0.95)';
-                    header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.2)';
-                } else {
-                    header.style.backgroundColor = 'rgba(26, 26, 46, 0.9)';
-                    header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-                }
-            });
-            
-            // 攻略区选项卡切换
-            const tabs = document.querySelectorAll('.guides-tab');
-            const contents = document.querySelectorAll('.guides-content');
-            
-            tabs.forEach(tab => {
-                tab.addEventListener('click', () => {
-                    const tabId = tab.getAttribute('data-tab');
-                    
-                    // 移除所有active类
-                    tabs.forEach(t => t.classList.remove('active'));
-                    contents.forEach(c => c.classList.remove('active'));
-                    
-                    // 添加active类到当前选项卡和内容
-                    tab.classList.add('active');
-                    document.getElementById(tabId).classList.add('active');
-                });
-            });
-        });
-    </script>
+<div class="shell">
+
+  <!-- ================= 左侧导航（随页面模式切换内容） ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" id="sideSearch" placeholder="筛选目录…" autocomplete="off">
+    </div>
+
+    <div class="side-scroll">
+      <!-- 站内页面模式的分组 -->
+      <div class="side-group" data-group data-page-group>
+        <div class="side-label">导航</div>
+        <a class="side-link active" data-block="home" onclick="switchBlock('home')">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+          <span class="side-name">首页概览</span>
+        </a>
+        <a class="side-link" data-block="start" onclick="switchBlock('start')">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></span>
+          <span class="side-name">新手起步</span>
+        </a>
+        <a class="side-link" data-block="routes" onclick="switchBlock('routes')">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-6 4 3 7-9"/></svg></span>
+          <span class="side-name">发育路线</span>
+          <span class="side-badge">5</span>
+        </a>
+        <a class="side-link" data-block="spots" onclick="switchBlock('spots')">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 1 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span class="side-name">钓点速查</span>
+        </a>
+      </div>
+
+      <div class="side-group" data-group data-page-group>
+        <div class="side-label">内容</div>
+        <a class="side-link" data-block="videos" onclick="switchBlock('videos')">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span>
+          <span class="side-name">视频教程</span>
+        </a>
+        <a class="side-link" data-block="live" onclick="switchBlock('live')">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M6.5 6.5a7 7 0 0 0 0 11M17.5 6.5a7 7 0 0 1 0 11"/></svg></span>
+          <span class="side-name">直播频道</span>
+        </a>
+        <a class="side-link" data-block="community" onclick="switchBlock('community')">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 12 4h1a8 8 0 0 1 8 8z"/></svg></span>
+          <span class="side-name">社区讨论</span>
+        </a>
+      </div>
+
+      <div class="side-group" data-group data-page-group>
+        <div class="side-label">工具与外部资源</div>
+        <a class="side-link" data-block="tools" onclick="switchBlock('tools')">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <span class="side-name">工具与数据</span>
+        </a>
+        <a class="side-link side-ext" href="https://rf4it.sandoramix.dev" target="_blank" rel="noopener noreferrer">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 1 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span class="side-name">RF4 IT 地图</span>
+        </a>
+        <a class="side-link side-ext" href="https://rf4-cafe.ru/?lang=cn" target="_blank" rel="noopener noreferrer" title="俄罗斯钓鱼4 咖啡馆订单实时监控（17 处水域）">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg></span>
+          <span class="side-name">咖啡厅监控</span>
+        </a>
+        <a class="side-link side-ext" href="https://www.gamekee.com/rf4/" target="_blank" rel="noopener noreferrer">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></span>
+          <span class="side-name">GameKee Wiki</span>
+        </a>
+      </div>
+
+      <!-- 版本页面模式的分组（由 JS 动态渲染） -->
+      <div class="side-group" id="sideServerGroup" data-group style="display:none"></div>
+    </div>
+
+    <!-- 实时同步时钟（位于“数据状态”横线上方） -->
+    <div class="side-clock" aria-live="off">
+      <div class="clock-top">
+        <span class="clock-dot"></span>
+        <span class="clock-label">实时同步</span>
+      </div>
+      <div class="clock-time" id="sideClockTime">--:--:--</div>
+      <div class="clock-date" id="sideClockDate">正在同步本地时间…</div>
+    </div>
+
+    <!-- 数据状态：左侧状态小点 + 右侧更新版本号 -->
+    <div class="side-foot">
+      <div class="sf-label">
+        <span class="sf-dot"></span>
+        <span>数据状态</span>
+        <span class="sf-ver">v2026.11.27.1050</span>
+      </div>
+      <div class="sf-text">攻略与点位会随版本变化，出发前请用互动地图交叉验证。</div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ================= 主内容 ================= -->
+  <main class="main">
+    <div class="page">
+
+      <!-- ========== 首页 ========== -->
+      <section class="content-block active" id="block-home">
+
+        <!-- ===== Hero：纯图 + 下方横排文字 ===== -->
+        <div class="hero">
+
+          <!-- 图片区（视觉主体，无浮层文字） -->
+          <div class="hero-media">
+            <div class="hero-slides" aria-hidden="true">
+              <div class="vslide v1 on">
+                <svg class="vslide-art" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#0b2b28"/><stop offset=".62" stop-color="#2d7167"/><stop offset="1" stop-color="#9ec4b2"/>
+                    </linearGradient>
+                    <linearGradient id="wtr1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#1d524b"/><stop offset="1" stop-color="#071917"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="1600" height="560" fill="url(#sky1)"/>
+                  <circle cx="1188" cy="156" r="150" fill="#f6ecd2" opacity=".10"/>
+                  <circle cx="1188" cy="156" r="46" fill="#f8efd8" opacity=".92"/>
+                  <path d="M0 318 L120 280 L230 302 L340 258 L450 296 L560 262 L690 304 L800 268 L930 306 L1050 276 L1180 310 L1300 278 L1420 306 L1520 286 L1600 300 L1600 364 L0 364 Z" fill="#12403a" opacity=".72"/>
+                  <path d="M0 338 L140 314 L280 332 L420 302 L560 330 L700 308 L840 334 L980 312 L1120 336 L1260 314 L1400 336 L1520 320 L1600 332 L1600 374 L0 374 Z" fill="#0b2f2b" opacity=".88"/>
+                  <rect y="352" width="1600" height="208" fill="url(#wtr1)"/>
+                  <g fill="#d8ecdc" opacity=".36">
+                    <rect x="1080" y="372" width="220" height="5" rx="2.5"/>
+                    <rect x="1030" y="400" width="330" height="4" rx="2"/>
+                    <rect x="1102" y="428" width="180" height="3" rx="1.5"/>
+                    <rect x="1058" y="458" width="270" height="3" rx="1.5"/>
+                  </g>
+                  <g fill="#7fb3a4" opacity=".16">
+                    <rect x="120" y="392" width="380" height="3" rx="1.5"/>
+                    <rect x="200" y="430" width="300" height="2.5" rx="1.25"/>
+                    <rect x="80" y="472" width="420" height="2.5" rx="1.25"/>
+                  </g>
+                  <path d="M0 352 C120 342 210 358 300 352 C390 346 470 358 560 352 L560 376 L0 376 Z" fill="#061a18" opacity=".5"/>
+                  <g opacity=".95">
+                    <path d="M980 418 q58 24 128 0 q-10 18 -30 22 h-68 q-20 -4 -30 -22 z" fill="#04100f"/>
+                    <path d="M1044 418 v-32" stroke="#04100f" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="1060" cy="366" r="7.5" fill="#04100f"/>
+                    <path d="M1060 378 v24" stroke="#04100f" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M1046 418 l9 -22 13 4 -6 18z" fill="#04100f"/>
+                  </g>
+                  <g stroke="#051715" stroke-width="4" stroke-linecap="round" fill="none" opacity=".95">
+                    <path d="M290 560 C296 470 288 420 304 372"/>
+                    <path d="M324 560 C332 486 322 442 342 396"/>
+                    <path d="M358 560 C354 492 368 448 356 398"/>
+                    <path d="M390 560 C400 500 386 462 406 420"/>
+                    <path d="M422 560 C414 506 430 470 420 430"/>
+                  </g>
+                  <path d="M250 560 C310 500 290 470 340 440 C320 500 340 520 370 560 Z" fill="#041312"/>
+                </svg>
+              </div>
+              <div class="vslide v2">
+                <svg class="vslide-art" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#2a1c0d"/><stop offset=".5" stop-color="#8a5c2b"/><stop offset="1" stop-color="#e0b981"/>
+                    </linearGradient>
+                    <linearGradient id="wtr2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#5a3a17"/><stop offset="1" stop-color="#150d05"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="1600" height="560" fill="url(#sky2)"/>
+                  <circle cx="520" cy="322" r="190" fill="#ffd9a0" opacity=".16"/>
+                  <circle cx="520" cy="322" r="64" fill="#ffe4bb" opacity=".95"/>
+                  <path d="M0 190 C220 170 360 214 560 196 C760 178 900 214 1120 196 C1320 180 1460 208 1600 192 L1600 216 L0 216 Z" fill="#f3cf9a" opacity=".12"/>
+                  <path d="M0 252 C240 234 420 268 640 252 C860 236 1020 270 1240 254 C1400 242 1520 260 1600 252 L1600 270 L0 270 Z" fill="#f3cf9a" opacity=".09"/>
+                  <path d="M0 352 L160 326 L300 344 L460 320 L620 346 L780 324 L940 348 L1100 326 L1260 348 L1420 330 L1600 346 L1600 372 L0 372 Z" fill="#41280f" opacity=".92"/>
+                  <rect y="352" width="1600" height="208" fill="url(#wtr2)"/>
+                  <g fill="#ffd9a0">
+                    <rect x="470" y="374" width="120" height="6" rx="3" opacity=".5"/>
+                    <rect x="440" y="402" width="180" height="5" rx="2.5" opacity=".4"/>
+                    <rect x="480" y="432" width="120" height="4" rx="2" opacity=".32"/>
+                    <rect x="450" y="464" width="170" height="3" rx="1.5" opacity=".24"/>
+                    <rect x="500" y="500" width="90" height="3" rx="1.5" opacity=".18"/>
+                  </g>
+                  <g fill="none" stroke="#f0c179" opacity=".22">
+                    <ellipse cx="1150" cy="470" rx="34" ry="7" stroke-width="2"/>
+                    <ellipse cx="1150" cy="470" rx="62" ry="12" stroke-width="2"/>
+                    <ellipse cx="1214" cy="512" rx="28" ry="6" stroke-width="2"/>
+                  </g>
+                  <g stroke="#1a0f04" stroke-width="5" stroke-linecap="round" fill="none">
+                    <path d="M1180 560 C1174 486 1192 440 1180 396"/>
+                    <path d="M1216 560 C1226 492 1210 452 1232 410"/>
+                    <path d="M1252 560 C1244 500 1262 462 1250 424"/>
+                    <path d="M1290 560 C1298 508 1284 472 1306 436"/>
+                  </g>
+                  <g fill="#1a0f04" opacity=".9">
+                    <path d="M1168 404 q11 -28 25 -2 q-13 11 -25 2z"/>
+                    <path d="M1222 418 q11 -28 25 -2 q-13 11 -25 2z"/>
+                    <path d="M1240 432 q11 -28 25 -2 q-13 11 -25 2z"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="vslide v3">
+                <svg class="vslide-art" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#0a1a24"/><stop offset=".55" stop-color="#356f92"/><stop offset="1" stop-color="#a8cadb"/>
+                    </linearGradient>
+                    <linearGradient id="wtr3" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#12303f"/><stop offset="1" stop-color="#040e15"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="1600" height="560" fill="url(#sky3)"/>
+                  <circle cx="1236" cy="118" r="150" fill="#e8f3fa" opacity=".08"/>
+                  <circle cx="1236" cy="118" r="42" fill="#eef7fb" opacity=".9"/>
+                  <path d="M0 306 L90 214 L176 252 L256 194 L344 264 L434 226 L524 300 L612 268 L700 322 L0 344 Z" fill="#0c2734" opacity=".95"/>
+                  <path d="M1178 322 L1272 248 L1362 290 L1452 230 L1542 282 L1600 250 L1600 352 L1178 352 Z" fill="#0c2734" opacity=".95"/>
+                  <rect y="330" width="1600" height="230" fill="url(#wtr3)"/>
+                  <g stroke="#a9cfe0" fill="none" opacity=".26" stroke-linecap="round">
+                    <path d="M0 374 q40 -14 80 0 t80 0 t80 0 t80 0" stroke-width="3"/>
+                    <path d="M220 414 q40 -14 80 0 t80 0 t80 0 t80 0" stroke-width="3"/>
+                    <path d="M0 454 q40 -16 80 0 t80 0 t80 0 t80 0" stroke-width="2.5"/>
+                    <path d="M360 494 q40 -16 80 0 t80 0 t80 0 t80 0" stroke-width="2.5"/>
+                    <path d="M120 530 q40 -16 80 0 t80 0 t80 0" stroke-width="2"/>
+                  </g>
+                  <g stroke="#e6f2f8" stroke-width="2.5" fill="none" opacity=".55" stroke-linecap="round">
+                    <path d="M858 152 q12 -10 24 0"/><path d="M882 152 q12 -10 24 0"/>
+                    <path d="M928 112 q9 -8 18 0"/><path d="M946 112 q9 -8 18 0"/>
+                  </g>
+                  <g opacity=".92" fill="#05131b">
+                    <path d="M600 420 q52 22 116 0 q-8 20 -28 24 h-60 q-20 -4 -28 -24 z"/>
+                    <rect x="646" y="350" width="6" height="72"/>
+                    <path d="M652 354 l54 26 -54 14z" opacity=".85"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="hero-media-inner">
+              <div class="hero-media-foot">
+                <div class="hero-counter">
+                  <b id="heroSlideNow">01</b><span>/ 03</span>
+                </div>
+                <div class="hero-dots" id="heroDots"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 文字区：标题 / 说明 / 按钮 + 数据脚注 -->
+          <div class="hero-body">
+            <div class="hero-copy">
+              <span class="hero-kicker"><i></i>RF4 综合资源门户 · v2026.11.27.1050</span>
+              <h1>为每一次抛竿，<br>找到正确的坐标。</h1>
+              <p class="hero-lead">
+                从 1 级开荒到 34 级搬砖，官方 Steam、俄钓4国服、国服各私服与单机俄钓的版本信息、发育路线、钓点坐标、交互地图与直播入口，都收在这一个页面里。
+              </p>
+            </div>
+
+            <div class="hero-foot">
+              <div class="hero-actions">
+                <a href="#routes" class="btn btn-primary" onclick="switchBlock('routes')">查看发育路线</a>
+                <a href="#tools" class="btn btn-ghost" onclick="switchBlock('tools')">打开工具合集</a>
+              </div>
+              <div class="hero-meta">
+                <span><b id="heroVerCount">7</b> 个版本入口</span>
+                <span class="hm-dot"></span>
+                <span><b id="heroSectionCount">50</b> 个攻略板块</span>
+                <span class="hm-dot"></span>
+                <span>点位与订单随版本更新</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick">
+          <a href="#start" onclick="switchBlock('start')"><span class="q-idx">01</span><strong>新手起步</strong><span>免费手竿 → 三套 149 → 第一个 450 银币</span></a>
+          <a href="#routes" onclick="switchBlock('routes')"><span class="q-idx">02</span><strong>发育路线</strong><span>白河套 → 苏拉河 60% → 29 图搬砖 / 出海</span></a>
+          <a href="#spots" onclick="switchBlock('spots')"><span class="q-idx">03</span><strong>钓点速查</strong><span>海图 34M/41M、铜湖 56:50、欧鳊 28.26</span></a>
+          <a href="https://rf4-cafe.ru/?lang=cn" target="_blank" rel="noopener noreferrer"><span class="q-idx">04</span><strong>咖啡厅订单 ↗</strong><span>17 处水域实时订单与剩余时间</span></a>
+        </div>
+
+        <div class="facts" id="homeFacts"></div>
+
+        <div class="section-gap">
+          <div class="block-head">
+            <span class="kicker">Servers &amp; Versions</span>
+            <h2>版本与服务器</h2>
+            <p>官方 Steam、俄钓4国服、国服各私服以及单机俄钓，每个条目都有独立详情页：版本信息、特色、详细攻略、接入方式与风险提示。</p>
+          </div>
+          <div class="server-grid" id="homeServerGrid"></div>
+        </div>
+
+        <div class="split">
+          <div class="split-copy">
+            <span class="kicker">Progression</span>
+            <h2>五个阶段，<br>一条不绕路的发育线</h2>
+            <p>按国服玩家公开攻略整理的顺序：先攒 149，再跳白河套，苏拉河补到水底 60%，最后搬砖出海。每个阶段都有明确的银币节点与装备门槛。</p>
+            <a href="#routes" class="btn btn-ghost" onclick="switchBlock('routes')">查看完整路线</a>
+          </div>
+          <div class="stage-list">
+            <a class="stage-row" href="#routes" onclick="switchBlock('routes')"><span class="stage-num">01</span><span class="stage-body"><strong>1–11 级 · 白嫖起步</strong><span>2 图唯河 3 手竿钓欧鲌，目标 450 银币 + 11 级</span></span><span class="stage-go">展开 →</span></a>
+            <a class="stage-row" href="#routes" onclick="switchBlock('routes')"><span class="stage-num">02</span><span class="stage-body"><strong>12 级 · 三套 149 搬欧鳊</strong><span>旧奥斯特罗格湖 28.26 一带，每晚 100–200 银币</span></span><span class="stage-go">展开 →</span></a>
+            <a class="stage-row" href="#routes" onclick="switchBlock('routes')"><span class="stage-num">03</span><span class="stage-body"><strong>12–16 级 · 白河套</strong><span>约 810–1200 银币，白河挂 2018 刷纺车熟练度</span></span><span class="stage-go">展开 →</span></a>
+            <a class="stage-row" href="#routes" onclick="switchBlock('routes')"><span class="stage-num">04</span><span class="stage-body"><strong>16–20 级 · 苏拉河补水底</strong><span>水底熟练度刷到 60%，才用得上 360xh</span></span><span class="stage-go">展开 →</span></a>
+            <a class="stage-row" href="#routes" onclick="switchBlock('routes')"><span class="stage-num">05</span><span class="stage-body"><strong>20 级后 · 29 图搬砖 / 出海</strong><span>202s 或 14.5 白轮改防海水，攒出大金</span></span><span class="stage-go">展开 →</span></a>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="split-copy">
+            <span class="kicker">Tools &amp; Data</span>
+            <h2>查资料，<br>不用开一堆标签页</h2>
+            <p>咖啡厅订单、互动地图、中文 Wiki 与贴吧——搬砖前先看订单，找鱼前先看点位，四个入口覆盖日常查询。</p>
+            <a href="#tools" class="btn btn-ghost" onclick="switchBlock('tools')">打开工具合集</a>
+          </div>
+          <div class="link-list">
+            <a class="link-row" href="https://rf4-cafe.ru/?lang=cn" target="_blank" rel="noopener noreferrer"><span class="lr-name">RF4 咖啡厅监控</span><span class="lr-desc">17 处水域的咖啡馆订单实时刷新，带剩余时间与到期提醒</span><span class="lr-go">前往 ↗</span></a>
+            <a class="link-row" href="https://rf4it.sandoramix.dev" target="_blank" rel="noopener noreferrer"><span class="lr-name">RF4 IT 互动地图</span><span class="lr-desc">18 张水域地图、社区活跃钓点、战利品重量标准</span><span class="lr-go">前往 ↗</span></a>
+            <a class="link-row" href="https://www.gamekee.com/rf4/" target="_blank" rel="noopener noreferrer"><span class="lr-name">GameKee Wiki</span><span class="lr-desc">技能熟练度、钓组说明、配置诱饵成分</span><span class="lr-go">前往 ↗</span></a>
+            <a class="link-row" href="https://tieba.baidu.com/f?kw=%E4%BF%84%E7%BD%97%E6%96%AF%E9%92%93%E9%B1%BC4" target="_blank" rel="noopener noreferrer"><span class="lr-name">俄罗斯钓鱼4吧</span><span class="lr-desc">中文玩家最集中的公开讨论区</span><span class="lr-go">前往 ↗</span></a>
+          </div>
+        </div>
+
+        <div class="tip">
+          <span><strong>提示：</strong>所有外链均指向公开可访问的社区工具、Wiki 与官方页面。点位与鱼口会随版本变化，出发前建议用互动地图交叉验证；咖啡厅订单以监控站实时数据为准。</span>
+        </div>
+      </section>
+
+      <!-- ========== 私服详情容器 ========== -->
+      <section class="content-block" id="block-server">
+        <div id="serverDetail"></div>
+      </section>
+
+      <!-- ========== 新手起步 ========== -->
+      <section class="content-block" id="block-start">
+        <div class="block-head">
+          <span class="kicker">01 — Getting Started</span>
+          <h2>新手起步：先别急着花钱</h2>
+          <p>RF4 的经济系统很真实，前期每一枚银币都影响节奏。先完成这几件事，再考虑搬砖和出装备。</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><span class="idx">A</span><h3>领取免费手竿</h3><p>1 级先去管理机构领免费竹竿和路亚竿，启动资金足够配出第一套能用的钓组。不要跳过教程和咖啡馆的基础引导。</p></div>
+          <div class="card"><span class="idx">B</span><h3>咖啡馆任务随缘做</h3><p>咖啡馆任务不是前期核心，刻意刷反而拖慢节奏。路过码头时顺手交付即可，把时间留给真正稳定的鱼口。</p></div>
+          <div class="card"><span class="idx">C</span><h3>第一个目标：450 银币 + 12 级</h3><p>在 2 图唯河鬼沟用 3 手竿钓欧鲌，效率约每小时 60 银币以上。存款到 450 后买 3 套飞得捕鱼 149，注意别买错套装。</p></div>
+        </div>
+        <div class="tip"><span><strong>细节：</strong>部分直播平台主播的粉丝灯牌会赠送 149 海竿和窝料，对零氪起步有一定帮助，但不要为此投入额外金钱。</span></div>
+      </section>
+
+      <!-- ========== 升级路线 ========== -->
+      <section class="content-block" id="block-routes">
+        <div class="block-head">
+          <span class="kicker">02 — Progression</span>
+          <h2>1→34 级发育路线</h2>
+          <p>按国服玩家公开攻略整理的顺序：攒 149 → 白河套 → 苏拉河补水底 → 29 图搬砖 / 出海。点击展开查看每阶段的装备与银币节点。</p>
+        </div>
+        <div class="guide-list">
+          <details class="guide-item" open>
+            <summary><span class="guide-step">01</span> 1–11 级：白嫖起步，目标 450 银币</summary>
+            <div class="guide-body"><ul>
+              <li>去管理处领取免费手竿，2 图唯河鬼沟 <strong>3 手竿钓欧鲌</strong>，效率约 60 银币/小时以上。</li>
+              <li>目标存款 <strong>450 银币</strong>、等级 11–12。本阶段总钓鱼时间约 10 小时，咖啡馆任务随缘交付。</li>
+              <li>存款未到 450 之前，<strong>不要买铲子</strong>去冲捕获或配置鱼饵技能，优先保证 149 套装的本金。</li>
+              <li>快到 11 级时用路亚钓几条鱼，把纺车线开起来，为白河做准备。</li>
+            </ul></div>
+          </details>
+          <details class="guide-item">
+            <summary><span class="guide-step">02</span> 12 级：三套 149，旧奥搬欧鳊</summary>
+            <div class="guide-body"><ul>
+              <li>到 450 后立即购买 <strong>3 套飞得捕鱼 149</strong>，注意确认是「飞得捕鱼」，买错未拆封可退。</li>
+              <li>晚上在 <strong>12 图旧奥斯特罗格湖</strong>用 149 套装钓欧鳊，常见点位 28.26 / 25.28，卡 12–15 米，每晚收入约 <strong>100–200 银币</strong>。</li>
+              <li>用「钓鱼宝典」查 1、2 图的欧鳊点位，提前进入二阶段赚钱节奏。</li>
+              <li>提速手段：升级 149 纺车轮至 <strong>4000s</strong>，换 <strong>6.8 红色编织主线</strong>，配合正确鱼饵和窝子。</li>
+            </ul></div>
+          </details>
+          <details class="guide-item">
+            <summary><span class="guide-step">03</span> 12–16 级：白河套，把纺车熟练度顶起来</summary>
+            <div class="guide-body"><ul>
+              <li>攒到约 <strong>810–1200 银币</strong>（不同攻略口径不同）出「小白河套」或「新白核桃」：新手路亚竿 + 升级摩擦。</li>
+              <li>去 <strong>白河</strong>挂 2018 这类拟饵钓 <strong>茴鱼 / 鳟鱼</strong>，收益和纺车熟练度一起涨。</li>
+              <li>白河套的价值不只是赚钱，更是为路亚、海图铺路；摩擦升到位后白河也能稳定搬砖。</li>
+              <li>「打狗」是可选玩法：路亚硬饵做抽动吸引狗鱼；<strong>赌蛇</strong>只适合小赌，别当成主线。</li>
+            </ul></div>
+          </details>
+          <details class="guide-item">
+            <summary><span class="guide-step">04</span> 16–20 级：苏拉河把水底刷到 60%</summary>
+            <div class="guide-body"><ul>
+              <li><strong>水底 60% 是 360xh 的硬门槛</strong>，卡在这一步的人最多。</li>
+              <li>苏拉河是刷水底最常被提到的地方，配环形钓组、官方窝子效率更高。</li>
+              <li>一边刷熟练度一边搬砖，别为了纯刷熟练度把钱花光。</li>
+            </ul></div>
+          </details>
+          <details class="guide-item">
+            <summary><span class="guide-step">05</span> 20 级后：29 图搬砖、出海与鲤鱼湖</summary>
+            <div class="guide-body"><ul>
+              <li><strong>29 图搬砖</strong>是国服中期主流赚钱线，攒钱的最终目标是<strong>大金或同级别高端轮</strong>。</li>
+              <li>预算不够时常见替代：<strong>202s</strong>，或 <strong>14.5 白轮改防海水</strong>去 34 图浅坑搬砖。</li>
+              <li>出海（34 图）走 5 日游船票，租装备就够，<strong>不要在 34 图买装备</strong>；前置是解锁汲钩钓组、能制作泡沫橡胶鱼。</li>
+              <li>装备到位后进 <strong>26 图鲤鱼湖</strong>：360xh ×3 + 白轮 ×3，打窝用<strong>盆子</strong>；34 级后去 34 图搬出大金再玩水底星。</li>
+            </ul></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ========== 钓点速查 ========== -->
+      <section class="content-block" id="block-spots">
+        <div class="block-head">
+          <span class="kicker">03 — Spots &amp; Baits</span>
+          <h2>钓点速查</h2>
+          <p>按当前版本仍在出鱼的组合整理：目标鱼、坐标、钓组与卡米一一对应。点位轮换很频繁，出发前用「钓鱼宝典」实时投稿和咖啡厅订单再确认一次。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>目标 / 场景</th><th>地图与坐标</th><th>钓组 / 饵料要点</th><th>适用阶段</th></tr></thead>
+            <tbody>
+              <tr><td>欧鲌（开局现金流）</td><td>2 图 惟河 · 鬼沟一带</td><td>3 手竿浮钓，深度 18cm 起调；面团 / 红虫</td><td>1–11 级</td></tr>
+              <tr><td>圆腹雅罗鱼</td><td>2 图 49.60 / 48.59</td><td>海竿卡 23m；庸蝶 14 + 鲑鱼 14 + 贻贝与水果 16</td><td>开局—中期</td></tr>
+              <tr><td>欧鳊（ob）</td><td>12 图 旧奥斯特罗格湖 28.26 / 25.28</td><td>海竿挂地龙，卡 12–15 米往坑里丢</td><td>12 级起</td></tr>
+              <tr><td>茴鱼 / 鳟鱼（白河套）</td><td>白河 72.60 为主，71.68 / 73.54 / 70.35 / 68.31 / 72.59 备选</td><td>路亚挂 2017 / 2018 拟饵，低转速慢收；高转速转一圈停一秒</td><td>12–16 级</td></tr>
+              <tr><td>水底熟练度（刷点）</td><td>苏拉河 45.45；码头对岸 74.12</td><td>环形钓组 + 官方窝子，白天刷更快；74.12 卡 30 米</td><td>16–20 级</td></tr>
+              <tr><td>欧鳊（苏拉河）</td><td>苏拉河 74.12</td><td>卡 30 米、水藻；清晨与傍晚开口，0 点后可能出铁头</td><td>16–20 级</td></tr>
+              <tr><td>铜湖搬砖</td><td>29 图 56:50 / 67:57</td><td>奶油鲫鱼、水果普鲤；什锦 / 奶油 / 椰奶 / 浆果，卡 5M</td><td>20 级后</td></tr>
+              <tr><td>海图搬砖</td><td>34 图 浅坑 34M / 41M</td><td>上层鱼参考大西洋鲱、鲭、竹刀鱼、青鳕的饵；沉底软饵参考短角大杜父鱼、长拟庸蝶</td><td>20 级后</td></tr>
+              <tr><td>鲤鱼湖搬砖</td><td>26 图 120.155（卡 15 米）；132.147 可刷水底</td><td>盆子打窝，鲤鱼钓组；温度对鱼口影响最大</td><td>26 级后</td></tr>
+              <tr><td>三花鲤鱼</td><td>28 图 5 米坑附近 142.23</td><td>鲤鱼钓组，饵料随榜单调整</td><td>中后期蹲星</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip"><span><strong>同步说明：</strong>本表同步至 2026.11，来源为社区点位投稿、RF4 IT 互动地图与实测记录。坐标只是起点，<a href="https://rf4it.sandoramix.dev" target="_blank" rel="noopener noreferrer">互动地图</a> 和 <a href="https://rf4-cafe.ru/?lang=cn" target="_blank" rel="noopener noreferrer">咖啡厅监控</a> 才是实时口径。</span></div>
+        <div class="tip"><span>温度对铜湖、鲤鱼湖影响很大，蹲点前尽量选择与出鱼记录相同的温度条件；同一个点连续 30 分钟无口，换点比换饵更快见效。</span></div>
+      </section>
+
+      <!-- ========== 视频教程 ========== -->
+      <section class="content-block" id="block-videos">
+        <div class="block-head">
+          <span class="kicker">04 — Video Guides</span>
+          <h2>视频教程</h2>
+          <p>新手向系列教程，EP1 起步与浮子捕钓可直接在线播放。点击右侧列表切换集数。</p>
+        </div>
+        <div class="video-layout">
+          <div class="video-frame">
+            <iframe id="videoIframe" src="//player.bilibili.com/player.html?bvid=BV1qi8wzhEZv&page=1&high_quality=1&danmaku=0" allowfullscreen="true" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+          </div>
+          <div class="video-list" id="videoList">
+            <button class="video-item on" data-bvid="BV1qi8wzhEZv" data-page="1"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP1 起步与浮子捕钓</strong><span>纯萌新向 · 最新版</span></span></button>
+            <button class="video-item" data-bvid="BV1qi8wzhEZv" data-page="2"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP2 基础知识：UI 与建筑物</strong><span>纯萌新向 · 最新版</span></span></button>
+            <button class="video-item" data-bvid="BV1qi8wzhEZv" data-page="3"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP3 路亚基础，初探埃尔克湖</strong><span>纯萌新向 · 最新版</span></span></button>
+            <button class="video-item" data-bvid="BV1qi8wzhEZv" data-page="8"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP8 自给自足钓欧鳊，老奥初探</strong><span>纯萌新向 · 最新版</span></span></button>
+            <button class="video-item" data-bvid="BV1qi8wzhEZv" data-page="10"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP10 挪威海五日游全程方案</strong><span>纯萌新向 · 最新版</span></span></button>
+          </div>
+        </div>
+        <div class="tip"><span>如果嵌入播放器加载缓慢，可直接前往 <a href="https://www.bilibili.com/video/BV1qi8wzhEZv" target="_blank" rel="noopener noreferrer">B站原页面 ↗</a> 观看。</span></div>
+      </section>
+
+      <!-- ========== 直播频道 ========== -->
+      <section class="content-block" id="block-live">
+        <div class="block-head">
+          <span class="kicker">05 — Live Channels</span>
+          <h2>直播频道</h2>
+          <p>虎牙平台 RF4 主播速览。直播间状态和开播时间会变化，点击卡片可直接跳转。</p>
+        </div>
+        <div class="live-grid">
+          <div class="live-card"><div class="live-avatar">腾</div><div class="live-body"><div class="live-top"><strong>腾飞-十三</strong><span class="live-status live-on">RF4 主播</span></div><p class="live-desc">星姥鲨、二十一星欧鳇拥有者，俄钓全能导师。直播时间约 9:00–23:00，常驻 28 图阿赫图巴河。</p><div class="live-foot"><span>虎牙</span><span class="room">617578</span><a href="https://www.huya.com/617578" target="_blank" rel="noopener noreferrer">进入直播间 ↗</a></div></div></div>
+          <div class="live-card"><div class="live-avatar">位</div><div class="live-body"><div class="live-top"><strong>RF4 点位主播</strong><span class="live-status live-on">点位分享</span></div><p class="live-desc">常在 28 图阿赫图巴河分享短头梭鲃、库图拟鲤等点位，直播时间约 8:00–19:00。</p><div class="live-foot"><span>虎牙</span><span class="room">265374</span><a href="https://www.huya.com/265374" target="_blank" rel="noopener noreferrer">进入直播间 ↗</a></div></div></div>
+          <div class="live-card"><div class="live-avatar">奥</div><div class="live-body"><div class="live-top"><strong>老奥搬砖主播</strong><span class="live-status live-on">搬砖 / 打狗</span></div><p class="live-desc">贴吧玩家提及的虎牙直播间，主打老奥搬砖和打狗配置，适合前期参考节奏。</p><div class="live-foot"><span>虎牙</span><span class="room">11435015</span><a href="https://www.huya.com/11435015" target="_blank" rel="noopener noreferrer">进入直播间 ↗</a></div></div></div>
+          <div class="live-card"><div class="live-avatar">猛</div><div class="live-body"><div class="live-top"><strong>久帝-猛男</strong><span class="live-status live-off">萌新收容所</span></div><p class="live-desc">“萌新收容所，不懂就问”。适合刚入坑、需要即时答疑的玩家，开播状态需进直播间确认。</p><div class="live-foot"><span>虎牙</span><span class="room">16750595</span><a href="https://www.huya.com/16750595" target="_blank" rel="noopener noreferrer">进入直播间 ↗</a></div></div></div>
+        </div>
+        <div class="tip"><span>直播信息来自社区帖子与主播公告，开播时间和点位可能随时变化。如果直播间无法访问，可在虎牙搜索“俄罗斯钓鱼4”查看当前开播的主播。</span></div>
+      </section>
+
+      <!-- ========== 工具与数据 ========== -->
+      <section class="content-block" id="block-tools">
+        <div class="block-head">
+          <span class="kicker">06 — Tools &amp; Data</span>
+          <h2>工具与数据</h2>
+          <p>咖啡厅订单监控、交互地图、鱼类图鉴、装备计算与中文 Wiki——搬砖前先看订单，找鱼前先看点位，查「查资料」这件事压缩到一个入口。</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><span class="pill pill-gold">搬砖必备</span><h3>RF4 咖啡厅监控</h3><p>17 处水域的咖啡馆订单实时刷新，能看到每一单的剩余时间与到期提醒，不用收杆跑遍全图确认订单。</p><div class="card-links"><a href="https://rf4-cafe.ru/?lang=cn" target="_blank" rel="noopener noreferrer">打开 ↗</a></div></div>
+          <div class="card"><span class="pill pill-blue">社区驱动</span><h3>RF4 IT · 互动地图</h3><p>18 张水域高清地图、社区上报的活跃垂钓点、鱼类战利品重量标准，以及可拖动的游戏内时钟 OBS 组件。</p><div class="card-links"><a href="https://rf4it.sandoramix.dev" target="_blank" rel="noopener noreferrer">打开 ↗</a></div></div>
+          <div class="card"><span class="pill pill-blue">点位 + 计算</span><h3>RF4Map</h3><p>带坐标、深度和适用钓组的钓点，以及鱼饵和窝料计算器、现成装备配置参考。</p><div class="card-links"><a href="https://rf4-map.ru/" target="_blank" rel="noopener noreferrer">打开 ↗</a></div></div>
+          <div class="card"><span class="pill pill-green">中文 Wiki</span><h3>GameKee · RF4 Wiki</h3><p>技能熟练度、钓组说明、配置诱饵成分等数据条目，适合查精确的等级解锁问题。</p><div class="card-links"><a href="https://www.gamekee.com/rf4/" target="_blank" rel="noopener noreferrer">打开 ↗</a></div></div>
+          <div class="card"><span class="pill pill-gold">装备计算</span><h3>竿 / 轮拉力计算器</h3><p>贴吧玩家搬运汉化的谷歌表格，包含已知竿和轮的最大拉力，以及磨损后的剩余拉力计算。</p><div class="card-links"><a href="https://tieba.baidu.com/p/8607346927" target="_blank" rel="noopener noreferrer">前往 ↗</a></div></div>
+          <div class="card"><span class="pill pill-green">中文数据</span><h3>Bilibili RF4 Wiki</h3><p>由玩家社区维护的中文 Wiki，按装备图鉴、技能、玩法分类整理，持续施工中。</p><div class="card-links"><a href="https://wiki.biligame.com/rf4/" target="_blank" rel="noopener noreferrer">打开 ↗</a></div></div>
+        </div>
+      </section>
+
+      <!-- ========== 社区讨论 ========== -->
+      <section class="content-block" id="block-community">
+        <div class="block-head">
+          <span class="kicker">07 — Community</span>
+          <h2>社区讨论</h2>
+          <p>实时鱼口、版本吐槽、避坑信息，往往最先出现在社区。</p>
+        </div>
+        <div class="link-list">
+          <a class="link-row" href="https://tieba.baidu.com/f?kw=%E4%BF%84%E7%BD%97%E6%96%AF%E9%92%93%E9%B1%BC4" target="_blank" rel="noopener noreferrer"><span class="lr-name">俄罗斯钓鱼4吧</span><span class="lr-desc">中文玩家最集中的公开讨论区，点位分享、装备争论与版本节奏</span><span class="lr-go">进入贴吧 ↗</span></a>
+          <a class="link-row" href="https://discord.com/users/237566374464061440" target="_blank" rel="noopener noreferrer"><span class="lr-name">RF4 IT Discord</span><span class="lr-desc">互动地图工具的开发者和社区用户在此反馈点位、报告 bug</span><span class="lr-go">联系开发者 ↗</span></a>
+          <a class="link-row" href="https://wiki.biligame.com/rf4/" target="_blank" rel="noopener noreferrer"><span class="lr-name">Bilibili RF4 Wiki</span><span class="lr-desc">中文 Wiki，装备图鉴、技能与玩法分类整理</span><span class="lr-go">打开 Wiki ↗</span></a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>RF4 玩家中心 · 非官方信息聚合</span>
+        <span>
+          <a href="https://store.steampowered.com/app/766570/Russian_Fishing_4/" target="_blank" rel="noopener noreferrer">Steam</a> ·
+          <a href="https://rf4game.com/" target="_blank" rel="noopener noreferrer">官网</a> ·
+          <a href="https://rf4-cafe.ru/?lang=cn" target="_blank" rel="noopener noreferrer">咖啡厅监控</a> ·
+          <a href="https://rf4it.sandoramix.dev" target="_blank" rel="noopener noreferrer">互动地图</a>
+        </span>
+        <span>攻略 / 点位来自公开社区，会随版本变化</span>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<!-- 返回顶部 -->
+<button class="to-top" id="toTop" type="button" aria-label="返回顶部" title="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script>
+/* 站标与浏览器图标统一使用 img/logo.png（在 <head> 中直接声明） */
+
+/* ============================================================
+   顶栏顺序：首页 → 官方 Steam（第 2）→ 俄钓4国服（第 3）→ 其余
+   ============================================================ */
+const TOP_NAV_IDS = ["official-steam", "rf4-cn", "cn-stone", "cn-team", "cn-cthulhu", "simulator", "ru-tool"];
+
+/* ============================================================
+   图标库（统一 24×24 线性图标）
+   ============================================================ */
+const ICONS = {
+  info:   '<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>',
+  down:   '<path d="M12 4v10"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 19h16"/>',
+  start:  '<path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>',
+  route:  '<path d="M4 18l5-6 4 3 7-9"/><circle cx="4" cy="18" r="1.3"/><circle cx="20" cy="6" r="1.3"/>',
+  gear:   '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  skill:  '<path d="M12 3.5l2.3 4.7 5.2.8-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2L4.5 9l5.2-.8z"/>',
+  spots:  '<path d="M12 21s-7-6-7-11a7 7 0 1 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  fish:   '<path d="M3 12s3.5-5 9-5 7 2.5 9 5c-2 2.5-3.5 5-9 5s-9-5-9-5z"/><circle cx="16" cy="10.5" r="1"/>',
+  bait:   '<path d="M4 8h16"/><path d="M6 8v9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8"/><path d="M9.5 5.5c0-1 .9-1.5 2.5-1.5s2.5.5 2.5 1.5"/>',
+  quest:  '<path d="M6 4h9l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M9 11h6M9 15h4"/>',
+  pay:    '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10h5M9.5 14h5"/>',
+  match:  '<path d="M8 4h8v4.5a4 4 0 0 1-8 0z"/><path d="M8 7.5a3 3 0 0 1-3-3V3h3M16 7.5a3 3 0 0 0 3-3V3h-3"/><path d="M12 12.5v4M9 20h6"/>',
+  faq:    '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.3 2.3c-.6.3-.9.8-.9 1.4v.3"/><path d="M12 17h.01"/>',
+  risk:   '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+  key:    '<circle cx="8" cy="8" r="3.5"/><path d="M10.5 10.5L19 19M16 16l2-2M13.5 13.5l2-2"/>',
+  book:   '<path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>',
+  chart:  '<path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12.5" y="7" width="3" height="10"/><rect x="18" y="13" width="3" height="4"/>'
+};
+
+/* ============================================================
+   官方版本共用的左侧导航（Steam 端 / 俄钓4国服 同步）
+   ============================================================ */
+const OFFICIAL_NAV = [
+  { key: "overview", name: "版本概览",     icon: ICONS.info },
+  { key: "access",   name: "接入与安装",   icon: ICONS.down },
+  { key: "start",    name: "新手起步",     icon: ICONS.start },
+  { key: "route",    name: "升级路线",     icon: ICONS.route },
+  { key: "gear",     name: "装备与钓组",   icon: ICONS.gear },
+  { key: "skill",    name: "技能与熟练度", icon: ICONS.skill },
+  { key: "spots",    name: "钓点与鱼种",   icon: ICONS.spots },
+  { key: "bait",     name: "饵料与窝子",   icon: ICONS.bait },
+  { key: "quest",    name: "任务与活动",   icon: ICONS.quest },
+  { key: "pay",      name: "充值与会员",   icon: ICONS.pay },
+  { key: "match",    name: "比赛与排行",   icon: ICONS.match },
+  { key: "faq",      name: "常见问题",     icon: ICONS.faq },
+  { key: "risk",     name: "风险提示",     icon: ICONS.risk }
+];
+
+/* ============================================================
+   官方两个版本页的内容（共用骨架，按平台分支）
+   ============================================================ */
+function buildOfficialPanels(kind){
+  const isSteam = kind === "steam";
+  const P = {};
+
+  /* ---------------- 版本概览 ---------------- */
+  P.overview = [
+    { t: "kv", rows: [
+      ["运行平台", isSteam ? "Steam · App ID 766570" : "官方中文客户端 · RF4SetupCN.exe"],
+      ["运营方", "FishSoft 官方直营（非第三方代理服）"],
+      ["收费模式", "免费下载 + 内购（金币 / 会员 / 地图票 / 仓库）"],
+      ["账号体系", "官方账号（邮箱注册），客户端登录"],
+      ["游戏服务器", "官方服务器，与俄服独立端共享同一套游戏世界"],
+      ["更新节奏", isSteam ? "Steam 自动更新，通常略晚于俄服" : "启动器自动更新，基本与俄服同步"],
+      ["界面语言", "官方简体中文，无需汉化补丁"],
+      ["主要门槛", isSteam ? "需要 Steam 账号，更新走 Steam CDN" : "客户端本体下载受国内外线路影响"]
+    ]},
+    { t: "p", text: isSteam
+      ? "Steam 端是中文玩家最省心的入口：下载走 Steam CDN，更新自动完成，退款与钱包体系成熟。它和独立端玩的是同一款游戏、同一个服务器世界，差别集中在**充值、比赛资格和账号迁移**上，而不是鱼口或地图内容。"
+      : "俄钓4国服指的是官方中国区站点（rf4game.com/cn）提供的中文客户端。它自带简体中文、配套中文论坛，下载和更新走官方直链，适合不想折腾汉化补丁、也不想被 Steam 区服价格绑住的玩家。它依然是**官方客户端**，不是第三方私服。" },
+    { t: "h3", text: "适合谁 / 不适合谁" },
+    { t: "list", items: [
+      "适合：想要官方环境、在意账号安全、能接受慢节奏搬砖的玩家。",
+      "适合：已经玩过私服或模拟器，想把自己的点位经验搬到官方服验证的人。",
+      isSteam
+        ? "适合：习惯用 Steam 管理游戏、想用钱包余额或礼品卡结算的人。"
+        : "适合：网络条件一般、希望用中文客户端 + 加速器获得更稳线路的人。",
+      "不适合：想几分钟满级、想随意改鱼口和商店的人——那是本地模拟器的玩法。",
+      "不适合：指望靠第三方「内部渠道」低价充值的人，这类交易基本等于把账号交出去。"
+    ]},
+    { t: "h3", text: isSteam ? "Steam 端 / 独立端 / 国服客户端 三方差异" : "「国服」到底指什么：先把概念理顺" },
+    isSteam ? { t: "p", text: "下表是社区讨论里最高频的差异点。**玩法内容完全一致**，差异只出现在客户端形态、结算方式和比赛资格上。" } : { t: "list", items: [
+      "**官方口径**：rf4game.com/cn 是官方中国区站点，提供中文官网、中文客户端与中文论坛；游戏内容、账号与服务器仍属官方同一套体系。",
+      "**社区口径**：玩家说「国服」时，多数指「中文客户端 + 中文线路 + 中文社区」这套组合，也有人把加速器走国内出口节点的体感称作「国服线路」。",
+      "**不是**：国服不是第三方私服，也不是独立运营的第二个世界服。任何要求替换 dll、输入邀请码、扫码进群才能玩的地方，都不是国服。",
+      "**辨认方法**：域名是否属于 rf4game.com / rf4game.ru；登录是否用官方账号；中文论坛 forumcn 能否搜到同一条公告。"
+    ]},
+    { t: "table", head: ["对比项", isSteam ? "Steam 端" : "俄钓4国服客户端", "俄服独立端", "实际影响"], rows: [
+      ["下载速度", isSteam ? "Steam CDN，国内一般能跑满带宽" : "官方直链，不开加速常见 30KB/s 级，加速后约 1MB/s", "官方直链，同样受线路影响", "首次安装 + 大版本更新最耗时间"],
+      ["更新先后", isSteam ? "通常略晚数小时" : "基本同步", "最先", "大版本后先看公告再决定是否立刻进新图"],
+      ["充值", isSteam ? "Steam 钱包结算，受区服价格影响" : "官方结算页，按站点货币结算", "官方结算页，原价", "价差来自区服与汇率，不是「折扣服」"],
+      ["比赛资格", isSteam ? "以会员赛为主" : "可参加官方常规比赛", "有独立端专属比赛，部分奖励金币", "系统按客户端类型判定，与账号无关"],
+      ["账号迁移", isSteam ? "可申请转独立端，需客服处理" : "官方中文论坛有专门流程帖", "—", "迁移不可逆，先备份角色信息与截图"],
+      ["掉线/延迟", isSteam ? "国内直连波动较明显" : "线路选择更灵活", "视线路而定", "加速器节点比客户端更影响手感"]
+    ]},
+    { t: "note", text: "**判断信息是否可信**：官方数据永远以 rf4game.com / rf4game.ru 公告与游戏内数值为准；点位、饵料、鱼口属于时效性数据，参考社区工具即可，不要当成恒定规则。" }
+  ];
+
+  /* ---------------- 接入与安装 ---------------- */
+  P.access = [
+    { t: "h3", text: isSteam ? "首次安装流程" : "下载与安装流程" },
+    { t: "num", items: isSteam ? [
+      "在 Steam 商店搜索 **Russian Fishing 4**（App ID 766570）入库，游戏本体免费，本体 + 更新约 20GB 量级。",
+      "安装到空间充足的盘，路径**避免中文和空格**，否则部分更新与日志写入会失败。",
+      "语言：库中右键「属性 → 通用 → 语言」选简体中文；进游戏后若仍是英文，在游戏内设置里再切换一次。",
+      "首次启动会在游戏内引导注册/登录官方账号（邮箱 + 密码），建议用一个长期使用的邮箱。",
+      "国内直连延迟高且易掉线，建议准备加速器；**更新卡住时先关加速器**再更新，或换节点重试。",
+      "启动异常时优先做「属性 → 已安装文件 → 验证游戏文件完整性」，能修掉大部分缺文件问题。"
+    ] : [
+      "打开官方中国区站点 **rf4game.com/cn**（或从 rf4game.com 切换地区到中国），下载客户端安装包 `RF4SetupCN.exe`。",
+      "下载慢是常态：不开加速常见 30KB/s 级，选择「俄罗斯 / 欧洲」节点的加速器可到 1MB/s 左右（官方论坛经验值）。",
+      "安装路径同样避免中文与空格；安装器会部署启动器和游戏文件，首次启动需要完整更新一次。",
+      "用官方账号登录。已有 Steam 角色的话**不要重新练号**，先到中文论坛搜「Steam 转客户端操作流程」确认当前迁移规则。",
+      "客户端自带简体中文，**不需要汉化补丁**；不要覆盖 resources.assets，覆盖后小版本更新容易被校验回去或直接报错。",
+      "更新失败时按顺序排查：关闭启动器 → 以管理员身份运行 → 换加速节点 → 检查磁盘空间 → 检查杀毒软件拦截。"
+    ]},
+    { t: "h3", text: "目录与文件位置" },
+    { t: "kv", rows: [
+      ["游戏目录", isSteam ? "Steam 库目录下 `steamapps\\common\\RussianFishing4`" : "默认在安装时选择的目录，启动器与游戏同级"],
+      ["配置与截图", "用户目录下的游戏文件夹（截图、按键设置、日志都在这里）"],
+      ["日志", "排查启动问题第一入口：先看启动器日志，再看游戏日志"],
+      ["备份建议", "换机前备份设置文件与截图，角色数据在服务器上，不需要备份存档"]
+    ]},
+    { t: "h3", text: "常见启动问题排查" },
+    { t: "table", head: ["现象", "常见原因", "处理顺序"], rows: [
+      ["点击开始没反应 / 闪退", "运行库缺失、杀毒拦截、更新不完整", "验证文件完整性 → 装 VC++ 运行库 → 加白名单"],
+      ["卡在加载界面", "网络到官方服务器不通", "换加速器节点 → 重启路由器 → 用命令行 ping 官方域名"],
+      ["无法连接服务器 / 掉线", "线路波动、加速器节点异常", "换节点 → 关闭加速器直连试一次 → 看官方公告是否维护"],
+      ["更新反复重下", "磁盘空间不足或文件被占用", "留足空间 → 关掉后台同步盘 → 以管理员身份运行"],
+      ["界面仍是英文", "语言未生效", "Steam 属性改语言后重启 → 游戏内设置再改一次"]
+    ]},
+    { t: "warn", title: "别做的三件事", text: isSteam
+      ? "不要替换或删除 `steam_api64.dll`；不要使用「免 Steam 补丁」「解锁全图工具」；不要把 Steam 账号借给声称「帮你挂机搬砖」的人。这三件事的后果分别是：无法启动、封号、账号丢失。"
+      : "不要覆盖 resources.assets 之类的资源文件；不要从非官方渠道下载「整合包」「一键端」；不要把账号密码交给代练或代充。官方客户端的价值就在于它是干净的，不要自己动手弄脏它。" }
+  ];
+
+  /* ---------------- 新手起步 ---------------- */
+  P.start = [
+    { t: "p", text: "RF4 的经济系统比多数钓鱼游戏更接近现实：前期每一枚银币都影响节奏，装备也不是「买了就完事」，还要考虑线组强度、磨损和熟练度门槛。下面这套起步顺序是社区里被反复验证过的。" },
+    { t: "h3", text: "开局四件事" },
+    { t: "cards", items: [
+      { tag: "01", title: "领免费装备", body: "先在管理机构领取免费手竿和路亚竿，这是你零成本试错的本钱。" },
+      { tag: "02", title: "别急着花银币", body: "存款没到 450 之前不要买铲子、不要冲生活技能，先保证 149 套装的本金。" },
+      { tag: "03", title: "咖啡馆任务随缘", body: "任务价格每天刷新，顺路交付即可，刻意刷反而拖慢主线的鱼口节奏。" },
+      { tag: "04", title: "第一个目标：450 银币 + 12 级", body: "2 图唯河鬼沟 3 手竿钓欧鲌，效率约 60 银币/小时以上，攒够就买 3 套 149。" }
+    ]},
+    { t: "h3", text: "第一周节奏（按游戏日）" },
+    { t: "table", head: ["阶段", "目标等级", "主要动作", "存款检查点"], rows: [
+      ["第 1–2 天", "1–5 级", "手竿钓小鱼熟悉浮钓流程、抛投与刺鱼", "50–100 银币"],
+      ["第 3–4 天", "5–10 级", "唯河鬼沟 3 手竿钓欧鲌，练浮钓/水底熟练度", "200–300 银币"],
+      ["第 5–7 天", "10–12 级", "补到 450 银币，买 3 套飞得捕鱼 149", "450 银币并完成采购"],
+      ["第 2 周", "12–20 级", "晚上旧奥斯特罗格湖钓欧鳊，白天 2 图练纺车", "目标 1400 银币"]
+    ]},
+    { t: "h3", text: "新手最容易踩的十个坑" },
+    { t: "list", items: [
+      "**买错套装**：149 套装指的是「飞得捕鱼 149」，不是任意 149 银币的竿。未拆封一般可退，拆封就砸手里了。",
+      "**只看竿不看轮**：竿的拉力再高，轮卸力不够一样断线。买套装前先看轮的最大卸力。",
+      "**主线比引线细**：会变成「主线先断」，丢整套。原则是引线强度 ≤ 主线强度。",
+      "**不调卸力**：卸力开到最大是新手断线第一原因，调到略低于引线强度更安全。",
+      "**忽视熟练度门槛**：360xh 需要水底熟练度 60%，达不到就是买了用不上。",
+      "**在低级图硬肝稀有鱼**：前期收益靠稳定小鱼，不是靠蹲大物。",
+      "**攒钱买贵的竿**：正确顺序是先买「能回收成本」的套装（149），再升级轮子。",
+      "**不记点位**：鱼口会轮换，养成记录坐标、深度、饵料、时间的习惯。",
+      "**忽略温度与气压**：铜湖、鲤鱼湖对温度极敏感，同样的点在不同温度下完全两种鱼口。",
+      "**碰第三方工具**：任何「自动钓鱼」「显示鱼群」的插件都属于违规，官方反作弊会处理。"
+    ]},
+    { t: "tip", text: "部分直播平台的粉丝灯牌会赠送 149 海竿和窝料，对零氪起步有帮助，但**不要为此额外花钱**——赠品价值远低于打赏成本。" }
+  ];
+
+  /* ---------------- 升级路线 ---------------- */
+  P.route = [
+    { t: "p", text: "下面这条 1→40 级路线基于公开社区快速升级指南整理，核心思路是「**每个阶段只做一件收益最高的事**」，避免在低级图反复试错。" },
+    { t: "table", head: ["阶段", "主图", "核心装备", "收益/目标", "大致耗时"], rows: [
+      ["1–12 级", "2 图唯河", "免费手竿 ×3", "450 银币 + 12 级", "8–12 小时"],
+      ["12–20 级", "12 图旧奥斯特罗格湖 / 2 图", "飞得捕鱼 149 ×3、新手纺车", "1400 银币", "10–15 小时"],
+      ["20–26 级", "34 图挪威海", "海图租用装备", "经验为主，银币为辅", "2–3 个游戏日"],
+      ["26–34 级", "26 图鲤鱼湖", "360xh ×3 + 白轮 ×3", "搬砖攒大金", "20–30 小时"],
+      ["34–40 级", "34 图 / 各图蹲星", "大金或高尔夫轮", "星级与银币并行", "视目标而定"]
+    ]},
+    { t: "h3", text: "1–12 级：白嫖起步，目标 450 银币" },
+    { t: "list", items: [
+      "2 图唯河鬼沟 **3 手竿钓欧鲌**，效率约 60 银币/小时以上，是本阶段最稳的现金流。",
+      "浮钓深度从 18cm 左右起步，用键盘 `+/-` 微调；水底卡米需要 `Ctrl` + `+/-`。",
+      "到 12 级并攒够 450 银币后，立刻买 **3 套飞得捕鱼 149**，别在东买西买。",
+      "咖啡馆任务路过就交，不要为了任务专门换图。"
+    ]},
+    { t: "h3", text: "12–20 级：晚上欧鳊，白天纺车" },
+    { t: "list", items: [
+      "晚上在 12 图旧奥斯特罗格湖用 149 套装钓**欧鳊**，每个晚上收入约 100–200 银币。",
+      "常见点位在 28.26 / 25.28 一带，海竿挂地龙，卡 12–15 米往坑里抛。",
+      "白天用新手路亚竿在 2 图练**纺车**技能，目标是攒出 1400 银币，不必死守 20 级节点。",
+      "提速手段：把 149 纺车轮升级到 **4000s**，换 6.8 红色编织主线，配合正确鱼饵和窝子。",
+      "「打狗」是可选项：路亚硬饵做抽动吸引狗鱼；「赌蛇」只适合小赌，别当成主线。"
+    ]},
+    { t: "h3", text: "20–26 级：34 图海图 5 日游" },
+    { t: "list", items: [
+      "前置条件：路亚解锁**汲钩钓组**，并解锁制作**泡沫橡胶鱼**。",
+      "购买 34 图 **5 日游船票**（约 1.4k 银币，价格随版本浮动）。时间从进图起算，下线暂停、换图不暂停。",
+      "在 34 坑或 41 坑用带拟饵的汲钩钓组，挂泡沫沉底抽动，泡沫颜色以黑、绿、黄为主。",
+      "本阶段**不要在 34 图买装备**，租用装备完全够用；预算允许可开会员拿经验加成。",
+      "海图收益波动大，做好「赚经验为主、银币为辅」的心理预期。"
+    ]},
+    { t: "h3", text: "26–34 级：鲤鱼湖搬砖" },
+    { t: "list", items: [
+      "在 26 图鲤鱼湖搬砖，直到 34 级；推荐 **360xh ×3 + 白轮 ×3**（水底熟练度需 60%）。",
+      "打窝用**盆子**而不是棒子；暂时用不了盆子就手抛，不建议用弹弓。",
+      "鲤鱼湖对温度极敏感，出发前用社区工具确认当前温度的出鱼记录。",
+      "34 级后去 34 图搬出大金，再回头玩水底星更省心——34 图通常需要一个大金或高尔夫轮。"
+    ]},
+    { t: "h3", text: "34–40 级：星级与银币并行" },
+    { t: "list", items: [
+      "40 级是官方部分比赛的参与门槛（例如金币参赛费的比赛），想打比赛的话升级节奏要提前规划。",
+      "后期收益主要来自「已知点位的稳定鱼口 + 高价鱼」，而不是更高等级的地图。",
+      "想冲图鉴/奖杯的话，优先把**水域奖杯**和**稀有鱼图鉴**分开规划，避免同一条鱼重复投入。"
+    ]},
+    { t: "h3", text: "提速手段" },
+    { t: "list", items: [
+      "**会员**：经验与银币加成，是最直接的提速手段，买之前先算清自己每周能玩多久。",
+      "**欢乐时光**：官方定期的经验/银币加成时段，集中在这段时间搬砖效率翻倍。",
+      "**正确窝子**：同样的点位，窝子配方差一档，鱼口能差一倍。",
+      "**点位跟随**：鱼口会轮换，跟着社区实时投稿走，比死守老点位更高效。",
+      "**装备升级顺序**：先升轮（影响卸力与收线速度），再升线，最后才换竿。"
+    ]},
+    { t: "tip", text: "以上时间是基于「有加速器、会看点位、每天玩 2–3 小时」的估算。纯新手第一周效率通常只有表里的一半，这是正常的。" }
+  ];
+
+  /* ---------------- 装备与钓组 ---------------- */
+  P.gear = [
+    { t: "p", text: "RF4 的装备不是「越贵越好」，而是**拉力链要匹配**。一套装备的强度由最弱的一环决定：主线 → 引线 → 钩/饵 → 竿 → 轮，任何一环断掉都会丢鱼，甚至丢整套。" },
+    { t: "h3", text: "通用套装清单" },
+    { t: "table", head: ["套装", "构成", "价格量级", "适用阶段", "备注"], rows: [
+      ["飞得捕鱼 149", "海竿 + 纺车轮整套", "约 149 银币/套", "12 级起", "前期性价比最高的通用套装，买 3 套"],
+      ["新手纺车 98 套", "路亚竿 + 纺车轮", "约 98 银币", "开局", "练纺车熟练度用，不要指望收益"],
+      ["4000s 纺车轮", "轮子升级件", "几百银币", "12–20 级", "收线速度和卸力明显好于原装轮"],
+      ["360xh ×3 + 白轮 ×3", "鲤鱼竿 + 大卸力轮", "数万银币", "26 级后", "水底熟练度需 60%，鲤鱼湖搬砖主力"],
+      ["大金 / 高尔夫轮", "高端纺车轮", "数万银币", "34 级后", "海图与大物通用，优先于换竿"]
+    ]},
+    { t: "h3", text: "钓组类型速查" },
+    { t: "table", head: ["钓组", "用途", "关键参数", "常见误区"], rows: [
+      ["浮钓（浮子）", "手竿钓表层/中层小鱼", "深度 18cm 起调，随鱼层调整", "深度不调就抛，等于钓水面"],
+      ["普通水底", "海竿沉底钓底层鱼", "卡米 12–15m，钩号与饵匹配", "卡米太长，饵到不了坑里"],
+      ["环形钓组", "水底熟练度刷取更佳", "引线 5.4kg 左右，中 6 钩", "以为环组只影响上鱼率，其实也影响熟练度积累"],
+      ["鲤鱼钓组", "鲤鱼、草鱼等大物", "竿强度 ≥ 主线，卸力略低于引线", "用轻型竿硬拉大鲤"],
+      ["汲钩钓组", "海图沉底抽动", "路亚解锁，配泡沫橡胶鱼", "没解锁就买海图票"],
+      ["海钓组", "挪威海上层/底层", "按目标鱼换钩与铅坠", "一套钓组钓到底"]
+    ]},
+    { t: "h3", text: "拉力链原则（最重要的一段）" },
+    { t: "list", items: [
+      "**引线强度 ≤ 主线强度**：这样断线先断引线，保住主线和浮漂。",
+      "**轮卸力 ≤ 引线强度**：卸力开到最大是最常见的断线原因。",
+      "**竿的测试克重匹配饵重**：超重抛投会损坏竿，轻微超重也会降低抛投距离。",
+      "**钩号与目标鱼嘴型匹配**：大钩钓小鱼会挡口，小钩钓大鱼容易脱钩。",
+      "**磨损要算进去**：轮子、线、钩都有耐久，接近磨损上限时实际强度会下降，别拿「标称值」硬算。"
+    ]},
+    { t: "h3", text: "常用参数参考" },
+    { t: "table", head: ["场景", "深度 / 卡米", "钩号", "引线", "说明"], rows: [
+      ["惟河鬼沟 3 手竿", "深度 18cm 起", "小钩（钓欧鲌）", "细线", "浮钓，随鱼层微调"],
+      ["旧奥斯特罗格湖欧鳊", "卡 12–15m", "中钩", "5–8kg", "海竿挂地龙往坑里抛"],
+      ["铜湖搬砖", "卡 5m", "中钩", "8–12kg", "普鲤偏多，注意温度"],
+      ["鲤鱼湖搬砖", "卡 15–25m", "大钩", "15kg 以上", "盆子打窝，卸力留余量"],
+      ["海图汲钩", "沉底", "大钩", "按船竿配", "泡沫橡胶鱼抽动"]
+    ]},
+    { t: "tip", text: "参数只是起点，不是答案：同一个点位换一档温度、换一个饵，最佳卡米就可能变。带着「可调」的心态去打，比抄参数更重要。" }
+  ];
+
+  /* ---------------- 技能与熟练度 ---------------- */
+  P.skill = [
+    { t: "p", text: "RF4 的熟练度决定你「能不能用」某件装备，也决定鱼口质量。前期加点的唯一原则是：**先解锁你下一个阶段的装备，再回头补收益类技能**。" },
+    { t: "h3", text: "技能分支与关键门槛" },
+    { t: "table", head: ["技能分支", "影响", "关键节点", "建议"], rows: [
+      ["浮钓捕钓", "浮子/手竿的上鱼率与鱼种", "前期靠它吃饭", "1–12 级主力，顺手练"],
+      ["水底捕钓", "海竿、底钓、鲤鱼钓组", "**60% 才能用 360xh**", "12 级后重点刷"],
+      ["路亚（纺车）", "路亚、汲钩钓组、抛投距离", "解锁汲钩钓组与泡沫鱼", "20 级前进海图必须"],
+      ["海钓", "挪威海的上鱼率与大物", "海图收益直接相关", "20 级后补"],
+      ["制作", "自制引线、窝料、泡沫橡胶鱼", "解锁泡沫橡胶鱼", "20 级前必须解锁"],
+      ["辅助/生活", "体力、烹饪等", "视版本", "不影响主线，按需加"]
+    ]},
+    { t: "h3", text: "加点优先级" },
+    { t: "list", items: [
+      "**前期优先加满高速纺车轮相关分支**，收线速度和抛投距离直接影响单位时间收益。",
+      "**接着补普遍水底钓组**：水底是中期（149 → 360xh）的核心收益来源。",
+      "**中期务必把水底熟练度刷到 60%**，否则 360xh 买了也用不了。",
+      "**20 级前解锁汲钩钓组与泡沫橡胶鱼制作**，否则买海图票等于白花钱。",
+      "加错点不能退，重要节点前先查一次当前版本的技能表。"
+    ]},
+    { t: "h3", text: "熟练度怎么刷" },
+    { t: "list", items: [
+      "**浮钓 / 水底**：2 图唯河鬼沟 3 手竿钓欧鲌，一边赚钱一边涨熟练度，是公认最舒服的前期刷法。",
+      "**水底进阶**：12 图旧奥斯特罗格湖用环形钓组、5.4kg 引线、中 6 钩，配合官方窝子（磨碎饼干 + 红虫 + 焦糖），白天刷熟练度效率更高。",
+      "**纺车 / 路亚**：2 图沿岸抛投练习，注意不要一味抛远，近距离精准抛投同样计熟练度。",
+      "**海钓**：只能在上海图练，所以海图票不要浪费在纯观光上。"
+    ]},
+    { t: "tip", text: "会员与欢乐时光会放大熟练度与经验收益，把「刷熟练度」安排在加成时段，是最省时间的做法。" }
+  ];
+
+  /* ---------------- 钓点与鱼种 ---------------- */
+  P.spots = [
+    { t: "p", text: "点位是时效性数据。下表是社区近期仍被反复提及的组合，**出发前请用实时工具交叉验证**，不要把它当成恒定规则。" },
+    { t: "h3", text: "钓点速查" },
+    { t: "table", head: ["目标 / 场景", "地图与坐标", "钓组 / 饵料要点", "备注"], rows: [
+      ["海图搬砖", "34 图 浅坑 34M / 41M", "上层鱼参考大西洋鲱、鲭、竹刀鱼、青鳕的饵；沉底软饵参考短角大杜父鱼、长拟庸蝶", "多看看榜单，用榜上出现频率高的饵"],
+      ["铜湖搬砖", "29 图 56:50 / 67:57", "奶油鲫鱼、水果普鲤；什锦 / 奶油 / 椰奶 / 浆果，卡 5M", "5650 普鲤偏多，6757 鲫鱼偏多"],
+      ["圆腹雅罗鱼", "2 图 49.60 或 48.59", "海竿卡 23m；庸蝶 14 + 鲑鱼 14 + 贻贝和水果 16", "经典 2 图点位"],
+      ["欧鳊（ob）", "12 图 28.26 / 25.28", "海竿挂地龙，卡 12–15 米往坑里丢", "前期晚上稳定收入来源"],
+      ["三花鲤鱼", "28 图 5 米坑附近 142.23", "鲤鱼钓组，具体饵料随榜单调整", "适合中后期蹲星"],
+      ["惟河鬼沟", "2 图鬼沟一带", "3 手竿浮钓欧鲌，深度 18cm 起", "1–12 级现金流核心"]
+    ]},
+    { t: "h3", text: "鱼种速查" },
+    { t: "table", head: ["鱼类", "上星 / 蓝冠", "鱼饵", "钓法", "水域"], rows: [
+      ["白化鲃鱼", "8kg / 12kg", "2 项", "浮钓、底钓", "梅德韦杰湖"],
+      ["白化草鱼", "28kg / 40kg", "1 项", "浮钓、底钓", "梅德韦杰湖"],
+      ["白化鲇鱼", "100kg / 200kg", "6 项", "浮钓、底钓、路亚", "阿赫图巴河、挪威海"],
+      ["北方蓝鳍金枪鱼", "250kg / 400kg", "6 项", "海钓", "挪威海"],
+      ["波斯鲟", "100kg / 150kg", "5 项", "浮钓、底钓", "阿赫图巴河"],
+      ["丁克斯无鳞鲤", "35kg / 45kg", "3 项", "浮钓、底钓", "铜湖"],
+      ["欧鳊", "—", "地龙、玉米", "海竿底钓", "旧奥斯特罗格湖"],
+      ["欧鲌", "—", "面团、红虫", "手竿浮钓", "唯河"]
+    ]},
+    { t: "h3", text: "怎么自己找点位" },
+    { t: "list", items: [
+      "**看实时投稿**：社区工具（如俄钓宝典小程序）的「点位」板块是按时间倒序的玩家投稿，带坐标、饵料、装备截图。",
+      "**看排行榜**：周榜按鱼种列出上鱼记录，榜上高频出现的坐标和饵料就是当前的有效组合。",
+      "**看咖啡厅价格**：价格高的鱼种优先，同一种鱼在不同地图收购价可能不同。",
+      "**验证三件套**：坐标 + 温度 + 气压。三者和出鱼记录不一致时，再好的点位也可能空手。",
+      "**记录自己的点位**：同一点位在不同时段出鱼差异很大，记下时间比记下坐标准。"
+    ]},
+    { t: "tip", text: "点位轮换是官方刻意设计的机制，不要因为「昨天这个点还爆护」就死守。发现 30 分钟无口，换点比换饵更快见效。" }
+  ];
+
+  /* ---------------- 饵料与窝子 ---------------- */
+  P.bait = [
+    { t: "h3", text: "常用饵料" },
+    { t: "table", head: ["饵料", "适用鱼种", "使用方式", "备注"], rows: [
+      ["面团 / 面包", "欧鲌、鲫鱼等小型鱼", "手竿浮钓", "量大便宜，前期主力"],
+      ["玉米", "鲤鱼、草鱼、欧鳊", "海竿底钓", "可自制或购买，性价比高"],
+      ["豌豆", "鲤鱼、鳊鱼", "底钓", "煮制后效果更好"],
+      ["地龙（蚯蚓）", "欧鳊、鲇鱼、鲈鱼", "底钓 / 浮钓", "通用性最强的自然饵之一"],
+      ["奶酪", "鲫鱼、鳊鱼", "底钓", "低温季节表现更好"],
+      ["泡沫橡胶鱼", "海图底层鱼", "汲钩钓组抽动", "需先解锁制作，颜色以黑绿黄为主"],
+      ["软饵 / 拟饵", "狗鱼、鲈鱼、鲑科", "路亚", "按水层与目标鱼换型"]
+    ]},
+    { t: "h3", text: "窝子原则" },
+    { t: "list", items: [
+      "**先定位再打窝**：不确定点位是否有效时，先少量试钓，确认有鱼口再补窝。",
+      "**盆子优先于手抛**：能用盆子就用盆子，手抛是次选，弹弓不建议（落点太散）。",
+      "**配方跟着鱼种走**：官方窝子（磨碎饼干 + 红虫 + 焦糖）在水底熟练度刷取场景被反复验证。",
+      "**温度决定配方浓度**：低温水需要更浓的味道，高温水反而要淡一些。",
+      "**别一次打满**：少量多次补窝，比一次倾倒更持久。"
+    ]},
+    { t: "h3", text: "社区工具里的「窝子」板块怎么用" },
+    { t: "list", items: [
+      "按地图 + 鱼种筛选，看到的就是其他玩家实际用出鱼的配方，比自己试错快得多。",
+      "注意配方里的**比例**和**总量**，同样的材料不同比例效果差异很大。",
+      "优先参考近期投稿（一两周内），老配方可能因为版本调整失效。"
+    ]},
+    { t: "tip", text: "温度对铜湖、鲤鱼湖影响最大：蹲点前尽量选择与出鱼记录相同的温度条件，这一步比换饵更关键。" }
+  ];
+
+  /* ---------------- 任务与活动 ---------------- */
+  P.quest = [
+    { t: "h3", text: "咖啡厅任务机制" },
+    { t: "table", head: ["项目", "规则", "怎么利用"], rows: [
+      ["刷新", "每天刷新一批收购需求", "上线先看今天的清单，优先做高价鱼"],
+      ["收购价", "同一种鱼在不同地图价格不同", "用历史价格工具对比后再决定去哪钓"],
+      ["交付", "顺路交付，不需要专门跑图", "把任务当成额外收益，而不是主线"],
+      ["数量限制", "部分任务有数量上限", "先看上限再决定投入时间"]
+    ]},
+    { t: "h3", text: "日常与活动" },
+    { t: "list", items: [
+      "**节日活动**：圣诞、周年等节点通常有限定装备（例如圣诞轮子）和限时鱼口，值得关注。",
+      "**欢乐时光**：官方定期开放经验/银币加成，集中在此时段搬砖收益最高。",
+      "**地图限时活动**：海图、湖区的限时活动会改变鱼口分布，活动期间老点位可能失效。",
+      "**通行证/任务链**（如版本提供）：奖励多为消耗品与银币，按需完成，不必全清。"
+    ]},
+    { t: "h3", text: "成就、奖杯与图鉴" },
+    { t: "list", items: [
+      "**水域奖杯**：每个水域有独立奖杯体系，达成后给成就与奖励，是后期目标之一。",
+      "**稀有鱼图鉴**：按鱼种记录捕获，部分鱼种需要特定地图 + 特定饵料才能触发。",
+      "**资格任务**：部分装备与比赛有前置资格任务，卡进度时优先查资格要求，而不是继续刷钱。",
+      "**星级/蓝冠记录**：上星与蓝冠重量是社区比较的通用标准，也是工具里筛选点位的依据。"
+    ]},
+    { t: "tip", text: "任务系统只提供「额外收益」，不提供「唯一收益」。当你发现自己在为任务反复换图时，就该回去搬砖了。" },
+    { t: "links", items: [
+      { label: "RF4 咖啡厅监控（17 处水域实时订单）", url: "https://rf4-cafe.ru/?lang=cn" }
+    ]}
+  ];
+
+  /* ---------------- 充值与会员 ---------------- */
+  P.pay = [
+    { t: "p", text: "官方内购项目不多，但每一项的性价比差异很大。**先想清楚你要买的是时间还是外观**，再决定是否充值。" },
+    { t: "h3", text: "主要内购项目" },
+    { t: "table", head: ["项目", "作用", "适合谁", "性价比"], rows: [
+      ["金币", "硬通货，可换会员、地图票、部分装备", "想省时间的人", "按需购买，不要囤"],
+      ["会员", "经验 / 银币加成，部分功能解锁", "每周稳定在线的人", "玩得越多越值"],
+      ["地图票", "进入特定水域（如海图 5 日游）", "冲阶段目标的人", "提前确认前置条件再买"],
+      ["仓库扩容", "提升背包/仓库容量", "囤货与搬砖玩家", "中期再买"],
+      ["竿包 / 装备位", "增加携带装备数量", "多套装切换频繁的人", "实用但非必需"],
+      ["外观类", "涂装、装饰", "收藏党", "纯装饰，不影响数值"]
+    ]},
+    { t: "h3", text: isSteam ? "Steam 端充值要点" : "国服客户端充值要点" },
+    { t: "num", items: isSteam ? [
+      "内购走 Steam 钱包结算，价格随区服货币浮动，**按你 Steam 账号所在区结算**。",
+      "礼品卡/钱包余额是最常见的方式，注意渠道正规，来路不明的低价卡有被封号风险。",
+      "跨区购买违反 Steam 用户协议，可能导致账号受限，不要为了差价冒险。",
+      "退款按 Steam 政策执行，虚拟道具一旦消耗通常不可退。",
+      "大额充值前先确认自己会玩多久——RF4 的会员收益需要时间才能兑现。"
+    ] : [
+      "结算在官方站点完成，支持的支付方式以结算页显示为准，**不要在第三方代充站付款**。",
+      "官方中国区站点偶尔有活动，价格通常以站点货币标价，和 Steam 区服价不一定一致。",
+      "充值前确认账号是官方账号（邮箱登录），不要给「帮你代充更便宜」的人任何账号信息。",
+      "保留每笔充值凭证，出现到账问题先联系官方客服，而不是找代充。"
+    ]},
+    { t: "h3", text: "两端充值差异（社区经验）" },
+    { t: "table", head: ["维度", "Steam 端", "独立端 / 国服客户端"], rows: [
+      ["结算货币", "Steam 钱包货币，受区服影响", "官方站点货币"],
+      ["价格感受", "部分区服有价格优势", "通常为原价"],
+      ["退款", "走 Steam 政策", "走官方客服"],
+      ["风险点", "跨区、低价礼品卡", "代充、账号共享"]
+    ]},
+    { t: "warn", title: "充值安全红线", text: "不要共享账号给任何人（包括「代练」「代充」「帮你领福利」）；不要购买来源不明的低价金币；不要相信「内部折扣」「官方合作渠道」。账号一旦被判违规，充值金额不会退还。" }
+  ];
+
+  /* ---------------- 比赛与排行 ---------------- */
+  P.match = [
+    { t: "h3", text: "比赛类型" },
+    { t: "table", head: ["类型", "参赛资格", "奖励", "备注"], rows: [
+      ["会员赛", isSteam ? "Steam 端主要参赛形式" : "两端都可参加", "会员时长、银币", "最常见的官方赛"],
+      ["金币参赛费比赛", "需达到等级门槛（如 40 级）", "金币、稀有道具", "门槛随版本调整，报名前看公告"],
+      ["独立端专属赛", isSteam ? "Steam 端不可参加" : "需独立端客户端", "部分奖励金币", "这是独立端最大优势之一"],
+      ["地图限时赛", "对应地图开放期间", "银币、装备", "活动期间鱼口会变化"]
+    ]},
+    { t: "h3", text: "参赛准备" },
+    { t: "list", items: [
+      "**先看规则**：比赛通常限定地图、鱼种、时间窗口，赛前把规则读两遍。",
+      "**准备两套方案**：一套稳妥刷量，一套赌大物，按比赛计分方式选择。",
+      "**提前进图**：比赛开始瞬间进图容易排队，提前 10 分钟到场。",
+      "**记录配装**：把用出成绩的竿轮线钩饵组合记下来，下次直接复用。",
+      "**别改客户端**：任何第三方辅助在比赛中被检测到，处罚比平时更重。"
+    ]},
+    { t: "h3", text: "排行榜怎么看" },
+    { t: "list", items: [
+      "社区工具的**周榜**通常整点刷新，按鱼种列出上星/蓝冠记录，是判断当前有效点位的最快方式。",
+      "榜上的重量是「已达成记录」，不是「保证能钓到」；参考坐标与饵料即可。",
+      "上星与蓝冠的重量标准会随版本调整，比较时注意区分星级。",
+      "想看趋势就看连续几天的榜单，同一个点位反复出现才说明鱼口稳定。"
+    ]},
+    { t: "tip", text: "2025 年 5 月的官方补丁调整了金币参赛费比赛的参与门槛（达到 40 级才可参赛），并让昵称首次修改免费。具体规则以官方公告为准。" }
+  ];
+
+  /* ---------------- 常见问题 ---------------- */
+  P.faq = [
+    { t: "list", items: [
+      "**Q：国服和 Steam 端是同一个游戏吗？** A：是。同一套官方服务器与游戏内容，差别在客户端形态、结算方式和比赛资格。",
+      "**Q：Steam 端的角色能在国服客户端登录吗？** A：需要官方迁移流程，先在中文论坛搜当前规则，不要相信第三方「快速转移」。",
+      "**Q：为什么我一直断线？** A：优先怀疑线路。换加速节点、关掉加速器直连试一次、确认官方是否维护。",
+      "**Q：为什么更新这么慢？** A：官方直链受线路影响大，Steam 端走 CDN 会快很多；独立端建议挂加速器更新。",
+      "**Q：鱼口突然没了怎么办？** A：点位轮换是常态，先换点再换饵，同时对比当前温度与出鱼记录。",
+      "**Q：能不能用汉化补丁？** A：官方客户端自带简体中文，不需要补丁；覆盖资源文件会导致更新失败或校验异常。",
+      "**Q：能不能用自动钓鱼/显示鱼群工具？** A：不能。属于违规，官方反作弊会处理，封号后投入全部归零。",
+      "**Q：金币买什么最值？** A：看你缺什么。缺时间买会员，缺地图买票，缺仓位买仓库，纯外观最后考虑。",
+      "**Q：为什么同一套装备别人上鱼我不上？** A：熟练度、卸力设置、卡米、饵料、温度都可能不同，逐个排查。",
+      "**Q：新手要买铲子吗？** A：存款到 450 银币之前不要买，先保证 149 套装本金。",
+      "**Q：40 级有什么特别？** A：部分金币参赛费的比赛以 40 级为门槛，想打比赛要提前规划升级节奏。",
+      "**Q：私服的数据能参考吗？** A：鱼口和经济参数由运营者控制，只能参考「思路」，不能照搬点位。"
+    ]}
+  ];
+
+  /* ---------------- 风险提示 ---------------- */
+  P.risk = [
+    { t: "warn", title: "账号与文件安全", text: "官方反作弊对客户端文件改动非常敏感。替换 dll、使用「免 Steam 补丁」「解锁全图工具」「自动钓鱼脚本」，都可能直接导致封号；封号后所有充值、会员与装备投入都不会退还。" },
+    { t: "list", items: [
+      "**不要共享账号**：代练、代充、帮挂机，本质都是把账号控制权交出去。",
+      "**不要买金币/账号**：第三方交易违反用户协议，且极容易被找回或封禁。",
+      "**不要跨区充值**：违反 Steam 协议，账号可能被限制。",
+      "**不要覆盖资源文件**：汉化、贴图、UI 补丁都可能让更新失败。",
+      "**警惕假官网**：只认 rf4game.com / rf4game.ru / rf4game.com/cn 与 Steam 商店页。",
+      "**谨慎对待「内部渠道」**：任何声称有内部折扣、内部邀请码的说法，先假设是骗局。"
+    ]},
+    { t: "note", text: "本页信息来自公开社区整理，会随版本变化。**点位、价格、资格门槛请以游戏内与官方公告为准**；涉及充值、账号迁移的操作，先到官方渠道确认，再动手。" }
+  ];
+
+  return P;
+}
+
+/* ============================================================
+   国服 · 石头服：左侧导航
+   ============================================================ */
+const STONE_NAV = [
+  { key: "overview", name: "版本概览",       icon: ICONS.info },
+  { key: "zones",    name: "区服与邀请码",   icon: ICONS.key },
+  { key: "install",  name: "插件下载与安装", icon: ICONS.down },
+  { key: "account",  name: "个人中心与查询", icon: ICONS.chart },
+  { key: "start",    name: "新手起步",       icon: ICONS.start },
+  { key: "route",    name: "发育路线",       icon: ICONS.route },
+  { key: "skill",    name: "技能与熟练度",   icon: ICONS.skill },
+  { key: "spots",    name: "钓点与鱼种",     icon: ICONS.spots },
+  { key: "fish",     name: "鱼类图鉴",       icon: ICONS.fish },
+  { key: "faq",      name: "常见问题",       icon: ICONS.faq },
+  { key: "risk",     name: "风险提示",       icon: ICONS.risk }
+];
+
+/* 资料待补充条目的左侧导航 */
+const STUB_NAV = [
+  { key: "overview", name: "版本概览", icon: ICONS.info },
+  { key: "access",   name: "接入说明", icon: ICONS.down },
+  { key: "risk",     name: "风险提示", icon: ICONS.risk }
+];
+
+const STONE_INFO = {
+  plugin: "https://wwbxt.lanzoul.com/b0nyv844f",
+  site: "https://www.kezongsyst.com/",
+  query: "https://www.kezongsyst.com/rf4-query/",
+  video: "https://www.bilibili.com/video/BV1ZiH568EHg/",
+  zones: [
+    { name: "一区", code: "INV-D1B0E66944E28E1C2378", url: "https://www.kezongsyst.com/nav-go/zone1" },
+    { name: "二区", code: "INV-1B79E884F4262B7C5E08", url: "https://www.kezongsyst.com/nav-go/zone2" },
+    { name: "三区", code: "INV-1C859DFD0607F4B1D1D8", url: "https://www.kezongsyst.com/nav-go/zone3" },
+    { name: "四区", code: "INV-BAE0A73AE33BA11BA4ED", url: "https://www.kezongsyst.com/nav-go/zone4" }
+  ]
+};
+
+function buildStonePanels(){
+  const base = buildOfficialPanels("cn");
+  const caveat = { t: "note", text: "石头服的经验倍率、鱼口密度与银币收益由运营方调整，下面这条路线继承官服的**顺序与思路**，具体收益和价格请以游戏内为准。" };
+
+  const P = {};
+
+  /* ---------------- 版本概览 ---------------- */
+  P.overview = [
+    { t: "p", text: "石头服是目前中文玩家提到最多的国服私服之一，采用**插件方式接入官方客户端**：不用另外下载几十 GB 的整合包，只要把插件放进游戏目录、按视频教程走一遍就能进服。它有独立的官网个人中心和配套的「钓鱼宝典」在线查询。" },
+    { t: "kv", rows: [
+      ["类型", "国服私服（玩家社区运营，非官方）"],
+      ["区服", "一区 / 二区 / 三区 / 四区，各自独立邀请码"],
+      ["接入方式", "插件注入官方客户端（Steam 端 / 独立端均可）"],
+      ["插件下载", "蓝奏云 · 见右侧「插件下载」链接"],
+      ["安装教程", "B 站视频教程，独立端流程相同，但不用删文件"],
+      ["官网 / 个人中心", "kezongsyst.com"],
+      ["数据查询", "钓鱼宝典在线查询（鱼类图鉴、点位、咖啡厅价格）"],
+      ["费用", "以运营方公告为准，本站不代收任何费用"]
+    ]},
+    { t: "h3", text: "它和官服、本地模拟器的区别" },
+    { t: "table", head: ["对比项", "国服 · 石头服", "官方 Steam / 国服客户端", "本地模拟器"], rows: [
+      ["数据归属", "运营方服务器", "官方服务器", "本机 SQLite"],
+      ["鱼口 / 物价", "由运营方调整", "官方设定", "完全自定义"],
+      ["接入成本", "装插件 + 邀请码", "直接登录", "自行部署服务端"],
+      ["关服风险", "取决于运营方", "无", "无"],
+      ["账号安全", "别用官服密码", "官方账号体系", "本地账号"]
+    ]},
+    { t: "note", text: "**一句话理解**：石头服是「用官方客户端连第三方服务器」。它好玩、便宜、鱼口可能更友好，但你的角色、装备、充值都不在官方保护范围内。" }
+  ];
+
+  /* ---------------- 区服与邀请码 ---------------- */
+  P.zones = [
+    { t: "p", text: "石头服按区服分流，**每个区有独立邀请码**。注册时填哪个区的邀请码，就进哪个区，角色和仓库不互通。" },
+    { t: "h3", text: "四个区服邀请码" },
+    { t: "codes", rows: STONE_INFO.zones.map(z => [z.name + "邀请码", z.code]) },
+    { t: "table", head: ["区服", "官网地址", "选择建议"], rows: STONE_INFO.zones.map((z, i) => [
+      z.name,
+      { text: z.name + "官网", url: z.url },
+      i === 0 ? "最常被推荐的首选区，人多、交易活跃，也最容易被挤" :
+      i === 1 ? "次选区，人数适中，适合想安静搬砖的玩家" :
+      i === 2 ? "较新的区，升级竞争小，但交易市场可能偏冷" :
+      "最新区，活动与开服节奏看运营公告"
+    ])},
+    { t: "tip", text: "表中的官网地址就是「中国钓鱼4 官网导航」里的四个入口，点进去会跳到该区站点（注册、公告、下载都在那边）。若显示「注册未开放」，说明该区暂时关注册，换一个区或等运营方开放；官网导航主页：kezongsyst.com。" },
+    { t: "h3", text: "选服前先确认三件事" },
+    { t: "list", items: [
+      "**人数与稳定性**：人多的区交易方便，但高峰期可能排队或掉线。",
+      "**开服时间**：新区和老区的经济环境完全不同，老区物价高、新区起步快。",
+      "**区服规则**：封号标准、是否允许插件、是否有限制玩法，都以该服群公告为准。"
+    ]},
+    { t: "tip", text: "邀请码是**入服凭证**，一般一码对应一个区。填错会进错区，角色无法跨区转移，注册前先想清楚。" }
+  ];
+
+  /* ---------------- 插件下载与安装 ---------------- */
+  P.install = [
+    { t: "p", text: "安装流程本身很简单，难点在于「Steam 端要删文件、独立端不用删」这一点。第一次装请**完整看一遍视频教程**再动手，下面的文字版只是提纲。" },
+    { t: "h3", text: "安装步骤" },
+    { t: "num", items: [
+      "准备官方客户端：先用 Steam 端或官方独立端正常启动一次游戏，确认客户端本身没问题。",
+      `打开蓝奏云插件页下载最新插件包（链接：${STONE_INFO.plugin}），解压到任意容易找到的目录。`,
+      "按视频教程把插件文件复制到游戏安装目录下的指定位置（教程里会演示放哪一层）。",
+      "**Steam 端**：先备份再删除游戏目录里的 `steam_api64.dll`，然后把插件文件放进去。",
+      "**官方独立端**：教程流程完全一样，但**不需要删任何文件**，直接把插件放进去即可。",
+      "启动游戏，进入插件/启动器界面，输入对应区服的邀请码完成绑定。",
+      "之后插件有更新时，重复下载与覆盖第 2–4 步即可，角色数据在服务器上不受影响。"
+    ]},
+    { t: "h3", text: "Steam 端 / 独立端 操作差异" },
+    { t: "table", head: ["步骤", "Steam 端", "官方独立端"], rows: [
+      ["下载插件", "相同", "相同"],
+      ["放入插件文件", "相同", "相同"],
+      ["删除 steam_api64.dll", "**需要**（先备份）", "**不需要**，其他步骤一致"],
+      ["启动方式", "从 Steam 启动", "从独立端启动器启动"],
+      ["更新插件", "覆盖后重启", "覆盖后重启"]
+    ]},
+    { t: "note", text: "教程视频见右侧「安装插件教程（B站）」。视频演示的是 Steam 端流程；玩官方独立端时「删文件」这一步跳过，其余照做。" },
+    { t: "warn", title: "动手前先做这一步", text: "把整个游戏目录复制一份做备份（或至少把 `steam_api64.dll` 改名备份）。想同时玩官服的话，更稳妥的做法是准备两份客户端：一份专门装插件进石头服，一份保持干净进官服。" }
+  ];
+
+  /* ---------------- 个人中心与查询 ---------------- */
+  P.account = [
+    { t: "p", text: "石头服的官网提供**个人中心**，配合「钓鱼宝典」在线查询，基本能覆盖「查账号、查鱼、查点位、查价格」四件事。" },
+    { t: "links", items: [
+      { label: "官网 / 个人中心", url: STONE_INFO.site },
+      { label: "钓鱼宝典在线查询", url: STONE_INFO.query },
+      { label: "插件下载（蓝奏云）", url: STONE_INFO.plugin },
+      { label: "B 站安装教程", url: STONE_INFO.video }
+    ]},
+    { t: "h3", text: "个人中心能做什么" },
+    { t: "list", items: [
+      "查看账号绑定的区服与基础信息，确认邀请码是否生效。",
+      "管理自己的账号资料；如果提供改密/找回入口，按页面提示操作。",
+      "遇到进不去服、角色异常时，先在这里核对绑定关系，再去群里问。"
+    ]},
+    { t: "h3", text: "钓鱼宝典查询怎么用" },
+    { t: "table", head: ["功能", "能查到什么", "实战用法"], rows: [
+      ["鱼类图鉴", "252 种鱼的饵料、地图、竿型、钓法、上星/蓝冠重量", "想蹲某种鱼时，先确认它吃什么、在哪张图"],
+      ["点位", "玩家投稿的坐标与配装", "抄点位前先看投稿时间，太老的可能已失效"],
+      ["咖啡厅价格", "历史收购价，可按地图和鱼种查", "决定今天去哪张图搬砖，先比价"],
+      ["周榜", "上鱼记录排行", "榜上高频出现的坐标和饵，就是当前的有效组合"]
+    ]},
+    { t: "tip", text: "石头服的鱼口和物价被运营方改过，查询工具给的是「参考值」。同一个点位在石头服可能完全不出鱼，先小钓一会儿验证再投入窝子。" }
+  ];
+
+  /* ---------------- 起步与发育（石头服口径，不套官服数值） ---------------- */
+  P.start = [
+    { t: "note", text: "石头服的发育顺序和官服完全不同：**官服那套 149 / 白河 / 苏拉河在这里不适用**。按该服玩家的口径，1–12 级在 3 图用背包送的鱼竿挂红蚯蚓钓长吻，之后分「海图」和「老奥」两条路。" },
+    { t: "h3", text: "1–12 级：3 图 · 红蚯蚓钓长吻" },
+    { t: "list", items: [
+      "开局直接去 **3 图**。",
+      "把**背包里送的鱼竿**装好——线组、钩、浮漂全部按系统给的那套配齐即可，不需要另买装备。",
+      "挂 **红蚯蚓**，钓 **长吻**。这是 1–12 级最快、最省钱的升级方式。",
+      "这一段不要乱花钱：攒下来的银币留给 12 级后的两条路线（海图机票 / T700）。"
+    ]},
+    { t: "h3", text: "12 级：两条路，二选一" },
+    { t: "cards", items: [
+      { tag: "路线 A · 海图", title: "飞海图搬砖", body: "买 Oceanic Tackles Pilker №3-400 SV，去 30 坑钓竹刀、沙丁鱼。需要自备主线、震子线，并已经买好海图地图。" },
+      { tag: "路线 B · 老奥", title: "刷经验 + 钓 OB", body: "买 T700，用牛虻去老奥（12 图）钓奥白刷经验；之后换大蒜面团钓欧鳊（OB），水底熟练度到 60% 才能用鲤鱼竿。" }
+    ]},
+    { t: "tip", text: "两条路的取舍很简单：**想快点赚钱、装备肯多投入一点就走海图**；**想省事、按部就班刷经验就留在老奥**。两边不冲突，很多人是先去海图赚一轮再回老奥补熟练度。" }
+  ];
+
+  P.route = [
+    { t: "p", text: "石头服的发育按「**1–12 级 → 12 级分流 → 中期补熟练度 / 搬砖**」三段走，官服那套 149 → 白河 → 苏拉河 的链条在这里不适用。" },
+    { t: "table", head: ["阶段", "目标", "装备与饵", "点位 / 备注"], rows: [
+      ["1–12 级", "升级、攒启动资金", "背包送的鱼竿（线组 / 钩 / 漂按系统配）+ 红蚯蚓", "3 图，钓长吻"],
+      ["12 级 · 路线 A", "直接进海图搬砖", "Oceanic Tackles Pilker №3-400 SV；自备主线 + 震子线 + 海图地图", "海图 30 坑，钓竹刀 / 沙丁鱼"],
+      ["12 级 · 路线 B", "刷经验", "T700 + 牛虻", "老奥（12 图），钓奥白"],
+      ["路线 B 续", "转钓欧鳊", "大蒜面团", "欧鳊（OB），经验稳定"],
+      ["水底 60% 后", "解锁鲤鱼竿", "顶鲤（顶配鲤鱼竿）", "水底熟练度必须到 60%"]
+    ]},
+    { t: "h3", text: "1–12 级：3 图红蚯蚓钓长吻" },
+    { t: "list", items: [
+      "开局**别买装备**：把背包里送的鱼竿装好，线组、钩、浮漂按系统给的那套配齐。",
+      "饵用 **红蚯蚓**，目标鱼是 **长吻**，全程在 **3 图** 打。",
+      "找有水草 / 缓流的岸边，浮钓深度先按默认，没口再上下微调。",
+      "这一段的核心是**稳**：不追大物、不换图，把等级和启动资金打出来。"
+    ]},
+    { t: "h3", text: "路线 A：飞海图，30 坑钓竹刀 / 沙丁鱼" },
+    { t: "list", items: [
+      "攒够钱后买 **Oceanic Tackles Pilker №3-400 SV**（海图用的铁板拟饵）。",
+      "进海图后去 **30 坑**，目标鱼是 **竹刀** 和 **沙丁鱼**。",
+      "**需要自备**：主线、震子线，以及海图地图（没图进不去海图）。",
+      "海图收益比低等级图高很多，但船票和装备都是真金白银，进图前先把线组配好，别在海上断线。"
+    ]},
+    { t: "h3", text: "路线 B：老奥刷经验，转欧鳊（OB）" },
+    { t: "list", items: [
+      "12 级买 **T700**，配 **牛虻** 去 **老奥（12 图）** 钓 **奥白**，这是稳定的经验来源。",
+      "奥白刷腻了就换 **大蒜面团** 钓 **欧鳊（OB）**，同在老奥，收益更稳。",
+      "**水底熟练度刷到 60%** 才能用 **鲤鱼竿**（顶配鲤鱼竿），这是中期最关键的一道门槛。",
+      "路线 B 节奏比海图慢，但几乎不需要额外投入，适合边挂机边攒钱。"
+    ]},
+    { t: "tip", text: "常见组合是：**老奥刷到 12 级并攒钱 → 走海图赚一轮 → 回老奥把水底刷到 60% 上顶鲤**。装备名与价格以该区商店为准。" }
+  ];
+
+  /* ---------------- 技能与熟练度 ---------------- */
+  P.skill = [
+    { t: "p", text: "官服的硬门槛是**水底 60% 才能用 鲤鱼竿**、路亚要练到解锁汲钩钓组、海钓只能在上海图练。石头服是否放宽这些门槛，要看技能页的实际数值——**进服先对着技能页核一遍**，再决定要不要先花时间刷熟练度。" },
+    { t: "table", head: ["技能", "关键门槛", "国服常见刷法", "备注"], rows: [
+      ["浮钓捕钓", "前期主力技能", "2 图唯河 3 手竿钓欧鲌", "赚钱与熟练度一起涨"],
+      ["水底捕钓", "**60% 才能用 鲤鱼竿**", "苏拉河刷，配环形钓组 + 官方窝子", "卡这一步的人最多"],
+      ["纺车 / 路亚", "解锁汲钩钓组、泡沫橡胶鱼", "白河套挂 2018 钓茴鱼 / 鳟鱼", "白河套的价值就在这里"],
+      ["海钓", "直接影响出海收益", "只能在 34 图海图练", "船票时间别浪费在观光上"]
+    ]},
+    { t: "list", items: [
+      "**加点优先级**：先解锁下一个阶段的装备，再补收益类技能；加错不能退。",
+      "**会员 + 欢乐时光**：把刷熟练度安排在加成时段，效率明显更高。",
+      "**别只刷熟练度**：一边刷一边搬砖，钱和熟练度同时长，才不会卡在装备价格上。",
+      "**定期看一眼技能页**：国服 / 私服可能调整门槛或倍率，照着改计划比照抄攻略更靠谱。"
+    ]},
+    { t: "tip", text: "如果石头服放宽了熟练度门槛或提高了加成倍率，这一页的「坑」会小很多；进服后先看技能页数值，再决定要不要按官服节奏走。" }
+  ];
+  P.spots = [
+    { t: "note", text: "石头服的点位由运营方维护，可能和官服完全不同。下表是**官服仍有效的经典组合**，可以先拿来试，无口就换点。" },
+    ...base.spots
+  ];
+
+  /* ---------------- 鱼类图鉴 ---------------- */
+  P.fish = [
+    { t: "p", text: "图鉴数据沿用「钓鱼宝典」的整理口径，**石头服的鱼种、上星重量与收购价都可能被调整**，这里的数值只当参考，具体以游戏内为准。" },
+    { t: "table", head: ["鱼类", "上星 / 蓝冠", "鱼饵", "类别", "水域"], rows: [
+      ["白化鲃鱼", "8kg / 12kg", "2 项", "浮钓、底钓", "梅德韦杰湖"],
+      ["白化草鱼", "28kg / 40kg", "1 项", "浮钓、底钓", "梅德韦杰湖"],
+      ["白化鲇鱼", "100kg / 200kg", "6 项", "浮钓、底钓、路亚", "阿赫图巴河、挪威海"],
+      ["北方蓝鳍金枪鱼", "250kg / 400kg", "6 项", "海钓", "挪威海"],
+      ["波斯鲟", "100kg / 150kg", "5 项", "浮钓、底钓", "阿赫图巴河"],
+      ["丁克斯无鳞鲤", "35kg / 45kg", "3 项", "浮钓、底钓", "铜湖"]
+    ]},
+    { t: "h3", text: "怎么查全 252 种鱼" },
+    { t: "list", items: [
+      "用「钓鱼宝典在线查询」按**鱼种名 / 地图 / 竿型**筛选，能直接看到可用鱼饵、钓法和上星蓝冠重量。",
+      "想蹲特定鱼时，先确认它吃什么、在哪张图，再决定去哪个点位，别反过来。",
+      "查到的重量标准用来判断「这条鱼值不值得留」，收购价则看咖啡厅历史价格。",
+      "石头服的数值如果和查询结果对不上，**以游戏内为准**，并在群里反馈给运营方。"
+    ]},
+    { t: "links", items: [
+      { label: "钓鱼宝典 · 鱼类图鉴查询", url: "https://www.kezongsyst.com/rf4-query/" },
+      { label: "钓鱼宝典 · 官网个人中心", url: "https://www.kezongsyst.com/" }
+    ]},
+    { t: "tip", text: "这一页和「钓点与鱼种」是配套的：这里查「鱼是什么鱼」，那里查「在哪钓」，两边都对着石头服的实际情况看。" }
+  ];
+
+  /* ---------------- 常见问题 ---------------- */
+  P.faq = [
+    { t: "list", items: [
+      "**Q：插件下载链接打不开？** A：蓝奏云偶尔会换域名或需要提取码，进群/看官网公告获取最新链接。",
+      "**Q：独立端要删 steam_api64.dll 吗？** A：不用。教程流程相同，只有 Steam 端需要删（并先备份）。",
+      "**Q：装了插件还能玩官服吗？** A：不建议同一个客户端两边用，最好复制一份客户端专门进石头服，避免官服文件被改。",
+      "**Q：邀请码填错区了怎么办？** A：通常无法跨区转移角色，只能换个区重新建号，注册前先确认。",
+      "**Q：四个区有什么区别？** A：人数、开服时间、物价与鱼口都由运营方决定，选区前先问群里。",
+      "**Q：宝典上的点位在石头服没口？** A：正常。石头服参数被调整过，点位只作参考，先试钓再打窝。",
+      "**Q：要花钱吗？** A：入服一般不需要，实际收费方式以运营方公告为准；本站不代收任何费用。",
+      "**Q：账号密码能用官服的吗？** A：绝对不要。私服账号单独设一个密码，不要和 Steam/官服共用。",
+      "**Q：服务器维护/回档怎么办？** A：私服没有官方保障，重要装备与充值记录自己留截图。"
+    ]}
+  ];
+
+  /* ---------------- 风险提示 ---------------- */
+  P.risk = [
+    { t: "warn", title: "私服的固有风险", text: "石头服由玩家社区运营，不是官方服务器：可能随时停服、回档、改规则，角色与装备不受官方保护。插件会修改客户端文件，存在被官方反作弊判定违规的可能，请自行权衡并做好备份。" },
+    { t: "list", items: [
+      "**不要用官服密码**：私服数据库由运营方掌握，泄露会波及你的 Steam 与官服账号。",
+      "**不要在同一客户端来回切**：官服与私服分开两份客户端，最省心。",
+      "**不要大额充值**：私服没有退款与追索渠道，量力而行。",
+      "**不要买卖账号与装备**：最常见的是找回与封号双输。",
+      "**只从官方给的链接下载**：蓝奏云链接与官网域名之外的文件，一律不装。",
+      "**保留证据**：充值、装备、角色截图存好，出问题时至少能说清情况。"
+    ]},
+    { t: "note", text: "本页信息由站长整理，**区服、邀请码、插件版本与规则以运营方公告为准**。本站只是信息聚合，不参与运营，也不提供代充、代练、账号交易。" }
+  ];
+
+  return P;
+}
+
+/* ============================================================
+   国服 · Team 服：导航与内容
+   ============================================================ */
+const TEAM_NAV = [
+  { key: "overview", name: "版本概览",     icon: ICONS.info },
+  { key: "install",  name: "安装与注册",   icon: ICONS.down },
+  { key: "route",    name: "发育路线",     icon: ICONS.route },
+  { key: "faq",      name: "常见问题",     icon: ICONS.faq },
+  { key: "risk",     name: "风险提示",     icon: ICONS.risk }
+];
+
+const TEAM_INFO = {
+  portal: "https://43.248.103.130:8443/portal/",
+  download: "http://43.248.103.130:18080/download/",
+  invite: "A8C6937B21D470E3"
+};
+
+function buildTeamPanels(){
+  const P = {};
+
+  /* ---------------- 版本概览 ---------------- */
+  P.overview = [
+    { t: "p", text: "Team 服是独立的国服私服：**自己的登录器、自己的宝典、自己的经济参数**。和石头服不同，它不走插件注入官方客户端，而是用运营方提供的安装包直接装一套客户端，注册也在登录器里完成。" },
+    { t: "kv", rows: [
+      ["类型", "国服私服（玩家社区运营，非官方）"],
+      ["注册方式", "下载安装包后，**在登录器界面注册**，不在网页注册"],
+      ["邀请码", TEAM_INFO.invite],
+      ["宝典 / 门户", "43.248.103.130:8443/portal/"],
+      ["安装包", "43.248.103.130:18080/download/"],
+      ["发育节奏", "与官服完全不同：新手杆刷 1500 → 出海 → DC250 钓多指"],
+      ["客户端", "运营方独立客户端，与官服客户端分开装"],
+      ["资料状态", "已收到运营方公开信息，后续如有变动会更新"]
+    ]},
+    { t: "h3", text: "它和官服、石头服的区别" },
+    { t: "table", head: ["对比项", "国服 · Team 服", "国服 · 石头服", "官方 Steam / 国服"], rows: [
+      ["接入方式", "独立安装包 + 独立登录器", "插件注入官方客户端", "直接登录"],
+      ["注册入口", "登录器界面内注册", "网页 / 邀请码绑定", "官方账号"],
+      ["数据查询", "运营方自己的宝典门户", "钓鱼宝典（kezongsyst）", "官方公告 + 社区工具"],
+      ["发育节奏", "起步极快，直接奔海图", "节奏由区服参数决定", "149 → 白河 → 苏拉河 → 搬砖"],
+      ["账号安全", "不要与官服共用密码", "同左", "官方体系"]
+    ]},
+    { t: "note", text: "**一句话**：Team 服用自己的客户端和登录器，发育路线是「刷 1500 → 飞机出海 → DC250 钓多指」，不要拿官服的 149 / 白河套路硬套。" }
+  ];
+
+  /* ---------------- 安装与注册 ---------------- */
+  P.install = [
+    { t: "num", items: [
+      `打开安装包下载地址：**${TEAM_INFO.download}** （运营方直链，浏览器可能提示「不安全」，确认是该服公告里的地址再继续）。`,
+      "下载完成后安装或解压到**不含中文和空格的路径**，避免登录器更新失败。",
+      "启动登录器。**账号是在登录器界面注册的**，不是网页注册，注册时填入邀请码。",
+      `邀请码：**${TEAM_INFO.invite}**（注册通常只需填一次，注册后与账号绑定）。`,
+      "登录器会先更新客户端文件，更新完成后再点开始游戏。",
+      "进服后先确认商店价格与经验/鱼口倍率，再按「发育路线」走。"
+    ]},
+    { t: "h3", text: "三个地址" },
+    { t: "codes", rows: [
+      ["邀请码", TEAM_INFO.invite],
+      ["宝典 / 门户", TEAM_INFO.portal],
+      ["安装包下载", TEAM_INFO.download]
+    ]},
+    { t: "links", items: [
+      { label: "Team 服 · 宝典 / 门户", url: TEAM_INFO.portal },
+      { label: "Team 服 · 安装包下载", url: TEAM_INFO.download }
+    ]},
+    { t: "warn", title: "链接是 IP 直连 + HTTP", text: "两个地址都是裸 IP（8443 / 18080），没有域名和 HTTPS 证书，浏览器会报「不安全」。这是该服的现状，不是本站伪造；但如果你拿到的地址与上面不一致，先在该服公告/群里核对，再下载运行。" }
+  ];
+
+  /* ---------------- 发育路线 ---------------- */
+  P.route = [
+    { t: "p", text: "Team 服的发育思路和官服完全是两条路：**不刷 149、不跳白河、不刷水底熟练度**，直接用新手装备把钱刷到 1500，买飞机票出海，靠海上的口滚起来。" },
+    { t: "table", head: ["阶段", "目标", "做法", "备注"], rows: [
+      ["第 1 步", "攒到 **1500 银币**", "系统赠送的**新手杆**，在低等级图稳定刷鱼", "别中途买装备，钱全部留给机票"],
+      ["第 2 步", "买**飞机票**出海", "用 1500 银币买船票/机票进海图", "先确认票的时长与可钓区域"],
+      ["第 3 步", "海上用 **DC250** 钓**多指**", "DC250 上手后找多指的鱼层，跟着口走", "该服玩家称为「纯口」：不靠打窝，纯找口"],
+      ["循环", "滚银币、升装备", "重复出海搬砖，把收益投到下一档装备", "具体点位看宝典门户"]
+    ]},
+    { t: "h3", text: "为什么这套路线成立" },
+    { t: "list", items: [
+      "**省掉了官服最难受的两段**：149 攒装和 60% 水底熟练度，新手第一天就能摸到海图收益。",
+      "**海上的单位时间收益远高于低等级图**，1500 的机票钱在海上很快能赚回来。",
+      "**DC250 + 多指**是该服公认的起步组合，口稳定、装备门槛低。",
+      "「**纯口**」意味着不用研究窝子配方：找到鱼群、把饵送到位、跟着口挪位置就行。"
+    ]},
+    { t: "h3", text: "实操要点" },
+    { t: "list", items: [
+      "1500 是**门槛不是目标**：到线就走，别为了多刷几百银币拖时间。",
+      "出海前在宝典门户确认**当前出鱼的点位和鱼层**，海图鱼群会移动。",
+      "DC250 的卸力按目标鱼调整，多指个体不大，别把卸力拉满。",
+      "纯口定位法是**钓到没口就挪**，不要死守一个坐标。",
+      "银币够了先升**轮子/线**，再考虑换竿——收线速度直接影响每小时产量。"
+    ]},
+    { t: "note", text: "以上节奏来自该服玩家的实际玩法，**具体数值（机票价格、点位、装备名）以游戏内和宝典门户为准**。如果该服后续调整了经济参数，这一整套节奏可能整体变快或变慢。" }
+  ];
+
+  /* ---------------- 常见问题 ---------------- */
+  P.faq = [
+    { t: "list", items: [
+      "**Q：在哪注册？** A：下载安装包后打开**登录器**，在登录器界面注册，不是网页注册。",
+      "**Q：邀请码填哪？** A：登录器注册时会要求填邀请码，填 `" + TEAM_INFO.invite + "`。",
+      "**Q：宝典打不开？** A：门户是 IP + 8443 端口直连，换个网络或时段再试，仍打不开就去群里问新地址。",
+      "**Q：下载提示「不安全」怎么办？** A：因为是 HTTP + 裸 IP，浏览器会警告；确认地址与该服公告一致后再继续。",
+      "**Q：为什么要先刷 1500？** A：1500 是机票钱，出海后的收益远高于在低等级图刷装。",
+      "**Q：DC250 是什么？** A：该服海上起步常用的装备，配多指使用；具体型号/参数在游戏内商店对照。",
+      "**Q：什么叫纯口？** A：不靠打窝和固定配方，纯靠找鱼群、跟着鱼口走。",
+      "**Q：能同时玩官服和 Team 服吗？** A：可以，但客户端分开装、账号分开注册，密码不要复用。",
+      "**Q：能带官服角色过来吗？** A：不能，私服是独立数据，所有角色从头开始。"
+    ]}
+  ];
+
+  /* ---------------- 风险提示 ---------------- */
+  P.risk = [
+    { t: "warn", title: "私服 + IP 直链的双重风险", text: "Team 服由社区运营，可能停服、回档、改规则；登录器与安装包来自未备案的 IP 地址，运行前请确认来源，最好在虚拟机或独立目录里测试。客户端改动与第三方程序同样可能被官方反作弊判定。" },
+    { t: "list", items: [
+      "**不要用官服 / Steam 密码**注册，单独设一个。",
+      "**官服与私服分开装**，不要互相覆盖目录。",
+      "**不要在第三方渠道充值**，运营方以外的「代充」基本是骗局。",
+      "**保留凭证**：邀请码、充值记录、角色截图。",
+      "**登录器来源存疑就不要跑**：未知 exe 的风险远大于游戏收益。"
+    ]},
+    { t: "note", text: "本页信息由站长按运营方公开内容整理，**地址、邀请码与规则以该服公告为准**。本站不参与运营，也不提供代充、代练、账号交易。" }
+  ];
+
+  return P;
+}
+
+/* ============================================================
+   资料待补充的国服条目（Team 服 / 克苏鲁）
+   ============================================================ */
+function buildStubPanels(kind){
+  const isTeam = kind === "team";
+  const label = isTeam ? "Team 服" : "克苏鲁";
+  return {
+    overview: [
+      { t: "kv", rows: [
+        ["类型", "国服私服（玩家社区运营，非官方）"],
+        ["区服", "待补充"],
+        ["邀请码", "待补充"],
+        ["接入方式", "待补充（可参考石头服的插件流程，但未必通用）"],
+        ["官网 / 工具", "待补充"],
+        ["资料状态", "**待补充**：拿到链接、邀请码与规则后补全本页"]
+      ]},
+      { t: "note", text: "这一条只搭好了页面框架，**具体信息尚未收集**。如果你手上有该服的官网、插件下载、邀请码或安装教程，补齐后这里可以像石头服一样展开成完整攻略。" },
+      { t: "h3", text: "进服前建议先问清楚" },
+      { t: "list", items: [
+        "区服数量与各自的邀请码、人数、开服时间。",
+        "插件从哪下载、是否需要删除客户端文件、有没有安装视频。",
+        "鱼口与物价是否调整过，升级节奏比官服快还是慢。",
+        "封号规则、是否允许第三方插件、是否接受充值。"
+      ]}
+    ],
+    access: [
+      { t: "h3", text: "通用接入流程（仅供参考）" },
+      { t: "num", items: [
+        "先确认该服是插件式还是整合包式接入，两者对客户端改动完全不同。",
+        "插件式：按该服教程把文件放进游戏目录，Steam 端通常需要先备份并处理 `steam_api64.dll`。",
+        "整合包式：整份客户端独立安装，不要与官服客户端混用。",
+        "启动后输入邀请码绑定区服，再创建角色。",
+        "首次进服先小钓验证鱼口，再决定是否投入窝子与装备。"
+      ]},
+      { t: "warn", title: "未有官方流程前，别动官方客户端", text: `在拿到 ${label} 的正式安装说明之前，不要改动现有的游戏目录。玩家群里转发的「一键端」「整合包」风险最高，先要一份官方（运营方）提供的教程再动手。` }
+    ],
+    risk: [
+      { t: "warn", title: "私服通用风险", text: "任何社区私服都没有官方保障：可能停服、回档、改规则；插件改动客户端文件也存在被官方反作弊判定的风险。" },
+      { t: "list", items: [
+        "不要用官服 / Steam 密码注册私服账号。",
+        "官服与私服建议分成两份客户端目录。",
+        "不要给运营方以外的第三方充值或代练。",
+        "只从运营方公布的正规链接下载插件。"
+      ]}
+    ]
+  };
+}
+
+/* ============================================================
+   数据：私服 / 版本条目
+   ============================================================ */
+const SERVERS = [
+  {
+    id: "cn-stone",
+    name: "国服 · 石头服",
+    short: "国服·石头服",
+    tag: "国服 · 私服",
+    tagClass: "pill-gold",
+    status: "运营中",
+    online: true,
+    version: "跟随官方客户端版本",
+    contact: "官网个人中心 / 玩家群",
+    desc: "玩家社区运营的国服私服，共四个区服、各区独立邀请码。插件方式接入官方客户端，配套官网个人中心与「钓鱼宝典」在线查询。",
+    features: [
+      "一区 / 二区 / 三区 / 四区，四个区服各自独立邀请码",
+      "插件下载走蓝奏云，安装流程有 B 站视频教程",
+      "官网提供个人中心，可核对账号与区服绑定",
+      "配套「钓鱼宝典」在线查询：鱼类图鉴、点位、咖啡厅历史价格、周榜",
+      "Steam 端与官方独立端都能接入；独立端按同样教程走，但不用删文件"
+    ],
+    links: [
+      { label: "插件下载（蓝奏云）", url: "https://wwbxt.lanzoul.com/b0nyv844f" },
+      { label: "官网 / 个人中心", url: "https://www.kezongsyst.com/" },
+      { label: "钓鱼宝典在线查询", url: "https://www.kezongsyst.com/rf4-query/" },
+      { label: "安装插件教程（B站）", url: "https://www.bilibili.com/video/BV1ZiH568EHg/" }
+    ],
+    invite: "",
+    inviteList: [
+      { label: "一区", code: "INV-D1B0E66944E28E1C2378" },
+      { label: "二区", code: "INV-1B79E884F4262B7C5E08" },
+      { label: "三区", code: "INV-1C859DFD0607F4B1D1D8" },
+      { label: "四区", code: "INV-BAE0A73AE33BA11BA4ED" }
+    ],
+    launcher: "插件式接入：从蓝奏云下载插件包，按 B 站教程放进游戏目录。Steam 端需先备份并删除 steam_api64.dll；官方独立端流程相同，但不用删任何文件。启动后输入对应区服的邀请码完成绑定。",
+    notes: "石头服是「官方客户端 + 第三方服务器」的组合：客户端与画面完全一样，鱼口、物价与规则由运营方调整。",
+    warning: "私服无官方保障，插件会改动客户端文件，存在被官方反作弊判定的风险。请单独复制一份客户端专用于石头服，不要与官服混用，也不要用官服密码注册。",
+    nav: STONE_NAV,
+    buildPanels: () => buildStonePanels()
+  },
+  {
+    id: "cn-team",
+    name: "国服 · Team 服",
+    short: "国服·Team服",
+    tag: "国服 · 私服",
+    tagClass: "pill-gold",
+    status: "运营中",
+    online: true,
+    version: "运营方独立客户端",
+    contact: "登录器 / 宝典门户",
+    desc: "独立客户端的国服私服：自有登录器与宝典门户，注册在登录器内完成。发育思路与官服不同——新手杆刷 1500 后飞机出海，用 DC250 钓多指。",
+    features: [
+      "独立安装包 + 独立登录器，账号在登录器界面注册",
+      "配套自有宝典门户，点位与配置在那查",
+      "发育路线：新手杆刷 1500 银币 → 飞机出海 → DC250 钓多指",
+      "接口为运营方 IP 直链，与官服客户端完全分开"
+    ],
+    links: [
+      { label: "Team 服 · 宝典 / 门户", url: "https://43.248.103.130:8443/portal/" },
+      { label: "Team 服 · 安装包下载", url: "http://43.248.103.130:18080/download/" }
+    ],
+    invite: "A8C6937B21D470E3",
+    launcher: "下载安装包后安装到不含中文的路径，启动登录器，在登录器界面注册账号并填入邀请码，登录器自动更新客户端后即可进游戏。",
+    notes: "Team 服不接管官方客户端，是独立的一套客户端与账号体系，所以不能把官服角色迁过来。",
+    warning: "私服无官方保障，可能停服或回档；安装包与门户都是裸 IP + HTTP，运行前确认来源，最好在独立目录或虚拟机里测。不要用官服密码注册。",
+    nav: TEAM_NAV,
+    buildPanels: () => buildTeamPanels()
+  },
+  {
+    id: "cn-cthulhu",
+    name: "国服 · 克苏鲁",
+    short: "国服·克苏鲁",
+    tag: "国服 · 私服",
+    tagClass: "pill-gold",
+    status: "资料待补充",
+    online: true,
+    version: "待补充",
+    contact: "待补充（以该服公告为准）",
+    desc: "社区提到的国服「克苏鲁」服。本页先搭好结构，区服、邀请码、插件与规则尚未收集，补齐后同样会展开成完整攻略。",
+    features: [
+      "国服社区私服，玩法与官方一致",
+      "区服、邀请码与插件信息待补充",
+      "不确定是否与石头服共用插件，不要直接套用",
+      "资料补全后可按石头服的模板展开"
+    ],
+    links: [],
+    invite: "",
+    launcher: "接入方式待补充。在拿到运营方的正式安装说明之前，请勿改动现有的游戏目录。",
+    notes: "本条目仅保留框架，等实际资料（官网、插件、邀请码、教程）补齐后再展开。",
+    warning: "私服无官方保障，可能停服或回档；插件改动客户端文件有被官方反作弊判定的风险。不要用官服密码注册，也不要使用来源不明的整合包。",
+    nav: STUB_NAV,
+    buildPanels: () => buildStubPanels("cthulhu")
+  },
+  {
+    id: "simulator",
+    name: "单机俄钓 · 开源本地服务端",
+    short: "单机俄钓",
+    tag: "单机 / 开源",
+    tagClass: "pill-green",
+    status: "开源项目",
+    online: true,
+    version: "客户端 4.0.25034",
+    contact: "GitHub Issues / 社区讨论",
+    desc: "OpenFisherCommunity 维护的开源本地服务端，适配客户端 4.0.25034。免费、开源，面向本地游玩与研究，自带 Web 管理后台。",
+    features: [
+      "本地运行，不依赖第三方运营者，无关服风险",
+      "覆盖浮钓、底钓、路亚、海钓、制作、成长、商店、鱼口规则等大量玩法",
+      "自带 Control Deck 管理后台，可调角色、背包、技能、商店、鱼口、邮件",
+      "支持 Windows 下载即玩，无需自行编译 Go；也支持 Docker 部署"
+    ],
+    guides: [
+      {
+        title: "它和「私服」有什么不同：先理解定位",
+        items: [
+          "这是一个本地服务端模拟器，运行在你自己的电脑上，数据存储在本地 SQLite，不对外提供服务，也不涉及充值或运营。",
+          "它的目的是本地游玩、协议学习和社区协作，支持可信局域网部署。你拥有对鱼口、商店、技能、邮件等规则的完全控制权。",
+          "与线上私服最大的区别是：没有关服风险，没有运营者跑路风险，也没有「付费上车」的必要。"
+        ]
+      },
+      {
+        title: "已实现的玩法覆盖面",
+        items: [
+          "钓鱼链路：浮钓、底钓、路亚、海钓；抛投、咬钩、刺鱼、搏鱼、入护和放生均已打通。",
+          "找鱼与诱鱼：鱼饵偏好、天气与昼夜鱼口、水层及落点、鱼群分布、窝料与 PVA、海图声呐鱼群。",
+          "钓具与制作：钓组装拆、拟饵换钩、自制引线与窝料、配方模板保存；装备载荷、耐久与搏鱼磨损。",
+          "成长与收集：等级经验、技能与装备加成、成就、资格任务、欢乐时光；渔获纪录、稀有鱼图鉴、水域奖杯、卡片掉落。"
+        ]
+      },
+      {
+        title: "开荒与配置建议",
+        items: [
+          "首次启动优先阅读 Release 包内的「快速开始.txt」和 docs 目录。Windows 用户解压后由 launcher 统一管理 gateway 和 gameserver。",
+          "如果希望降低开荒难度，可以在 Control Deck 后台调整鱼口规则、商店库存或技能加成。建议先以接近官服的默认参数体验一轮。",
+          "遇到连接或证书问题时，先检查 hosts 和证书信任步骤是否完成；launcher 的日志是排查问题的第一入口。"
+        ]
+      }
+    ],
+    links: [
+      { label: "GitHub 仓库", url: "https://github.com/OpenFisherCommunity/rf4_server_simulator" },
+      { label: "下载最新 Release", url: "https://github.com/OpenFisherCommunity/rf4_server_simulator/releases/latest" },
+      { label: "架构文档", url: "https://github.com/OpenFisherCommunity/rf4_server_simulator/blob/main/docs/architecture.md" }
+    ],
+    invite: "",
+    launcher: "下载 windows-amd64.zip 并完整解压，准备 4.0.25034 客户端。按照包内「快速开始.txt」完成本机证书信任与 hosts 设置。项目不包含游戏本体，不售卖服务端或整合包。",
+    notes: "该条目是当前收录中安全性最高、可持续性最好的选择。它的「攻略」更多是环境配置和后台调参。",
+    warning: "需要自行准备对应版本的客户端文件。项目声明「不以私服运营或商业服务为目标」，请遵守开源许可与当地法律法规。"
+  },
+  {
+    id: "official-steam",
+    name: "官方正版 · Steam",
+    short: "官方 Steam",
+    tag: "官方",
+    tagClass: "pill-blue",
+    status: "官方运营",
+    online: true,
+    version: "持续更新",
+    contact: "Steam 客服 / 官方支持",
+    desc: "FishSoft 官方服务器，Steam 端是最省心的官方入口：自动更新、钱包结算。与独立端玩法一致，差异在充值、比赛资格与账号迁移流程。",
+    features: [
+      "官方持续运营，无突然关服风险",
+      "Steam CDN 下载与自动更新，国内速度通常可跑满带宽",
+      "官方反作弊严格，第三方修改文件有封号风险",
+      "Steam 端以会员赛为主；独立端专属比赛（部分奖励金币）无法参加",
+      "支持 Steam 钱包与礼品卡结算，价格随账号区服浮动"
+    ],
+    links: [
+      { label: "Steam 商店页（App ID 766570）", url: "https://store.steampowered.com/app/766570/Russian_Fishing_4/" },
+      { label: "官方补丁说明 / 公告", url: "https://rf4game.com/" },
+      { label: "官方中文论坛 forumcn", url: "https://rf4game.com/forumcn/" }
+    ],
+    invite: "",
+    launcher: "通过 Steam 直接安装并自动更新。首次启动在游戏内注册/登录官方账号。需要独立端时，从 rf4game.com 下载官方客户端；两端在充值、比赛资格与账号迁移上存在差异，迁移需官方客服处理。",
+    notes: "官方服的数据和机制是判断私服 / 模拟器「改了什么」的基准：鱼价、经验曲线、比赛规则都以官方为准。",
+    warning: "不要替换 steam_api64.dll、不要使用「免 Steam 补丁」或任何自动钓鱼工具，这些都会触发官方反作弊。第三方交易账号与金币同样违反用户协议。",
+    nav: OFFICIAL_NAV,
+    buildPanels: () => buildOfficialPanels("steam")
+  },
+  {
+    id: "rf4-cn",
+    name: "俄钓4国服 · 官方中文客户端",
+    short: "俄钓4国服",
+    tag: "官方",
+    tagClass: "pill-blue",
+    status: "官方运营",
+    online: true,
+    version: "与俄服基本同步",
+    contact: "中文论坛 forumcn / 官方客服",
+    desc: "rf4game.com/cn 官方中国区站点提供的简体中文客户端（RF4SetupCN.exe）。自带中文、配套中文论坛，同一套官方账号与服务器，不是第三方私服。",
+    features: [
+      "官方中国区站点直供，自带简体中文，无需汉化补丁",
+      "与 Steam 端同一套游戏世界，玩法内容完全一致",
+      "配套中文论坛 forumcn，公告、迁移流程、故障排查帖集中在这里",
+      "结算走官方站点，不受 Steam 区服价格影响",
+      "下载与更新走官方直链，线路依赖加速器节点"
+    ],
+    links: [
+      { label: "中国区官网 rf4game.com/cn", url: "https://rf4game.com/cn" },
+      { label: "官方中文论坛", url: "https://rf4game.com/forumcn/" },
+      { label: "客户端下载 RF4SetupCN.exe", url: "http://static3.just-fishing-game.com/rf4/RF4SetupCN.exe" },
+      { label: "俄服官网 rf4game.ru", url: "https://rf4game.ru/" }
+    ],
+    invite: "",
+    launcher: "从 rf4game.com/cn 下载 RF4SetupCN.exe，安装到不含中文的路径，用官方账号登录，启动器自动更新。客户端自带简体中文，不要覆盖 resources.assets；已有 Steam 角色需走官方迁移流程。",
+    notes: "「国服」在社区里常被误读成独立运营的第三个服务器或私服。它本质上是官方中国区站点 + 中文客户端 + 中文社区，游戏世界与 Steam 端、独立端一致。",
+    warning: "只认 rf4game.com / rf4game.com/cn / rf4game.ru 三个域名。冒充「国服官网」要求下载整合包、替换 dll、填写邀请码的站点，一律视为高风险。",
+    nav: OFFICIAL_NAV,
+    buildPanels: () => buildOfficialPanels("cn")
+  },
+  {
+    id: "ru-tool",
+    name: "俄服登录器 / 汉化补丁",
+    short: "俄服工具",
+    tag: "工具",
+    tagClass: "pill-green",
+    status: "社区维护",
+    online: false,
+    version: "随俄服更新",
+    contact: "贴吧帖 + 俄服交流群",
+    desc: "贴吧长期更新的俄服独立端快速下载 / 更新登录器与汉化补丁，主要用于优化俄服更新速度与界面本地化。",
+    features: [
+      "独立端登录器可加速俄服下载与更新",
+      "汉化补丁覆盖 resources.assets",
+      "同时提供独立端与 Steam 端两种目录方案",
+      "帖子长期更新，失效后可进群获取最新版"
+    ],
+    guides: [
+      {
+        title: "新手向：俄服独立端的基础认知",
+        items: [
+          "俄服独立端与 Steam 端在鱼口机制上没有本质区别，主要差异在于充值价格、比赛资格和账号转移流程。",
+          "技能加点思路：前期优先加满高速纺车轮，再补普遍水底钓组；中期使用 360XH 前需将水底钓鱼熟练度练到 60%。",
+          "新手起步仍以 149 套装为核心，白天手竿 / 路亚、晚上欧鳊的节奏在俄服同样适用。"
+        ]
+      },
+      {
+        title: "汉化补丁使用要点",
+        items: [
+          "独立端和 Steam 端的 resources.assets 路径不同，务必确认当前游戏目录结构后再覆盖。",
+          "每次俄服客户端更新后，汉化补丁大概率失效，需要等待帖子或群内发布对应新版本的补丁。",
+          "汉化补丁只修改文本资源，不涉及游戏逻辑。如果使用后出现界面错乱或闪退，优先检查补丁版本是否与客户端版本匹配。"
+        ]
+      }
+    ],
+    links: [
+      { label: "贴吧原帖", url: "https://tieba.baidu.com/p/9141893704" }
+    ],
+    invite: "",
+    launcher: "独立端目录：游戏目录\\Game\\rf4_x64_Data\\resources.assets；Steam 端目录：游戏目录\\rf4_x64_Data\\resources.assets。覆盖前务必备份原文件。",
+    notes: "该工具面向的是俄服官方客户端，不是私服运营者。它的价值在于改善语言和更新体验。",
+    warning: "汉化补丁涉及修改客户端文件，存在一定不确定性。任何要求关闭杀毒软件、替换系统 DLL 的「绕过版本」都应视为高风险。"
+  }
+];
+
+/* ============================================================
+   工具
+   ============================================================ */
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+/* ============================================================
+   页面切换
+   ============================================================ */
+const sidebar = document.getElementById("sidebar");
+const scrim = document.getElementById("scrim");
+const sideServerGroup = document.getElementById("sideServerGroup");
+const sideSearchInput = document.getElementById("sideSearch");
+
+const resDrop = document.getElementById("resDrop");
+const resDropBtn = document.getElementById("resDropBtn");
+
+function closeDrop(){
+  resDrop.classList.remove("open");
+  resDropBtn.setAttribute("aria-expanded", "false");
+}
+
+function showBlock(id){
+  document.querySelectorAll(".content-block").forEach(b => b.classList.remove("active"));
+  const el = document.getElementById("block-" + id);
+  if (el) el.classList.add("active");
+}
+
+/* 重置左侧搜索状态 */
+function resetSideSearch(){
+  sideSearchInput.value = "";
+  document.querySelectorAll(".side-group").forEach(g => g.classList.remove("hidden"));
+  document.querySelectorAll(".side-link").forEach(l => l.style.display = "");
+}
+
+/* 左侧导航在两种模式间切换：站内页面模式 / 版本页面模式 */
+function setSideMode(isServer){
+  document.querySelectorAll("[data-page-group]").forEach(g => {
+    g.style.display = isServer ? "none" : "";
+  });
+  sideServerGroup.style.display = isServer ? "" : "none";
+  resetSideSearch();
+  sidebar.scrollTop = 0;
+}
+
+/* 站内页面：左侧高亮 */
+function setSideActive(selector){
+  document.querySelectorAll(".side-link").forEach(l => l.classList.remove("active"));
+  const link = document.querySelector(selector);
+  if (link) link.classList.add("active");
+}
+
+/* 顶栏版本链接：高亮当前版本 */
+function setTopVerActive(id){
+  document.querySelectorAll(".nav-ver").forEach(a => {
+    a.classList.toggle("active", a.dataset.sid === id);
+  });
+}
+
+/* 站内页面切换 */
+function switchBlock(id){
+  closeDrop();
+  if (!document.getElementById("block-" + id)) id = "home";   /* 兼容已移除的旧页面锚点 */
+  showBlock(id);
+  setSideMode(false);
+  setSideActive(`.side-link[data-block="${id}"]`);
+  setTopVerActive(null);
+  closeSidebar();
+  if (history.replaceState) history.replaceState(null, "", "#" + id);
+  window.scrollTo(0, 0);
+}
+
+function openSidebar(){ sidebar.classList.add("open"); scrim.classList.add("on"); }
+function closeSidebar(){ sidebar.classList.remove("open"); scrim.classList.remove("on"); }
+document.getElementById("menuToggle").addEventListener("click", openSidebar);
+scrim.addEventListener("click", closeSidebar);
+
+/* ============================================================
+   顶栏：版本直铺（顺序由 TOP_NAV_IDS 决定）
+   ============================================================ */
+function navOrderedServers(){
+  const map = new Map(SERVERS.map(s => [s.id, s]));
+  const out = TOP_NAV_IDS.map(id => map.get(id)).filter(Boolean);
+  SERVERS.forEach(s => { if (!TOP_NAV_IDS.includes(s.id)) out.push(s); });
+  return out;
+}
+
+function renderNavVers(){
+  const wrap = document.getElementById("navVers");
+  wrap.innerHTML = navOrderedServers().map(s => `
+    <a class="nav-ver" href="#server-${esc(s.id)}"
+       data-sid="${esc(s.id)}"
+       title="${esc(s.name)} · ${esc(s.status)}"
+       onclick="openServer('${esc(s.id)}');return false;">
+      <i class="${s.online ? "" : "off"}"></i>${esc(s.short || s.name)}
+    </a>
+  `).join("");
+}
+
+/* ============================================================
+   顶栏：资源下拉（站内页面 + 外部工具）
+   ============================================================ */
+const RES_GROUPS = [
+  {
+    label: "站内页面",
+    items: [
+      { name: "新手起步", block: "start" },
+      { name: "发育路线", block: "routes" },
+      { name: "钓点速查", block: "spots" },
+      { name: "视频教程", block: "videos" },
+      { name: "直播频道", block: "live" },
+      { name: "工具与数据", block: "tools" },
+      { name: "社区讨论", block: "community" }
+    ]
+  },
+  {
+    label: "外部工具",
+    items: [
+      { name: "RF4 咖啡厅监控", url: "https://rf4-cafe.ru/?lang=cn" },
+      { name: "RF4 IT 互动地图", url: "https://rf4it.sandoramix.dev" },
+      { name: "GameKee Wiki", url: "https://www.gamekee.com/rf4/" },
+      { name: "RF4Map", url: "https://rf4-map.ru/" }
+    ]
+  }
+];
+
+function renderResDrop(){
+  const panel = document.getElementById("resDropPanel");
+  panel.innerHTML = RES_GROUPS.map(g => {
+    const isBlock = g.items[0] && g.items[0].block;
+    const list = g.items.map(it => isBlock
+      ? `<button class="nd-link" role="menuitem" onclick="switchBlock('${esc(it.block)}')">${esc(it.name)}</button>`
+      : `<a class="nd-link" role="menuitem" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" onclick="closeDrop()">${esc(it.name)}<span class="nd-ext">↗</span></a>`
+    ).join("");
+    return `
+      <div class="nd-group">
+        <div class="nd-label">${esc(g.label)}</div>
+        <div class="nd-grid">${list}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+resDropBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  const open = resDrop.classList.toggle("open");
+  resDropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.addEventListener("click", e => {
+  if (!resDrop.contains(e.target)) closeDrop();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeDrop();
+});
+
+/* ============================================================
+   版本页：左侧导航（与版本绑定；官方版本使用 OFFICIAL_NAV）
+   ============================================================ */
+const SP_NAV = [
+  { key: "overview", name: "概览",     icon: ICONS.info },
+  { key: "guides",   name: "攻略",     icon: ICONS.book },
+  { key: "access",   name: "接入说明", icon: ICONS.key },
+  { key: "risk",     name: "风险提示", icon: ICONS.risk }
+];
+
+function serverNav(s){ return (s.nav && s.nav.length) ? s.nav : SP_NAV; }
+function serverPanelCount(s){ return serverNav(s).length; }
+
+function renderServerSideNav(s){
+  const nav = serverNav(s);
+  const navHTML = nav.map((n, i) => `
+    <a class="side-link${i === 0 ? " active" : ""}" data-sp-nav="${n.key}" onclick="showSpPanel('${n.key}')">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${n.icon}</svg></span>
+      <span class="side-name">${esc(n.name)}</span>
+    </a>
+  `).join("");
+
+  const otherVers = navOrderedServers().filter(x => x.id !== s.id).map(x => `
+    <a class="side-link only-mobile" onclick="openServer('${esc(x.id)}')">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg></span>
+      <span class="side-name">${esc(x.short || x.name)}</span>
+      <span class="side-dot ${x.online ? "on" : "off"}"></span>
+    </a>
+  `).join("");
+
+  sideServerGroup.innerHTML = `
+    <div class="side-label">当前版本</div>
+    <div class="sv-head">
+      <span class="sc-tag ${s.tagClass}">${esc(s.tag)}</span>
+      <span class="sv-name" title="${esc(s.name)}">${esc(s.name)}</span>
+    </div>
+    ${navHTML}
+
+    <div class="side-label" style="margin-top:18px;">切换版本</div>
+    ${otherVers}
+
+    <a class="side-link" onclick="switchBlock('home')" style="margin-top:12px;">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span>
+      <span class="side-name">返回首页</span>
+    </a>
+  `;
+}
+
+/* ============================================================
+   首页：资料速览
+   ============================================================ */
+function renderHomeFacts(){
+  const el = document.getElementById("homeFacts");
+  if (!el) return;
+  const list = navOrderedServers();
+  const sections = list.reduce((n, s) => n + serverPanelCount(s), 0);
+  const cnCount = list.filter(s => s.id.indexOf("cn-") === 0).length;
+  const facts = [
+    { n: list.length, t: "版本入口（官方 / 国服 / 单机）" },
+    { n: sections, t: "攻略板块（各版本合计）" },
+    { n: cnCount, t: "国服条目（石头 / Team / 克苏鲁）" },
+    { n: 17, t: "咖啡厅监控覆盖水域" }
+  ];
+  el.innerHTML = facts.map(f => `<div class="fact"><b>${f.n}</b><span>${esc(f.t)}</span></div>`).join("");
+
+  /* Hero 脚注的数字与速览保持一致 */
+  const hv = document.getElementById("heroVerCount");
+  const hs = document.getElementById("heroSectionCount");
+  if (hv) hv.textContent = String(list.length);
+  if (hs) hs.textContent = String(sections);
+}
+
+/* ============================================================
+   版本页：内容块渲染（支持富文本、表格、步骤、卡片等）
+   ============================================================ */
+function richText(text){
+  return esc(text)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+function renderBlock(b){
+  if (!b) return "";
+  switch (b.t){
+    case "h":
+      return `<div class="sp-block-title">${esc(b.text)}</div>`;
+    case "h3":
+      return `<h3 class="sp-h3">${esc(b.text)}</h3>`;
+    case "p":
+      return `<p class="sp-p">${richText(b.text)}</p>`;
+    case "note":
+      return `<div class="sp-note">${richText(b.text)}</div>`;
+    case "list":
+      return `<ul class="sp-list">${b.items.map(i => `<li>${richText(i)}</li>`).join("")}</ul>`;
+    case "num":
+      return `<ol class="sp-steps">${b.items.map(i => `<li>${richText(i)}</li>`).join("")}</ol>`;
+    case "kv":
+      return `<div class="sp-kv">${b.rows.map(([k, v]) => `<div class="sp-kv-row"><span>${esc(k)}</span><strong>${richText(v)}</strong></div>`).join("")}</div>`;
+    case "table":
+      return `<div class="table-wrap sp-table"><table>
+        <thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${cellHTML(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>`;
+    case "cards":
+      return `<div class="sp-cards">${b.items.map(c => `
+        <div class="sp-card">
+          ${c.tag ? `<span class="pill pill-blue">${esc(c.tag)}</span>` : ""}
+          <strong>${esc(c.title)}</strong>
+          <span>${richText(c.body)}</span>
+        </div>
+      `).join("")}</div>`;
+    case "feat":
+      return `<div class="sp-features">${b.items.map(i => `<div class="sp-feature">${richText(i)}</div>`).join("")}</div>`;
+    case "guides":
+      return `<div class="guide-list">${b.items.map((g, i) => `
+        <details class="guide-item" ${i === 0 ? "open" : ""}>
+          <summary><span class="guide-step">${String(i + 1).padStart(2, "0")}</span>${esc(g.title)}</summary>
+          <div class="guide-body"><ul>${g.items.map(t => `<li>${richText(t)}</li>`).join("")}</ul></div>
+        </details>
+      `).join("")}</div>`;
+    case "codes":
+      return `<div class="sp-codes">${b.rows.map(([label, code]) => `
+        <div class="sp-code-row">
+          <span class="sp-code-tag">${esc(label)}</span>
+          <code>${esc(code)}</code>
+          <button class="sp-copy" data-copy="${esc(code)}">复制</button>
+        </div>
+      `).join("")}</div>`;
+    case "links":
+      return `<div class="sp-links">${b.items.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}</div>`;
+    case "tip":
+      return `<div class="tip"><span>${richText(b.text)}</span></div>`;
+    case "warn":
+      return `<div class="sp-warn"><h4>${esc(b.title || "注意")}</h4><div>${richText(b.text)}</div></div>`;
+    default:
+      return "";
+  }
+}
+
+function renderBlocks(arr){
+  return (arr || []).map(renderBlock).join("");
+}
+
+/* 表格单元格：支持 { text, url } 形式的链接 */
+function cellHTML(c){
+  if (c && typeof c === "object" && c.url){
+    return `<a class="td-link" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${richText(c.text || "打开官网")}<span class="td-ext">↗</span></a>`;
+  }
+  return richText(c);
+}
+
+/* 旧条目的默认面板（由 features / guides / launcher / warning 推导） */
+function builtinPanels(s){
+  return {
+    overview: [
+      { t: "h", text: "特色与功能" },
+      { t: "feat", items: s.features || [] },
+      ...(s.notes ? [{ t: "h3", text: "补充说明" }, { t: "p", text: s.notes }] : [])
+    ],
+    guides: [{ t: "h", text: "攻略指南" }, { t: "guides", items: s.guides || [] }],
+    access: [{ t: "h", text: "登录器 / 接入说明" }, { t: "kv", rows: [["接入方式", s.launcher || "—"]] }],
+    risk: [{ t: "warn", title: "⚠ 风险与注意事项", text: s.warning || "—" }]
+  };
+}
+
+function serverPanels(s){
+  if (typeof s.buildPanels === "function") return s.buildPanels();
+  if (s.panels) return s.panels;
+  return builtinPanels(s);
+}
+
+/* 左侧点击 → 切换右侧面板 */
+function showSpPanel(tab){
+  document.querySelectorAll("[data-sp-nav]").forEach(b => {
+    b.classList.toggle("active", b.dataset.spNav === tab);
+  });
+  document.querySelectorAll("[data-sp-panel]").forEach(p => {
+    p.style.display = p.dataset.spPanel === tab ? "" : "none";
+  });
+  closeSidebar();
+  /* 面板切换时内容高度会变，直接归零避免「先弹再滚」的跳动 */
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   首页版本卡片
+   ============================================================ */
+function renderHomeServers(){
+  const grid = document.getElementById("homeServerGrid");
+  grid.innerHTML = navOrderedServers().map(s => `
+    <a class="server-card" onclick="openServer('${s.id}')">
+      <div class="sc-top">
+        <span class="sc-tag ${s.tagClass}">${esc(s.tag)}</span>
+        <span class="sc-status"><i class="${s.online ? "" : "off"}"></i>${esc(s.status)}</span>
+      </div>
+      <h3>${esc(s.name)}</h3>
+      <p>${esc(s.desc)}</p>
+      <div class="sc-meta">
+        <span>版本 <strong>${esc(s.version)}</strong></span>
+        <span>内容 <strong>${serverPanelCount(s)} 个板块</strong></span>
+      </div>
+      <div class="sc-foot"><span>进入页面</span><span>→</span></div>
+    </a>
+  `).join("");
+}
+
+/* ============================================================
+   私服详情页渲染
+   ============================================================ */
+function renderServerPage(s){
+  const nav = serverNav(s);
+  const panels = serverPanels(s);
+
+  const viewsHTML = nav.map((n, i) => `
+    <div class="sp-panel-view" data-sp-panel="${esc(n.key)}"${i === 0 ? "" : ' style="display:none"'}>
+      ${renderBlocks(panels[n.key])}
+    </div>
+  `).join("");
+
+  const linksHTML = (s.links || []).map(l => `
+    <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>
+  `).join("");
+
+  const inviteRows = s.inviteList && s.inviteList.length
+    ? s.inviteList
+    : (s.invite ? [{ label: "", code: s.invite }] : []);
+
+  const inviteHTML = inviteRows.length ? `
+    <div class="sp-panel">
+      <h4>${inviteRows.length > 1 ? "各区邀请码" : "邀请码"}</h4>
+      ${inviteRows.map(r => `
+        <div class="sp-code"${r.label ? ' style="margin-bottom:8px;"' : ""}>
+          ${r.label ? `<span class="sp-code-tag">${esc(r.label)}</span>` : ""}
+          <code>${esc(r.code)}</code>
+          <button class="sp-copy" data-copy="${esc(r.code)}">复制</button>
+        </div>
+      `).join("")}
+    </div>
+  ` : "";
+
+  const officialTips = s.nav && s.nav.length > 6 ? `
+        <div class="sp-panel">
+          <h4>快速跳转</h4>
+          <div class="sp-links">
+            ${nav.slice(0, 6).map(n => `<a href="javascript:void(0)" onclick="showSpPanel('${esc(n.key)}')">${esc(n.name)}</a>`).join("")}
+          </div>
+        </div>` : "";
+
+  const linksPanel = linksHTML ? `
+        <div class="sp-panel">
+          <h4>跳转链接</h4>
+          <div class="sp-links">${linksHTML}</div>
+        </div>` : "";
+
+  return `
+    <div class="sp-head">
+      <span class="sp-tag ${s.tagClass}">${esc(s.tag)}</span>
+      <h1>${esc(s.name)}</h1>
+      <p class="sp-sub">${esc(s.desc)}</p>
+    </div>
+    <div class="sp-layout">
+      <div class="sp-main">
+        ${viewsHTML}
+      </div>
+
+      <aside class="sp-aside">
+        <div class="sp-panel">
+          <h4>基本信息</h4>
+          <div class="sp-row"><span>状态</span><strong>${esc(s.status)}</strong></div>
+          <div class="sp-row"><span>适配版本</span><strong>${esc(s.version)}</strong></div>
+          <div class="sp-row"><span>联系方式</span><strong>${esc(s.contact)}</strong></div>
+          <div class="sp-row"><span>内容板块</span><strong>${serverPanelCount(s)} 个</strong></div>
+        </div>
+
+        ${officialTips}
+
+        ${inviteHTML}
+
+        ${linksPanel}
+      </aside>
+    </div>
+  `;
+}
+
+function bindCopyButtons(){
+  document.querySelectorAll("#serverDetail [data-copy]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const val = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(val); }
+      catch {
+        const ta = document.createElement("textarea");
+        ta.value = val; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch {}
+        ta.remove();
+      }
+      btn.textContent = "已复制";
+      btn.classList.add("copied");
+      setTimeout(() => { btn.textContent = "复制"; btn.classList.remove("copied"); }, 1500);
+    });
+  });
+}
+
+/* ============================================================
+   打开某个版本页：右侧渲染内容 + 左侧渲染该版本导航
+   ============================================================ */
+function openServer(id){
+  if (id === "cn-zone3") id = "cn-stone";   // 兼容旧链接
+  const s = SERVERS.find(x => x.id === id);
+  if (!s) return;
+
+  // 右侧内容
+  document.getElementById("serverDetail").innerHTML = renderServerPage(s);
+  showBlock("server");
+
+  // 左侧导航：与当前版本绑定
+  renderServerSideNav(s);
+  setSideMode(true);
+
+  // 顶栏保持全局导航，仅高亮当前版本
+  setTopVerActive(id);
+
+  bindCopyButtons();
+  closeSidebar();
+  closeDrop();
+
+  if (history.replaceState) history.replaceState(null, "", "#server-" + id);
+  /* 版本页内容高度差异大，切换时直接归零，避免滚动位置被夹断造成的跳动 */
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   侧栏搜索（同时作用于站内页面模式与版本模式）
+   ============================================================ */
+sideSearchInput.addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".side-group[data-group]").forEach(group => {
+    if (group.style.display === "none" && group !== sideServerGroup) return;
+    let visible = 0;
+    group.querySelectorAll(".side-link").forEach(link => {
+      const match = !q || link.textContent.toLowerCase().includes(q);
+      link.style.display = match ? "" : "none";
+      if (match) visible++;
+    });
+    group.classList.toggle("hidden", visible === 0);
+  });
+});
+
+/* ============================================================
+   左侧栏：实时日期时间
+   ============================================================ */
+const clockTimeEl = document.getElementById("sideClockTime");
+const clockDateEl = document.getElementById("sideClockDate");
+const WEEK_CN = ["日", "一", "二", "三", "四", "五", "六"];
+
+function tickClock(){
+  const now = new Date();
+  const p = n => String(n).padStart(2, "0");
+  clockTimeEl.textContent = `${p(now.getHours())}:${p(now.getMinutes())}:${p(now.getSeconds())}`;
+  clockDateEl.textContent =
+    `${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日 · 星期${WEEK_CN[now.getDay()]}`;
+}
+tickClock();
+setInterval(tickClock, 1000);
+
+/* ============================================================
+   返回顶部
+   ============================================================ */
+const toTopBtn = document.getElementById("toTop");
+function syncToTop(){
+  toTopBtn.classList.toggle("show", window.scrollY > 420);
+}
+window.addEventListener("scroll", syncToTop, { passive: true });
+syncToTop();
+toTopBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ============================================================
+   Hero：背景大图轮播
+   ============================================================ */
+const heroSlides = Array.from(document.querySelectorAll(".vslide"));
+const heroDotsWrap = document.getElementById("heroDots");
+const heroSlideNow = document.getElementById("heroSlideNow");
+let heroIndex = 0;
+let heroTimer = null;
+
+heroSlides.forEach((_, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "hero-dot" + (i === 0 ? " on" : "");
+  b.setAttribute("aria-label", "切换到第 " + (i + 1) + " 张图片");
+  b.addEventListener("click", () => { goHero(i); resetHeroTimer(); });
+  heroDotsWrap.appendChild(b);
+});
+const heroDotEls = Array.from(heroDotsWrap.querySelectorAll(".hero-dot"));
+
+function goHero(i){
+  heroIndex = i;
+  heroSlides.forEach((s, idx) => s.classList.toggle("on", idx === i));
+  heroDotEls.forEach((d, idx) => d.classList.toggle("on", idx === i));
+  if (heroSlideNow) heroSlideNow.textContent = String(i + 1).padStart(2, "0");
+}
+function nextHero(){ goHero((heroIndex + 1) % heroSlides.length); }
+function resetHeroTimer(){
+  clearInterval(heroTimer);
+  heroTimer = setInterval(nextHero, 6500);
+}
+resetHeroTimer();
+
+/* ============================================================
+   视频切换
+   ============================================================ */
+const videoIframe = document.getElementById("videoIframe");
+document.querySelectorAll(".video-item").forEach(item => {
+  item.addEventListener("click", () => {
+    document.querySelectorAll(".video-item").forEach(v => v.classList.remove("on"));
+    item.classList.add("on");
+    const bvid = item.dataset.bvid;
+    const page = item.dataset.page || "1";
+    videoIframe.src = `//player.bilibili.com/player.html?bvid=${bvid}&page=${page}&high_quality=1&danmaku=0`;
+  });
+});
+
+/* ============================================================
+   初始化
+   ============================================================ */
+renderNavVers();
+renderResDrop();
+renderHomeServers();
+renderHomeFacts();
+
+window.addEventListener("DOMContentLoaded", () => {
+  const hash = location.hash.replace("#", "");
+  if (!hash) return;
+  if (hash.startsWith("server-")) {
+    openServer(hash.slice(7));
+  } else if (document.getElementById("block-" + hash)) {
+    switchBlock(hash);
+  }
+});
+</script>
 </body>
 </html>
