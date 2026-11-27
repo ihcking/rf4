@@ -524,37 +524,76 @@
   .tip{display:flex;align-items:flex-start;gap:12px;border-left:2px solid var(--copper);padding:2px 0 2px 14px;margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.7;}
   .tip strong{color:var(--copper);font-weight:600;}
 
-  /* ================= 视频 ================= */
+  /* ================= 视频 / 直播：播放器 + 列表 ================= */
   .video-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start;}
-  .video-frame{background:#0a1416;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);}
-  .video-frame iframe{width:100%;height:100%;border:0;display:block;}
-  .video-list{border-top:1px solid var(--line);}
-  .video-item{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);padding:13px 4px;cursor:pointer;font-family:inherit;color:inherit;transition:background .16s;}
+  .video-frame{position:relative;align-self:start;background:#0a1416;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
+  /* 虎牙直播：整页固定 1280×720 渲染，再裁到它自己的播放器区域（800×450，正好 16:9）等比缩放 */
+  .video-frame.live-frame iframe{
+    inset:auto;left:0;top:0;
+    width:1280px;height:720px;
+    transform-origin:0 0;
+  }
+  .video-cover{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+    text-align:center;padding:24px;color:#fff;cursor:default;
+    background:radial-gradient(120% 120% at 28% 8%,rgba(45,113,103,.92),rgba(6,20,22,.97) 70%);
+  }
+  .video-cover.hide{display:none;}
+  .vc-badge{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9fd8c7;border:1px solid rgba(159,216,199,.32);border-radius:999px;padding:4px 12px;}
+  .vc-title{font-size:15px;font-weight:600;line-height:1.4;max-width:90%;}
+  .vc-hint{font-size:11.5px;color:rgba(255,255,255,.55);}
+  .vc-open{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#fff;color:#0e2430;border-radius:8px;padding:9px 16px;font-size:12.5px;font-weight:600;text-decoration:none;transition:background .16s;}
+  .vc-open:hover{background:#e8f1ee;text-decoration:none;}
+  .vc-open[hidden]{display:none;}
+
+  /* 列表高度跟随播放器：头与滚动区都绝对定位，不参与行高计算 */
+  .video-list{position:relative;height:100%;min-height:0;border-top:1px solid var(--line);}
+  .video-list-head{
+    position:absolute;top:0;left:0;right:0;z-index:2;height:30px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px;
+    font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    border-bottom:1px solid var(--line);background:var(--bg);
+  }
+  .vlh-note{letter-spacing:0;text-transform:none;font-weight:400;color:#aab2b9;}
+  .video-scroll{position:absolute;top:31px;left:0;right:0;bottom:0;overflow-y:auto;overscroll-behavior:contain;}
+  .video-scroll::-webkit-scrollbar{width:4px;}
+  .video-scroll::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px;}
+  .video-item{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);padding:11px 4px;cursor:pointer;font-family:inherit;color:inherit;transition:background .16s;}
   .video-item:hover{background:rgba(0,0,0,.02);}
-  .vi-play{width:34px;height:34px;flex-shrink:0;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:all .18s;}
-  .vi-play svg{width:9px;height:9px;fill:var(--muted);transition:fill .18s;}
+  .video-item.on{background:var(--brand-soft);}
+  .vi-play{width:28px;height:28px;flex-shrink:0;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:all .18s;}
+  .vi-play svg{width:8px;height:8px;fill:var(--muted);transition:fill .18s;margin-left:1px;}
   .video-item.on .vi-play{background:var(--brand);border-color:var(--brand);}
   .video-item.on .vi-play svg{fill:#fff;}
-  .vi-meta{min-width:0;}
+  .vi-meta{min-width:0;flex:1;}
   .vi-meta strong{display:block;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .video-item.on .vi-meta strong{color:var(--brand);}
-  .vi-meta span{font-size:11px;color:var(--muted);}
+  .vi-meta span{font-size:10.5px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;}
+  .vi-dur{flex-shrink:0;font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--muted);}
 
-  /* ================= 直播 ================= */
-  .live-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-  .live-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s,box-shadow .2s;}
-  .live-card:hover{border-color:var(--line-2);box-shadow:0 1px 2px rgba(17,25,27,.03),0 16px 32px -26px rgba(17,25,27,.3);}
-  .live-avatar{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:14px;font-weight:600;}
-  .live-body{flex:1;min-width:0;}
-  .live-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
-  .live-top strong{font-size:13.5px;font-weight:600;color:var(--ink);}
-  .live-status{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:3px;}
+  /* 直播频道：当前频道条 + 频道列表（列表走普通文档流） */
+  .live-side{display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .live-now{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px;}
+  .ln-top{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .ln-dot{width:6px;height:6px;border-radius:50%;background:#d94f4f;box-shadow:0 0 0 3px rgba(217,79,79,.14);animation:clockPulse 1.8s ease-in-out infinite;}
+  .ln-top em{margin-left:auto;font-style:normal;letter-spacing:0;text-transform:none;font-family:ui-monospace,Consolas,monospace;color:var(--ink-2);}
+  .ln-name{font-size:14px;font-weight:600;color:var(--ink);line-height:1.4;}
+  .ln-open{align-self:flex-start;font-size:11.5px;font-weight:600;color:var(--brand-2);}
+  .live-list{position:static;height:auto;border-top:none;}
+  .live-list .video-list-head{position:static;height:auto;padding:0 4px 9px;background:transparent;}
+  .live-list .video-scroll{position:static;max-height:250px;}
+  .live-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--line);padding:11px 4px;cursor:pointer;font-family:inherit;color:inherit;transition:background .16s;}
+  .live-item:hover{background:rgba(0,0,0,.02);}
+  .live-item.on{background:var(--brand-soft);}
+  .live-item.on .vi-meta strong{color:var(--brand);}
+  .live-avatar{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:600;}
+  .live-item.on .live-avatar{background:var(--brand);color:#fff;}
+  .live-item .vi-meta span{display:block;font-family:inherit;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .live-status{flex-shrink:0;font-size:9px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:3px;}
   .live-on{background:var(--green-soft);color:var(--green);}
   .live-off{background:rgba(0,0,0,.045);color:var(--muted);}
-  .live-desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:9px;}
-  .live-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);}
-  .live-foot .room{font-family:ui-monospace,Consolas,monospace;color:var(--ink-2);font-weight:500;}
-  .live-foot a{font-size:11.5px;font-weight:600;color:var(--brand-2);}
+  .live-ext{background:var(--copper-soft);color:var(--copper);}
 
   /* ================= 私服详情页 ================= */
   .sp-head{padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:30px;}
@@ -674,6 +713,10 @@
     .nav-ver i{display:none;}
     .grid-4{grid-template-columns:repeat(2,1fr);}
     .video-layout{grid-template-columns:1fr;}
+    /* 单列时列表回到普通文档流，给一个固定滚动高度 */
+    .video-list{position:static;height:auto;}
+    .video-list-head{position:static;height:auto;padding:0 4px 9px;background:transparent;}
+    .video-scroll{position:static;max-height:320px;}
     .sp-layout{grid-template-columns:1fr;gap:28px;}
     .sp-aside{position:static;}
     .main{padding:28px 30px 76px;}
@@ -711,7 +754,6 @@
     .quick a:nth-child(2){border-right:none;}
     .quick a:nth-child(1),.quick a:nth-child(2){border-bottom:1px solid var(--line);}
     .split{grid-template-columns:1fr;gap:24px;padding:40px 0;}
-    .live-grid{grid-template-columns:1fr;}
     .sp-cards{grid-template-columns:1fr;}
     .sp-kv-row{grid-template-columns:1fr;gap:2px;}
     .sp-steps li{padding-right:12px;}
@@ -1210,21 +1252,20 @@
         <div class="block-head">
           <span class="kicker">04 — Video Guides</span>
           <h2>视频教程</h2>
-          <p>新手向系列教程，EP1 起步与浮子捕钓可直接在线播放。点击右侧列表切换集数。</p>
+          <p>《新版教程 · 俄钓4新手教程》合集完整收录，共 24 集，从 EP.0 到 EP.21。进入本页才加载播放器，点右侧任意一集开始播放。</p>
         </div>
         <div class="video-layout">
           <div class="video-frame">
-            <iframe id="videoIframe" src="//player.bilibili.com/player.html?bvid=BV1qi8wzhEZv&page=1&high_quality=1&danmaku=0" allowfullscreen="true" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+            <iframe id="videoIframe" src="about:blank" allowfullscreen="true" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+            <div class="video-cover" id="videoCover">
+              <span class="vc-badge">俄钓4 新手教程 · 全集</span>
+              <strong class="vc-title" id="videoCoverTitle">共 24 集：从零开始，到二进海图</strong>
+              <span class="vc-hint">点击右侧任意一集开始播放</span>
+            </div>
           </div>
-          <div class="video-list" id="videoList">
-            <button class="video-item on" data-bvid="BV1qi8wzhEZv" data-page="1"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP1 起步与浮子捕钓</strong><span>纯萌新向 · 最新版</span></span></button>
-            <button class="video-item" data-bvid="BV1qi8wzhEZv" data-page="2"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP2 基础知识：UI 与建筑物</strong><span>纯萌新向 · 最新版</span></span></button>
-            <button class="video-item" data-bvid="BV1qi8wzhEZv" data-page="3"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP3 路亚基础，初探埃尔克湖</strong><span>纯萌新向 · 最新版</span></span></button>
-            <button class="video-item" data-bvid="BV1qi8wzhEZv" data-page="8"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP8 自给自足钓欧鳊，老奥初探</strong><span>纯萌新向 · 最新版</span></span></button>
-            <button class="video-item" data-bvid="BV1qi8wzhEZv" data-page="10"><span class="vi-play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="vi-meta"><strong>EP10 挪威海五日游全程方案</strong><span>纯萌新向 · 最新版</span></span></button>
-          </div>
+          <div class="video-list" id="videoList"></div>
         </div>
-        <div class="tip"><span>如果嵌入播放器加载缓慢，可直接前往 <a href="https://www.bilibili.com/video/BV1qi8wzhEZv" target="_blank" rel="noopener noreferrer">B站原页面 ↗</a> 观看。</span></div>
+        <div class="tip"><span>嵌入播放器加载慢或提示「该视频无法播放」时，可直接前往 <a href="https://www.bilibili.com/video/BV1qi8wzhEZv" target="_blank" rel="noopener noreferrer">B 站合集页 ↗</a> 观看。离开本页会自动停止播放。</span></div>
       </section>
 
       <!-- ========== 直播频道 ========== -->
@@ -1232,15 +1273,28 @@
         <div class="block-head">
           <span class="kicker">05 — Live Channels</span>
           <h2>直播频道</h2>
-          <p>虎牙平台 RF4 主播速览。直播间状态和开播时间会变化，点击卡片可直接跳转。</p>
+          <p>虎牙「俄罗斯钓鱼4」专区 + 斗鱼的俄钓4 直播间，全部可以直接在左边窗口里看，点右侧频道就换台。进入本页才加载画面。</p>
         </div>
-        <div class="live-grid">
-          <div class="live-card"><div class="live-avatar">腾</div><div class="live-body"><div class="live-top"><strong>腾飞-十三</strong><span class="live-status live-on">RF4 主播</span></div><p class="live-desc">星姥鲨、二十一星欧鳇拥有者，俄钓全能导师。直播时间约 9:00–23:00，常驻 28 图阿赫图巴河。</p><div class="live-foot"><span>虎牙</span><span class="room">617578</span><a href="https://www.huya.com/617578" target="_blank" rel="noopener noreferrer">进入直播间 ↗</a></div></div></div>
-          <div class="live-card"><div class="live-avatar">位</div><div class="live-body"><div class="live-top"><strong>RF4 点位主播</strong><span class="live-status live-on">点位分享</span></div><p class="live-desc">常在 28 图阿赫图巴河分享短头梭鲃、库图拟鲤等点位，直播时间约 8:00–19:00。</p><div class="live-foot"><span>虎牙</span><span class="room">265374</span><a href="https://www.huya.com/265374" target="_blank" rel="noopener noreferrer">进入直播间 ↗</a></div></div></div>
-          <div class="live-card"><div class="live-avatar">奥</div><div class="live-body"><div class="live-top"><strong>老奥搬砖主播</strong><span class="live-status live-on">搬砖 / 打狗</span></div><p class="live-desc">贴吧玩家提及的虎牙直播间，主打老奥搬砖和打狗配置，适合前期参考节奏。</p><div class="live-foot"><span>虎牙</span><span class="room">11435015</span><a href="https://www.huya.com/11435015" target="_blank" rel="noopener noreferrer">进入直播间 ↗</a></div></div></div>
-          <div class="live-card"><div class="live-avatar">猛</div><div class="live-body"><div class="live-top"><strong>久帝-猛男</strong><span class="live-status live-off">萌新收容所</span></div><p class="live-desc">“萌新收容所，不懂就问”。适合刚入坑、需要即时答疑的玩家，开播状态需进直播间确认。</p><div class="live-foot"><span>虎牙</span><span class="room">16750595</span><a href="https://www.huya.com/16750595" target="_blank" rel="noopener noreferrer">进入直播间 ↗</a></div></div></div>
+        <div class="video-layout">
+          <div class="video-frame live-frame">
+            <iframe id="liveFrame" src="about:blank" allowfullscreen="true" scrolling="no" frameborder="0" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+            <div class="video-cover" id="liveCover">
+              <span class="vc-badge" id="liveCoverBadge">虎牙直播 · RF4</span>
+              <strong class="vc-title" id="liveCoverTitle">腾飞-十三 · 星姥鲨与二十一星欧鳇</strong>
+              <span class="vc-hint" id="liveCoverHint">点右侧频道开始看直播</span>
+              <a class="vc-open" id="liveCoverOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>在新窗口看直播 ↗</a>
+            </div>
+          </div>
+          <div class="live-side">
+            <div class="live-now">
+              <div class="ln-top"><span class="ln-dot"></span><span>正在观看</span><em id="liveNowRoom">—</em></div>
+              <div class="ln-name" id="liveNowName">还没选频道</div>
+              <a class="ln-open" id="liveOpen" href="https://www.huya.com/" target="_blank" rel="noopener noreferrer">在虎牙打开 ↗</a>
+            </div>
+            <div class="video-list live-list" id="liveList"></div>
+          </div>
         </div>
-        <div class="tip"><span>直播信息来自社区帖子与主播公告，开播时间和点位可能随时变化。如果直播间无法访问，可在虎牙搜索“俄罗斯钓鱼4”查看当前开播的主播。</span></div>
+        <div class="tip"><span>列表只收录了固定的几个常驻直播间，开播状态与点位随时会变。想看当前所有在播的，可以打开 <a href="https://www.huya.com/g/5495" target="_blank" rel="noopener noreferrer">虎牙俄钓4 专区 ↗</a>。若窗口内画面不动，多半是主播暂时没播或浏览器拦截了自动播放，点「在虎牙打开」即可。</span></div>
       </section>
 
       <!-- ========== 工具与数据 ========== -->
@@ -2506,6 +2560,9 @@ function showBlock(id){
   document.querySelectorAll(".content-block").forEach(b => b.classList.remove("active"));
   const el = document.getElementById("block-" + id);
   if (el) el.classList.add("active");
+  /* 播放器只在对应模块里加载，切走即停 */
+  if (id === "videos") { playVideo(videoIndex, false); } else { stopVideo(); }
+  if (id === "live")   { playLive(liveIndex); }         else { stopLive(); }
 }
 
 /* 重置左侧搜索状态 */
@@ -3045,18 +3102,197 @@ function resetHeroTimer(){
 resetHeroTimer();
 
 /* ============================================================
-   视频切换
+   视频合集 / 直播：进入对应模块才加载，离开即停止
    ============================================================ */
+const VIDEOS = [
+  { bvid: "BV1fi8wzhENy", ep: "EP.0",    title: "看教程前先看看这个", dur: 274 },
+  { bvid: "BV1qi8wzhEZv", ep: "EP.1",    title: "起步与浮子捕钓", dur: 2494 },
+  { bvid: "BV1gp8MzvE89", ep: "EP.2",    title: "基础知识：UI 界面与建筑物", dur: 2034 },
+  { bvid: "BV1kdbyz9E3e", ep: "EP.3",    title: "路亚钓鱼基础，初探埃尔克湖", dur: 1427 },
+  { bvid: "BV1WU8xz6Eho", ep: "EP.4",    title: "钓组搭配入门，小白河改装", dur: 1327 },
+  { bvid: "BV1aN83zCEVz", ep: "EP.5",    title: "解放双手：水底钓鱼基本钓法", dur: 694 },
+  { bvid: "BV1J189zjEo5", ep: "EP.6",    title: "点位查询方法，新手村水底实践", dur: 1282 },
+  { bvid: "BV1uU8CzeE4K", ep: "EP.7",    title: "低温试钓白河，简单的控鱼", dur: 1724 },
+  { bvid: "BV1XChbzeES7", ep: "EP.7.5",  title: "带须汲钩钓组的用法", dur: 496 },
+  { bvid: "BV1e2hgzSEkr", ep: "EP.8",    title: "自给自足钓欧鳊，老奥初探", dur: 2502 },
+  { bvid: "BV1VptnzKEKx", ep: "EP.9",    title: "上了大鱼怎么办？控鱼通用思路", dur: 1050 },
+  { bvid: "BV14ttzzyEx5", ep: "EP.10",   title: "挪威海五日游全程方案", dur: 2406 },
+  { bvid: "BV194tpz3Egq", ep: "EP.11",   title: "海图归来：购物、冲技能、铜湖准备", dur: 1277 },
+  { bvid: "BV1DhbKz4EH3", ep: "EP.12",   title: "装备优化与前期稀有鱼：鳗鱼和长吻", dur: 1580 },
+  { bvid: "BV1yWtdzHET7", ep: "EP.13",   title: "高效手杆搬砖，中期更多选择", dur: 2092 },
+  { bvid: "BV1wGbkzjE5C", ep: "EP.14",   title: "铜湖旅行：基础方法与成功率", dur: 2572 },
+  { bvid: "BV1NTYvz3EEF", ep: "EP.15",   title: "路亚余晖：打狗与蹲星玩法", dur: 3206 },
+  { bvid: "BV19SY1zHEt1", ep: "EP.EX",   title: "为什么出 360XH？出装选择理由", dur: 1154 },
+  { bvid: "BV1D1ewzFEke", ep: "EP.17",   title: "装备大优化，鲤鱼湖搬砖", dur: 2543 },
+  { bvid: "BV1b2h164EuC", ep: "EP.17.5", title: "群岛路亚搬砖：拖钓与注意事项", dur: 1841 },
+  { bvid: "BV1ofY9z7E32", ep: "EP.18",   title: "阿赫图巴搬砖鱼种，打窝杆用法", dur: 1471 },
+  { bvid: "BV1oQevzPEyg", ep: "EP.19",   title: "铜湖出装 / 技能加点浅谈", dur: 1633 },
+  { bvid: "BV1tyenzkETD", ep: "EP.20",   title: "30 图刷路亚，为海图做准备", dur: 714 },
+  { bvid: "BV1Qoe9zkEho", ep: "EP.21",   title: "二进海图：倒钓臂中层搬砖", dur: 2055 }
+];
+
+/* 直播源：虎牙 / 斗鱼 可直接内嵌，全部频道都在站内窗口播放 */
+
+/* 内嵌平台的页面裁剪参数：iframe 统一按 1280×720 渲染，只保留它自己的播放器区域再等比缩放 */
+const LIVE_EMBED = {
+  huya:  { x: 90, y: 148, w: 800, h: 450, label: "虎牙直播 · RF4", open: "在虎牙打开", url: r => "https://www.huya.com/" + r.room },
+  douyu: { x: 32, y: 140, w: 828, h: 466, label: "斗鱼直播 · RF4", open: "在斗鱼打开", url: r => "https://www.douyu.com/" + r.room }
+};
+
+const LIVE_ROOMS = [
+  /* 虎牙 · 俄罗斯钓鱼4 专区（gameId 5495），全部可在站内观看 */
+  { plat: "huya", room: "19219504", name: "下雪了、是冬至呀", initial: "雪", tag: "虎牙 · 蹲星 42 天", on: true,  desc: "无聊蹲星第 42 天，星种类 +9" },
+  { plat: "huya", room: "23645664", name: "皇马、VIP66",    initial: "皇", tag: "虎牙 · 搬砖打狗", on: true,  desc: "接着搬砖接着狗" },
+  { plat: "huya", room: "617578",   name: "腾飞-十三",      initial: "腾", tag: "虎牙 · RF4 主播", on: true,  desc: "星姥鲨、二十一星欧鳇拥有者" },
+  { plat: "huya", room: "265374",   name: "AtlanticOcean-Ao", initial: "Ao", tag: "虎牙 · 点位分享", on: true,  desc: "短头梭鲃、库图拟鲤等点位" },
+  { plat: "huya", room: "16750595", name: "久帝-猛男",      initial: "猛", tag: "虎牙 · 萌新收容所", on: false, desc: "萌新收容所，不懂就问" },
+  /* 斗鱼 · 俄钓4 */
+  { plat: "douyu", room: "6323712", name: "俄钓小羽",      initial: "羽", tag: "斗鱼 · 俄罗斯钓鱼", on: false, desc: "斗鱼俄钓4 直播间" }
+];
+
+/* 专区页兜底入口：站内列表只看得到当前开播的一部分房间 */
+const HUYA_RF4_ZONE = "https://www.huya.com/g/5495";
+
+const PLAY_ICON = '<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>';
+
 const videoIframe = document.getElementById("videoIframe");
-document.querySelectorAll(".video-item").forEach(item => {
-  item.addEventListener("click", () => {
-    document.querySelectorAll(".video-item").forEach(v => v.classList.remove("on"));
-    item.classList.add("on");
-    const bvid = item.dataset.bvid;
-    const page = item.dataset.page || "1";
-    videoIframe.src = `//player.bilibili.com/player.html?bvid=${bvid}&page=${page}&high_quality=1&danmaku=0`;
+const videoCover  = document.getElementById("videoCover");
+const videoCoverTitle = document.getElementById("videoCoverTitle");
+const videoListEl = document.getElementById("videoList");
+
+const liveFrame  = document.getElementById("liveFrame");
+const liveCover  = document.getElementById("liveCover");
+const liveCoverBadge = document.getElementById("liveCoverBadge");
+const liveCoverTitle = document.getElementById("liveCoverTitle");
+const liveCoverHint  = document.getElementById("liveCoverHint");
+const liveCoverOpen  = document.getElementById("liveCoverOpen");
+const liveListEl = document.getElementById("liveList");
+const liveNowRoom = document.getElementById("liveNowRoom");
+const liveNowName = document.getElementById("liveNowName");
+const liveOpen    = document.getElementById("liveOpen");
+
+let videoIndex = 0, videoLoaded = false;
+/* 默认选第一个可直接内嵌的频道（抖音 / B 站 在前但只能站外看） */
+let liveIndex = Math.max(0, LIVE_ROOMS.findIndex(r => LIVE_EMBED[r.plat]));
+let liveLoaded = false;
+
+function fmtDur(s){
+  const m = Math.floor(s / 60), r = s % 60;
+  return m + ":" + String(r).padStart(2, "0");
+}
+
+function renderVideoList(){
+  if (!videoListEl) return;
+  videoListEl.innerHTML = `
+    <div class="video-list-head"><span>合集 · 共 ${VIDEOS.length} 集</span><span class="vlh-note">进入本页才加载</span></div>
+    <div class="video-scroll">
+      ${VIDEOS.map((v, i) => `
+        <button class="video-item${i === videoIndex ? " on" : ""}" data-idx="${i}" title="${esc(v.ep + " " + v.title)}">
+          <span class="vi-play">${PLAY_ICON}</span>
+          <span class="vi-meta"><strong>${esc(v.ep)} · ${esc(v.title)}</strong><span>${esc(v.bvid)}</span></span>
+          <span class="vi-dur">${fmtDur(v.dur)}</span>
+        </button>`).join("")}
+    </div>`;
+  videoListEl.querySelectorAll(".video-item").forEach(btn => {
+    btn.addEventListener("click", () => playVideo(Number(btn.dataset.idx), true));
   });
-});
+}
+
+function playVideo(i, autoplay){
+  const v = VIDEOS[i];
+  if (!v || !videoIframe) return;
+  videoIndex = i;
+  videoLoaded = true;
+  /* 必须写全 https：协议相对的 // 地址在本地 file:// 打开时会解析失败 */
+  videoIframe.src = `https://player.bilibili.com/player.html?bvid=${v.bvid}&page=1&high_quality=1&danmaku=0${autoplay ? "&autoplay=1" : ""}`;
+  if (videoCover) videoCover.classList.add("hide");
+  if (videoCoverTitle) videoCoverTitle.textContent = `${v.ep} · ${v.title}`;
+  videoListEl.querySelectorAll(".video-item").forEach((b, idx) => b.classList.toggle("on", idx === i));
+}
+
+function stopVideo(){
+  if (!videoLoaded) return;
+  videoLoaded = false;
+  videoIframe.src = "about:blank";
+  if (videoCover) videoCover.classList.remove("hide");
+}
+
+function renderLiveList(){
+  if (!liveListEl) return;
+  const PLAT_LABEL = { huya: "虎牙", douyu: "斗鱼", bilibili: "B站", douyin: "抖音" };
+  liveListEl.innerHTML = `
+    <div class="video-list-head"><span>${LIVE_ROOMS.length} 个频道 · 虎牙 / 斗鱼</span><span class="vlh-note">进入本页才加载</span></div>
+    <div class="video-scroll">
+      ${LIVE_ROOMS.map((r, i) => `
+        <button class="live-item${i === liveIndex ? " on" : ""}" data-idx="${i}" title="${esc(r.name + " · " + r.desc)}">
+          <span class="live-avatar">${esc(r.initial)}</span>
+          <span class="vi-meta"><strong>${esc(r.name)}</strong><span>${esc(PLAT_LABEL[r.plat] || "")} · ${esc(r.desc)}</span></span>
+          <span class="live-status ${r.ext ? "live-ext" : (r.on ? "live-on" : "live-off")}">${r.ext ? "站外打开" : (r.on ? "直播中" : "待确认")}</span>
+        </button>`).join("")}
+    </div>`;
+  liveListEl.querySelectorAll(".live-item").forEach(btn => {
+    btn.addEventListener("click", () => playLive(Number(btn.dataset.idx)));
+  });
+}
+
+/* 内嵌平台整页按 1280×720 渲染，只裁到它自己的播放器区域再等比缩放（参数见 LIVE_EMBED） */
+function fitLiveFrame(){
+  const box = document.querySelector(".live-frame");
+  const cfg = LIVE_EMBED[(LIVE_ROOMS[liveIndex] || {}).plat];
+  if (!box || !liveFrame || !cfg) return;
+  const w = box.clientWidth;
+  if (!w) return;
+  liveFrame.style.transform = `scale(${w / cfg.w}) translate(-${cfg.x}px, -${cfg.y}px)`;
+}
+window.addEventListener("resize", fitLiveFrame);
+
+function playLive(i){
+  const r = LIVE_ROOMS[i];
+  if (!r || !liveFrame) return;
+  liveIndex = i;
+  const cfg = LIVE_EMBED[r.plat];
+
+  if (cfg){
+    /* 虎牙 / 斗鱼：站内内嵌播放 */
+    liveLoaded = true;
+    liveFrame.src = cfg.url(r);
+    fitLiveFrame();
+    if (liveCover) liveCover.classList.add("hide");
+    if (liveCoverBadge) liveCoverBadge.textContent = cfg.label;
+    if (liveCoverHint) liveCoverHint.textContent = "点右侧频道开始看直播";
+    if (liveCoverOpen) liveCoverOpen.hidden = true;
+    if (liveNowRoom) liveNowRoom.textContent = r.room;
+    if (liveOpen) liveOpen.href = cfg.url(r);
+  } else {
+    /* B 站 / 抖音：平台禁止站外内嵌，改为给出站外入口 */
+    liveLoaded = false;
+    liveFrame.src = "about:blank";
+    if (liveCover) liveCover.classList.remove("hide");
+    if (liveCoverBadge) liveCoverBadge.textContent = (r.plat === "douyin" ? "抖音直播" : "B 站直播") + " · 站外观看";
+    if (liveCoverHint) liveCoverHint.textContent = "该平台禁止站外内嵌播放器，点下方按钮在新窗口打开";
+    if (liveCoverOpen){ liveCoverOpen.hidden = false; liveCoverOpen.href = r.url; }
+    if (liveNowRoom) liveNowRoom.textContent = r.plat === "douyin" ? "抖音" : "B站";
+    if (liveOpen) liveOpen.href = r.url;
+  }
+
+  if (liveCoverTitle) liveCoverTitle.textContent = r.name + (cfg ? " · " + r.desc : "");
+  if (liveNowName) liveNowName.textContent = r.name + " · " + r.tag;
+  if (liveOpen){
+    const PLAT_OPEN = { huya: "在虎牙打开", douyu: "在斗鱼打开", bilibili: "在 B 站打开", douyin: "在抖音打开" };
+    liveOpen.textContent = (PLAT_OPEN[r.plat] || "打开") + " ↗";
+  }
+  liveListEl.querySelectorAll(".live-item").forEach((b, idx) => b.classList.toggle("on", idx === i));
+}
+
+function stopLive(){
+  if (!liveLoaded) return;
+  liveLoaded = false;
+  liveFrame.src = "about:blank";
+  if (liveCover) liveCover.classList.remove("hide");
+}
+
+renderVideoList();
+renderLiveList();
 
 /* ============================================================
    初始化
